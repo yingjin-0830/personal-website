@@ -4,7 +4,7 @@ The current source of truth is Ying’s supplied `home-reference.html` and her a
 
 ## Files and ownership
 
-- `prototype/tokens.css`: the only source of interface colors, font family/weights/sizes, tracking, spacing and motion tokens. It also owns the single `@font-face` declaration.
+- `prototype/tokens.css`: the only source of interface colors, font family/weights/sizes, tracking, spacing and motion tokens. It also owns all `@font-face` declarations.
 - `prototype/base.css`: reset, shared typography, content frame, focus behavior, group dimming, page entry and reduced motion.
 - `prototype/editorial.css`: the single stylesheet entry, importing tokens, base and the small stylesheets in `prototype/components/`.
 - `prototype/home.js`: homepage SVG rendering and pointer, touch, focus, tooltip and Dock interaction.
@@ -21,7 +21,9 @@ Do not introduce another stylesheet override layer, framework or heavy animation
 
 Dark is the default. `:root[data-mode="light"]` replaces the palette tokens. Reference colors are dark blue-gray, warm pale ink and a restrained orange accent; the exact current values live only in `tokens.css`. Muted text has been strengthened from the reference where needed for readable contrast. Use `--bg`, `--ink`, `--muted`, `--accent`, `--dim` and the derived thin `--line`; never invent local hex values.
 
-One family serves the whole site: Montserrat, followed by Helvetica Neue, Arial and sans-serif. The small Latin variable WOFF2 is self-hosted from the official Google Fonts distribution, preloaded and declared with `font-display: swap`; its OFL license is retained in `assets/fonts/`. Missing glyphs use the shared stack’s browser fallback. Do not load the old serif or language-specific display families.
+The primary family is Montserrat, followed by Helvetica Neue, Arial and sans-serif. The small Latin variable WOFF2 is self-hosted from the official Google Fonts distribution, preloaded and declared with `font-display: swap`; its OFL license is retained in `assets/fonts/`. Missing glyphs use the shared stack’s browser fallback. Do not load the old serif or language-specific display families.
+
+Approved exception, 2026-11-26: Music song titles use self-hosted Instrument Serif, with Georgia/serif fallback, to distinguish the playlist from body copy. Numbers, artists and controls retain Montserrat. This exception does not change the homepage or other chapters. The font is unmodified, with its OFL license and source hash retained.
 
 - Display/name/page titles: weight 900, tracking −.035em, uppercase and deliberately large. The homepage name is two lines, `YING` / `JIN.`; page titles are `WORK.` and `LIFE.`. The final period always uses the accent token.
 - Section headings: weight 800, tracking −.01em.
@@ -29,13 +31,13 @@ One family serves the whole site: Montserrat, followed by Helvetica Neue, Arial 
 - Greetings/accent lines: weight 300 and accent ink.
 - Body: weight 400, 16–17 px, line height 1.6, approximately 65 characters per line.
 
-Use shared `--text-*`, `--title-*`, `--weight-*`, `--tracking-*` and `--space-*` tokens. Keep at least 16 px side gutters, generous vertical rhythm and consistent content edges. No rounded or shadowed UI cards. Thin outlined skill pills are an explicit exception for shape, not filled chips. The mode control is circular.
+Use shared `--text-*`, `--title-*`, `--weight-*`, `--tracking-*` and `--space-*` tokens. Keep at least 16 px side gutters, generous vertical rhythm and consistent content edges. No rounded or shadowed UI cards. Approved exception, 2026-11-26: the Work and Life section navigators each use a single frosted capsule with one sliding selected pill; keep this treatment confined to navigation. Thin outlined skill pills are an explicit exception for shape, not filled chips. The mode control is circular.
 
 ## Homepage composition and interaction
 
 One fixed-viewBox SVG forms one continuous bowl-shaped annular ring, with eight touching sectors from 186° to −6°. Zero degrees points right; positive angles follow SVG coordinates. The two four-tile halves meet at 90° at the bottom. Only a 2.5 px background-colored separator divides adjacent tiles. Do not turn it into detached cards, a carousel or two independent arcs.
 
-Professional is left: Real Estate, Sales & Marketing, Data & Analytics, Education. Personal is right: Coffee, Cooking, Photography, Travel. Sales & Marketing uses the approved side-facing dashboard presentation; Photography uses the seated-on-steps alternative. Data & Analytics keeps the original standing scene. Center the greeting and the two-line name inside the bowl; preserve the corner labels and their hierarchy. Wellness and Music remain available on the Life page; Reading has been removed at Ying’s request.
+Professional is left: Skills, Experience, Projects, Education, approved 2026-11-26. Skills uses the approved standing `data-analytics` scene; Experience uses the approved side-facing `sales-marketing-presentation`; Projects uses the original approved front-facing `sales-marketing` scene; Education retains its approved pair. The former real-estate scene remains preserved but is no longer selected on the homepage. All four entries link to the identically named Work sections. AI is visible in the Skills subtitle and sourced case content. Personal is right: Coffee, Cooking, Photography, Travel; Photography keeps the seated-on-steps alternative. Center the greeting and the two-line name inside the bowl; preserve the corner labels and their hierarchy. Wellness and Music remain available on the Life page; Reading has been removed at Ying’s request.
 
 Each background scene is clipped by its own annular-sector clipPath. Its matching transparent figure is an unclipped sibling in a layer above all backgrounds. Both images use identical 2:3 canvas dimensions, image placement and transforms so they stay registered. At rest, paint figures from outer to inner on both sides so neighboring feet and props do not cover faces. Temporarily promote the closest/focused figure and restore this order when interaction ends; never reparent the focused link. Pop-out figures may extend beyond their tile frames, while the responsive stage contains horizontal overflow.
 
@@ -47,13 +49,23 @@ Tiles are focusable links with accessible names and an accent focus outline. Key
 
 Work and Life use a light header: a small `YING JIN.` wordmark linking home and the same mode toggle in the top-right position. No heavy navbar. English/Chinese switching and the single shared footer remain available. The footer contains direct email, Resume preview/download, GitHub and LinkedIn. Do not restore the old Contact popup or duplicate per-page resource strips.
 
-Work contains the four-role result-focused timeline, four academic projects, grouped outlined skill tags and two education records. Retain sourced dates, results and their qualifiers. Life contains six blocks: Wellness, Cooking, Travel, Coffee, Music and Photography. Reading is removed from navigation and content; old Reading links open Life without an anchor. Do not invent personal photos, credentials or project outcomes.
+Work has a concise overview and four focused views: Skills, Experience, Projects and Education. The same persistent navigation identifies the current section. The overview contains four entry choices; the Sunlight sample belongs in Projects and its case route. Retain sourced dates, results and their qualifiers. The Sunlight role and Projects link to the same case at `#work/projects/sales-tracking`. The case uses a native, same-surface workspace with a separate introduction, summary metrics beside the chart, and controls beside their data. Counts and values are calculated from the sample’s original 983 CSV rows; actual work scope and illustrative data remain distinct. The original full demo and screenshots remain available. Preserve source CSVs and hashes. Education displays the user-confirmed attendance ranges (Duke Jul 2023–May 2024; UIBE Sep 2019–Jun 2023) and transparent official school-logo source files. UIBE has paired official wordmarks; Duke’s white source receives a CSS monochrome contrast filter in light mode, with no background plate or recreated outline. Life contains six object chapters; Reading is removed from navigation and content and old Reading links open Life without an anchor. Do not invent personal photos, credentials or project outcomes.
 
 Life illustrations use the same full-scene / transparent-cut layering as the homepage, allowing the figure to extend beyond a thin frame. Item groups reuse restrained sibling dimming on hover/focus. Body copy and optional photographs stay in the shared page frame.
 
+Approved Life refinement, 2026-11-25/26: six object chapters in the order Coffee, Photography, Travel, Cooking, Music and Wellness. Desktop copy alternates sides; phone copy comes first. Receipts, film frames, menu dishes and notebook sections open native details. Original approved figure assets remain immutable; new menu/notebook poses and paper objects have separate provenance in `assets/life-objects/`. Generated food and photographic studies are labelled as sample imagery. Music uses a frameless, vertically scrollable custom list and official Spotify single-track controls in a disclosure. Only actual player feedback runs the record animation; pause preserves its angle. A fixed-size clipping pocket contains the rotating disc without clipping the separate character. Preserve an external playlist link when Spotify cannot load.
+
 Travel is the approved wooden frame with eleven independently clickable destination magnets and one exploring state. Preserve the frame, individual artwork and existing destination interactions. Its new route is `#life/travel/collection`; the surrounding heading, text, controls and dialog adopt this design system.
 
-GitHub Pages-safe routes use fragments: `#home`, `#work/real-estate`, `#work/projects`, `#work/skills`, `#work/education`, `#life/wellness`, `#life/travel`, and `#life/travel/collection`. `professional` and `personal` fragments remain legacy aliases. Back/forward, deep links and language changes must retain a coherent location.
+GitHub Pages-safe routes use fragments: `#home`, `#work/skills`, `#work/experience`, `#work/projects`, `#work/education`, `#work/projects/sales-tracking`, `#life/wellness`, `#life/travel`, and `#life/travel/collection`. Former Work anchors (`real-estate`, `sales-marketing`, `data-analytics`, `sunlight`) and `professional`/`personal` page aliases remain available. Back/forward, deep links and language changes must retain a coherent location.
+
+## Approved spatial hierarchy — 2026-11-26
+
+Ying selected the final spatial-hierarchy case preview and requested the approach throughout the site. Separate the page introduction, primary content and supporting material by position and whitespace. Removing rules or enlarging titles alone is insufficient. The page/section title is the dominant text; item headings use a lighter 600 weight, leads 400, body 400 and supporting metadata 12–13px. Semantic type sizes and section/group/item gaps live only in `tokens.css`. Home’s existing illustrated bowl and Music’s serif exception retain their approved identity.
+
+Remove routine full-width dividers from page navigation, Work/Life sections, footer and detail dialogs. Retain visible focus outlines, useful table rules, meaningful chart marks and material details on receipts, menus, notebooks and Travel’s wooden frame. Text links use concise labels without decorative arrows.
+
+History-entry reading positions take priority on Back/Forward, with route memory for returning from a case. Explicit legacy role links focus their role heading. Language changes retain dashboard view, project, status, measure, selected month, chart scroll position and open floor/unit details. Single-project floor rows are native disclosures exposing real values to touch and keyboard users. Long supporting case content is available through native disclosures.
 
 ## Motion
 
@@ -80,3 +92,71 @@ Reserve image dimensions and the SVG viewBox; preload the single font and verify
 Run `node --test prototype/tests/*.test.cjs`; retain existing content checks and add focused geometry, routing and interaction checks for the new implementation. Keep local screenshots/test harnesses under ignored `prototype/qa/`. The pre-arc snapshot is `prototype/qa/archives/editorial-before-arc/`, a local-only rollback reference, not a runtime dependency.
 
 All work remains a **local preview awaiting Ying’s visual approval**. Do not push to the auto-deploying branch, retry a deployment or publish without her explicit approval of the current effect.
+
+## Preview, selection and text roles — 2026-11-26
+
+Projects listing uses a static, same-surface result figure: two sourced summary metrics and six project bars grouped as signed, in progress and available. It has one case link and no miniaturized dashboard controls. Text renders at its real UI size; do not shrink an entire app into a preview.
+
+The single-project case retains monthly signed-contract counts/value and a cumulative curve. Source dates remain in prepared JSON. Every month has a visible value/date and a 44px or larger target; months scroll inside the chart. Preserve the chart offset by project and keep the selected month visible across filtering, language changes and resize. Floor and unit details remain disclosures. Old original screenshot assets stay immutable; complete v2 captures have separate provenance.
+
+Work navigation uses real fragment links, one aria-current destination and one decorative sliding highlight. Capture the painted indicator before rerendering, translate its viewport position into the new track after revealing the destination, and cancel animations for reduced motion. Moving the horizontal navigator must never scroll the document.
+
+Shared type roles: overview display 64–96px; focused-view titles use the shared view token; Life chapters 32–40px; item titles 22–28px at weight 600; leads 19–22px; body 16px; controls 14px; metadata 13px. Photography follows the same Life chapter role. Use secondary ink for body, muted ink for metadata; retain Music’s approved serif exception and unchanged Home SVG type.
+
+## Life navigation and repository access — 2026-11-27
+
+Work and Life share `section-navigation.css`, the semantic renderer and the measured selection controller. Life keeps its six continuous chapters; its sticky capsule tracks the current reading position without writing a history entry for each scroll. Selected labels are revealed inside the horizontal capsule on narrow screens. The collection view retains the same six links, with Travel selected. Fresh collection visits start at the top; Back retains a saved reading position. At maximum document scroll, Wellness is current even in a tall window.
+
+The Sales tracking repository is linked beside View case on Projects and near the case introduction; its existing footer link remains. Use concise GitHub text and an accessible description without decorative arrows. Ying confirmed the four academic projects have no repositories yet; keep their existing project details until she supplies matching repository links.
+
+## Approved audit follow-up — 2026-11-27/28
+
+Home retains the continuous eight-sector SVG and immutable registered art. A single real Work/Life link pair is positioned over the decorative SVG labels on desktop and placed in normal flow above the bowl on phones. The same anchors remain mounted across responsive changes, preserving focus. Accessible names include What I do / Who I am and their Chinese equivalents. Phone text navigation exposes all eight chapter names with 44px targets; the corresponding artwork links remain tappable but leave the keyboard/accessibility route to the text links. A concise Applied AI / Analytics / Business line reads at normal UI size below the bowl on phones. The desktop center contains only the greeting and name, as refined by Ying on 2026-11-28. Phone content starts below the shared header rather than vertically centering a small bowl in a tall blank screen.
+
+Music treats a finite positive duration reached as playback ended even when Spotify reports isPaused=false. Completion stays terminal until a new selection or confirmed playback_started. Explicit pause settles immediately and late progress cannot undo it before a provider pause acknowledgement. Invalid payloads and old entities are ignored. A track switch is a failure-safe command: failed loading cannot commit an ID and replay the old entity. Failed/timed-out initialization is retryable and late/disposed controllers are ignored. Playback availability is described as preview/full listening through Spotify. The disc still rotates only on actual playback feedback and preserves its angle when paused.
+
+Sunlight introduces the sourced personal contribution before the interactive sample: shared tracking across 6 projects and nearly 1,000 units, consistent statuses/formula-driven rollups with Claude and Gemini assistance. Demo context appears before illustrative values in both preview and case. No new results are asserted. Work has a quiet Resume link; the preview has a visible Open PDF action and 44px Close target. Travel collection owns its h1 instead of repeating the Life header, while retaining the navigation, wooden frame, eleven destinations, exploring state and details.
+
+## Approved visual balance refinement — 2026-11-28
+
+Desktop Home removes the added capability line to restore the name-to-bowl whitespace; phone caption and navigation remain. The shared footer uses one compact group: Email, LinkedIn and GitHub icons, followed by Resume text. Use the original direct destinations, bilingual email accessible name/address tooltip, shared monochrome icon size and 44px targets; no standalone large email address. The pinned Phosphor 2.1.1 envelope icon shares the retained MIT license.
+
+Music keeps its reviewed seated character and all sleeve/list/playback behavior. The actor now uses 220×330px desktop and 170×255px phone boxes with tokenized offsets, calibrated for a restrained visual scale beside the sleeve and the other Life poses. Preserve the native 2:3 ratio and object-fit containment; the figure cannot intercept interactions.
+
+## Sunlight factual clarification — 2026-11-29
+
+Ying confirmed participation in 10+ Sunlight projects overall. Experience metric and role-detail context describe this as projects contributed to / 参与项目. This total is distinct from the sales-tracking system scope: retain the existing six-project / nearly 1,000-unit tracking claim and unchanged illustrative sample. Do not expand tracking coverage to 10+ based on the overall participation count. New user confirmation supersedes the former overall 6-project statistic; original résumé bytes and frozen audit remain untouched.
+
+## Approved Projects gallery direction — 2026-11-29
+
+Ying selected Clean Professional (the first displayed Projects concept). The focused Projects view uses one featured Sunlight case and four compact academic cards in a2×2 desktop grid, with illustration/copy pairs and a single native detail action. Phone cards stack. This is the approved exception to the former no-card rule: low-contrast same-surface groups with modest tokenized corners, no heavy border or window chrome. Keep the shared site frame, Montserrat page display and navigation.
+
+Source Sans3 is the additional reading-family exception, scoped to Projects gallery content and its introductory sentence. It is a local unmodified official Adobe variable WOFF2 with OFL/provenance. Shared display/nav and all Home/Life typography stay unchanged. Reading sizes and actions follow existing semantic tokens; Projects-specific sizes/surfaces/spacing live only in tokens.css.
+
+Use descriptive bilingual academic titles in both gallery and details; preserve former editorial names as story_title and original source methods. Four local raster illustrations are conceptual method studies, not output screenshots or evidence of results. Native1254px masters,640px WebP derivatives and hashes live in assets/projects/method-studies/. Keep the native source-backed six-project sample, illustrative-data labels, case route and GitHub access.
+
+Personal's “保持好奇、持续展开” concept is preview-only. It is not authorization to alter Home's eight sectors, Life's six chapters, approved figures or Travel magnets. The separate image board illustrates structure; existing registered artwork must be used for any later approved implementation.
+
+## Personal character retention — explicit correction, 2026-11-29
+
+Ying explicitly rejected the object-only Life overview: the repeatedly reviewed characters must remain visible at their existing approved prominence, sizes, poses and compositions. Preserve the six real character assets alongside their objects. Do not replace them with regenerated figures, small avatars, or an object gallery that moves the people out of the main experience. “保持好奇、持续展开” is a narrative direction, not permission to remove existing character compositions.
+
+She separately likes the tiramisu-latte/receipt element. The revised isolated preview combines a transparent cutout derived from her own P12 photo with the original apron-clad coffee figure and existing scrolling receipts. The other five character scenes remain unchanged. This combination and opening copy are awaiting visual approval; no Personal runtime implementation or publication has been authorized.
+
+## Approved Personal real-photo content — 2026-11-29
+
+Ying approved the character-preserving preview, curiosity wording and lightweight material adaptation. Apply A curious life, still unfolding. / 保持好奇，持续展开。 with the short current-interests introduction. Keep all six exact original figures, sizes, poses, alternating layouts and object interactions; do not use the rejected object-only overview. Home/Work/Travel/Music source and approved art remain unchanged.
+
+Coffee & Drinks retains #life/coffee and seven real receipts: tiramisu latte, rich coconut latte, matcha coconut water, matcha latte, strawberry matcha latte (glass-cup P23), Pomelo Garden / 柚见薄荷, Pineapple Breeze / 椰风菠影. P04is user-corrected matcha coconut water. P13andP14recipes use only Ying's supplied ingredients; P15duplicatesP13and is library-only. The approved P12cutout is on the receipt, while details show the actual photo. Cooking retains the book/character and #life/cooking;9source-backed dishes use a132pxscrollable menu and44pxtargets, defaulting to actualP06braised beef shank noodles. Real/edit attribution follows the selected photo.
+
+Reusable materials live in assets/personal-photos/foods-drinks/, organized as drinks/coffee,drinks/cocktails,cooking. Manifest/source hashes and edit provenance are retained; catalog.mjs is generated by scripts/prepare-personal-catalog.py and includes only named nonduplicate records. There are35usable photographs,16namedincludingP15variantandP17alternate,14unique website photos and91WebPderivatives. Pending names remain off the page. This authorizes local implementation, not publication.
+
+## Personal image bug-fix contract — 2026-11-29
+
+All seven drink receipts must use the same transparent photo-cutout treatment, canvas ratio and existing image scale; do not isolate only the featured tiramisu latte while showing full rectangular photographs for the others. Full-context photographs remain in details. Five new siblings follow the approved P12reference; original full photos and all original character art/poses/sizes remain immutable.
+
+P07homemade tiramisu uses the upright derivative in the menu and detail. Check actual visible candle/text direction, not just source dimensions or successful loading. Its original sideways photo stays in the library. New native PNGs, complete prompts, source SHA and serving derivatives are retained. This remains a local preview; publication requires Ying's approval.
+
+## Strawberry matcha and cocktail naming — 2026-11-29
+
+Ying identified the missing strawberry matcha latte, including its glass-cup version. P23 (glass tumbler + glass straw, beside cake roll) is the single receipt primary; P17 takeaway-cup version is named and saved as a library alternate. Both have independent transparent derivatives and prompt/hash provenance, while full original photos remain unchanged. Do not infer names for the other pending matcha photos. P13/P14cocktail receipt headings use the exact text “Ying's Bar”; other drinks retain Ying’s Café. Preserve the Coffee & Drinks chapter name, figure and carousel.

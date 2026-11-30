@@ -1,12 +1,18 @@
-import './editorial-content.js';
-import './i18n.js';
+import {mountLifeNavigation} from './components/life-navigation.js?v=18.2-strawberry-bar';
+import './editorial-content.js?v=17.0-project-gallery';
+import './i18n.js?v=17.0-project-gallery';
 import './magnet-art.js';
-import { renderHome, mountHome } from './home.js?v=10.4-presentation-art';
-import { renderWork } from './components/work.js?v=10.5-inner-art';
-import { renderLife, renderTravelCollection } from './components/life.js?v=10.5-inner-art';
-import { renderHeader, renderFooter, syncModeLabel } from './components/site-chrome.js';
-import { typewriter, reducedMotion } from './components/typewriter.js';
-import { parseRoute, routeKey } from './components/routes.mjs?v=10.5-inner-art';
+import { renderHome, mountHome } from './home.js?v=16.5-visual-balance';
+import { renderWork } from './components/work.js?v=17.0-project-gallery';
+import { renderWorkCase } from './components/work-case.mjs?v=16.5-visual-balance';
+import { mountWork } from './components/work-interactions.js?v=16.5-visual-balance';
+import {captureWorkNavigation} from './components/work-navigation.js?v=16.5-visual-balance';
+import { renderLife, renderTravelCollection, renderLifeDetail } from './components/life.js?v=18.2-strawberry-bar';
+import { mountLife } from './components/life-interactions.js?v=18.2-strawberry-bar';
+import { renderHeader, renderFooter, syncModeLabel } from './components/site-chrome.js?v=16.5-visual-balance';
+import { typewriter, reducedMotion } from './components/typewriter.js?v=16.5-visual-balance';
+import {createReadingMemory} from './components/reading-state.mjs?v=16.5-visual-balance';
+import { parseRoute, routeKey } from './components/routes.mjs?v=16.5-visual-balance';
 
 const $ = selector => document.querySelector(selector);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,6 +22,14 @@ const copy = (en, zh) => language === 'zh' ? zh : en;
 const t = (key, variables) => window.YingI18n.translate(key, language, variables);
 const localize = value => window.YingI18n.localize(value, language);
 let current = null, dispose = () => {}, previousFocus = null;
+const readingMemory=createReadingMemory();
+let currentEntry=null,entrySequence=0;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function historyEntry(){
+ let key=history.state?.yingEntry;
+ if(!key||history.state?.yingHash!==location.hash){key=Date.now().toString(36)+'-'+(++entrySequence);history.replaceState({...history.state,yingEntry:key,yingHash:location.hash},'',location.href);}
+ return key;
+}
 const main = $('#main'), dialog = $('#detail');
 
 function updateChrome(home) {
@@ -28,17 +42,21 @@ function updateChrome(home) {
 }
 function pageHeading(page) {
   const work = page === 'work';
-  return `<header class="page-header"><p class="kicker">${work ? copy('Professional','职业篇章') : copy('Personal','生活篇章')}</p><h1 class="page-title">${work ? 'WORK' : 'LIFE'}<span class="accent-period">.</span></h1><p class="accent-line" data-typewriter>${work ? copy('A practical mind. A curious perspective.','以务实的思考，保留好奇的视角。') : copy('A life, in all its little details.','生活，藏在每一个小小的细节里。')}</p></header>`;
+  return `<header class="page-header"><p class="kicker">${work ? copy('Professional','职业篇章') : copy('Personal','生活篇章')}</p><h1 class="page-title" tabindex="-1">${work ? 'WORK' : 'LIFE'}<span class="accent-period">.</span></h1><p class="accent-line" data-typewriter>${work ? copy('Applied AI. Grounded in business.','AI 应用，落在业务里。') : copy('A curious life, still unfolding.','保持好奇，持续展开。')}</p>${work?'':`<p class="life-intro">${copy('A few current interests, with room for whatever comes next.','一些当下的热爱，和更多尚未遇见的可能。')}</p>`}</header>`;
 }
 function goToAnchor(anchor, { instant = false } = {}) {
   if (!anchor) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
   const target = document.getElementById(anchor);
+  target?.querySelector('h2[tabindex],h3[tabindex]')?.focus({preventScroll:true});
   target?.scrollIntoView({ block: 'start', behavior: instant || reducedMotion() ? 'instant' : 'smooth' });
 }
 function renderRoute({ force = false, focus = false } = {}) {
-  const next = parseRoute(location.hash);
+  const next = parseRoute(location.hash),nextEntry=historyEntry();
+  if(current)readingMemory.save(currentEntry,routeKey(current),window.scrollY);
   const changed = !current || routeKey(next) !== routeKey(current) || force;
   if (changed) {
+    const snapshot=force&&next.page==='work'&&current&&routeKey(current)===routeKey(next)?dispose.snapshot?.():undefined;
+    const previousNavigation=!force&&current?.page==='work'&&next.page==='work'?captureWorkNavigation(main):null;
     dispose(); dispose = () => {};
     if (dialog.open) dialog.close();
     updateChrome(next.page === 'home');
@@ -47,16 +65,27 @@ function renderRoute({ force = false, focus = false } = {}) {
       main.innerHTML = renderHome(language);
       dispose = mountHome(main, language);
     } else {
-      main.innerHTML = `<div class="page content-frame">${pageHeading(next.page)}${next.page === 'work' ? renderWork(language) : next.collection ? renderTravelCollection(language) : renderLife(language)}</div>`;
+      const body = next.page === 'work' ? next.project ? renderWorkCase(language) : renderWork(language,pageHeading('work'),next.section) : next.collection ? renderTravelCollection(language) : pageHeading('life') + renderLife(language,next.anchor);
+      main.innerHTML = `<div class="page content-frame">${body}</div>`;
       const line = main.querySelector('[data-typewriter]');
-      dispose = typewriter(line, line.textContent);
+      const disposeType = line ? typewriter(line, line.textContent) : () => {};
+      const disposeLifeNav=next.page==='life'?mountLifeNavigation(main):()=>{};
+      const disposeLife = next.page === 'life' && !next.collection ? mountLife(main, language) : () => {};
+      const disposeWork = next.page === 'work' ? mountWork(main, language,snapshot,previousNavigation) : () => {};
+      dispose = () => { disposeType(); disposeLifeNav(); disposeLife(); disposeWork(); };
+      dispose.snapshot=disposeWork.snapshot;
     }
     main.classList.remove('page-enter'); void main.offsetWidth; main.classList.add('page-enter');
     if (focus) main.focus({ preventScroll: true });
   }
-  current = next;
-  document.title = `Ying Jin — ${next.page === 'home' ? 'Work & Life' : next.collection ? copy('The Travel Collection','旅行收藏') : next.page === 'work' ? copy('Work','职业篇章') : copy('Life','生活篇章')}`;
-  requestAnimationFrame(() => { if (next.collection) window.scrollTo({ top: 0, behavior: 'instant' }); else goToAnchor(next.anchor, { instant: changed }); });
+  current = next;currentEntry=nextEntry;
+  document.title = `Ying Jin — ${next.page === 'home' ? 'Work & Life' : next.collection ? copy('The Travel Collection','旅行收藏') : next.project ? copy('Sales Tracking Case','销售追踪系统案例') : next.page === 'work' ? copy('Work','职业篇章') : copy('Life','生活篇章')}`;
+  requestAnimationFrame(() => {
+    const destination=readingMemory.restore({entry:nextEntry,route:routeKey(next),anchor:next.anchor,section:next.section,work:next.page==='work',collection:next.collection});
+    if(destination.anchor)goToAnchor(destination.anchor,{instant:changed});
+    else window.scrollTo({top:destination.top,behavior:'instant'});
+    if(focus&&next.page==='work'&&!(destination.anchor&&next.anchor!==next.section))main.querySelector('h1')?.focus({preventScroll:true});
+  });
   $('#status').textContent = copy(`Opened ${next.page === 'home' ? 'home' : next.page}`, `已打开${next.page === 'home' ? '封面' : next.page === 'work' ? '职业篇章' : '生活篇章'}`);
 }
 function experienceBody(id) {
@@ -68,12 +97,14 @@ function placeBody(id) {
   return `<article class="place-detail"><div class="place-detail-art" aria-hidden="true">${window.YingMagnets.svg(id)}</div><div><p class="kicker">${escapeHTML(place.region)}</p><h2 id="detail-title">${escapeHTML(place.title)}<span class="accent-period">.</span></h2><p>${escapeHTML(place.line)}</p><p>${escapeHTML(place.description)}</p>${place.locked?'':`<p class="muted">${t('topicContentNote')}</p>`}</div></article>`;
 }
 function openDialog(kind, id, trigger) {
+  const lifeBody = kind === 'life' ? renderLifeDetail(...id.split(':'), language) : null;
+  if (kind === 'life' && !lifeBody) return;
   previousFocus = trigger; dialog.dataset.kind = kind;
   $('#resume-save').hidden = kind !== 'resume';
   $('#resume-save').textContent = copy('Download','下载');
   $('[data-close-detail]').textContent = copy('Close','关闭');
-  $('#detail-kicker').textContent = kind === 'resume' ? copy('Resume','简历') : kind === 'place' ? copy('Travel collection','旅行收藏') : copy('Selected work','职业篇章');
-  $('#detail-content').innerHTML = kind === 'resume' ? `<h2 id="detail-title" class="sr-only">${t('resumePreview')}</h2><a class="resume-document" href="assets/docs/Ying-Jin-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="${t('resumeOpen')}"><img src="assets/docs/Ying-Jin-Resume-preview.webp" width="1323" height="1871" alt="${t('resumePreview')}"></a>` : kind === 'place' ? placeBody(id) : experienceBody(id);
+  $('#detail-kicker').textContent = kind === 'resume' ? copy('Resume','简历') : kind === 'place' ? copy('Travel collection','旅行收藏') : kind === 'life' ? copy('Life, in the details','生活里的细节') : copy('Selected work','职业篇章');
+  $('#detail-content').innerHTML = kind === 'resume' ? `<h2 id="detail-title" class="sr-only">${t('resumePreview')}</h2><a class="text-link resume-open" href="assets/docs/Ying-Jin-Resume.pdf" target="_blank" rel="noopener noreferrer">${copy('Open PDF','打开 PDF')}</a><a class="resume-document" href="assets/docs/Ying-Jin-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="${t('resumeOpen')}"><img src="assets/docs/Ying-Jin-Resume-preview.webp" width="1323" height="1871" alt="${t('resumePreview')}"></a>` : kind === 'place' ? placeBody(id) : kind === 'life' ? lifeBody : experienceBody(id);
   if (!dialog.open) dialog.showModal();
   $('[data-close-detail]').focus({ preventScroll: true });
   $('.dialog-shell').classList.remove('page-enter'); void $('.dialog-shell').offsetWidth; $('.dialog-shell').classList.add('page-enter');
@@ -88,16 +119,18 @@ function toggleMode() {
 document.addEventListener('click', event => {
   const target = event.target.closest('a,button'); if (!target) return;
   if (target.matches('.skip-link')) { event.preventDefault(); main.focus({preventScroll:true}); main.scrollIntoView({block:'start',behavior:'instant'}); }
+  else if (target.matches('a[href^="#life/"],a[href^="#work/"]') && target.getAttribute('href') === location.hash) { event.preventDefault(); const route=parseRoute(location.hash); if(route.section===route.anchor)window.scrollTo({top:0,behavior:reducedMotion()?'instant':'smooth'});else goToAnchor(route.anchor); }
   else if (target.matches('[data-mode-toggle]')) toggleMode();
   else if (target.matches('[data-language-toggle]')) {
     const scroll = window.scrollY;
     language = language === 'en' ? 'zh' : 'en';
     try { localStorage.setItem('ying-language',language); } catch {}
     renderRoute({ force: true });
-    requestAnimationFrame(() => window.scrollTo({ top: scroll, behavior:'instant' }));
+    requestAnimationFrame(() => { window.scrollTo({ top: scroll, behavior:'instant' }); document.querySelector('[data-language-toggle]')?.focus({preventScroll:true}); });
   } else if (target.matches('[data-resume]')) { event.preventDefault(); openDialog('resume', null, target); }
   else if (target.matches('[data-close-detail]')) dialog.close();
   else if (target.matches('[data-experience]')) openDialog('experience',target.dataset.experience,target);
+  else if (target.matches('[data-life-object]')) openDialog('life',target.dataset.lifeObject,target);
   else if (target.matches('[data-place]')) openDialog('place',target.dataset.place,target);
 });
 dialog.addEventListener('close', () => { previousFocus?.isConnected && previousFocus.focus({ preventScroll:true }); });

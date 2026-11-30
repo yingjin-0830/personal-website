@@ -1,0 +1,12 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "edit_target": "cooking/p09-original.webp",
+  "input_sha256": "11d50754d3fdd4c6114dbcba37f450efd44518dc5b28f640ed435c9ca2e9b2dc",
+  "native": "drinks/coffee/source/p09-cutout.png",
+  "native_sha256": "c2a39b548c2fac1d2bd3ae33906299ab92f36fe20e33f345170455ab93b1a45c",
+  "serving": "drinks/coffee/p09-cutout.webp",
+  "serving_sha256": "1bfd1ee5c77a7d86e855078382f47190bbee816d2c56c248bf49eda57e25b6d9",
+  "prompt": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. The target is ONLY the matcha latte glass in the UPPER RIGHT, beside the toast. Preserve the actual rounded clear tumbler, green foamy top, opaque pale milk layer, existing metal spoon and liquid level. Remove the toast, plate, keyboard and table. Do not add mint leaves, straw or garnish.",
+  "notes": "AI-assisted derivative. Original photograph retained; extraction may reconstruct occluded/cropped edges. Original character art is unrelated and unchanged."
+}

@@ -1,0 +1,12 @@
+/* Shared liquid section navigation for Work and Life. */
+.section-nav {position:sticky;top:var(--space-2);z-index:20;width:max-content;max-width:100%;padding-block:var(--space-2);}
+.section-nav-scroll {position:relative;max-width:100%;overflow-x:auto;scrollbar-width:none;border:1px solid var(--nav-edge);border-radius:var(--pill-radius);background:var(--nav-glass);box-shadow:var(--nav-shadow);-webkit-backdrop-filter:blur(var(--nav-blur)) saturate(var(--nav-saturation));backdrop-filter:blur(var(--nav-blur)) saturate(var(--nav-saturation));}
+.section-nav-scroll::-webkit-scrollbar {display:none;}
+.section-nav-track {display:flex;position:relative;isolation:isolate;width:max-content;padding:var(--space-1);}
+.section-nav a {position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch-target);padding-inline:var(--space-4);font-size:var(--text-ui);font-weight:var(--weight-label);text-decoration:none;color:var(--muted);border-radius:var(--pill-radius);white-space:nowrap;}
+.section-nav a[aria-current] {font-weight:var(--weight-item);color:var(--ink);background:var(--nav-highlight);}
+.section-nav[data-highlight='ready'] a[aria-current] {background:none;}
+.section-nav a:not([aria-current]):hover,.section-nav a:focus-visible {color:var(--ink);}
+.section-nav a:focus-visible {outline-offset:calc(var(--space-1) * -1);}
+.section-nav-indicator {position:absolute;left:0;top:var(--space-1);bottom:var(--space-1);opacity:0;pointer-events:none;border:1px solid var(--nav-highlight-edge);border-radius:var(--pill-radius);background:var(--nav-highlight);box-shadow:var(--nav-highlight-shadow);}
+.section-nav[data-highlight='ready'] .section-nav-indicator {opacity:1;}

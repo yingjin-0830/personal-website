@@ -1,0 +1,17 @@
+# Professional — clear entries, visible evidence
+
+Approved by Ying in the conversation on 2026-11-26, followed by the explicit request to implement. Audience: AI, Analyst, Business, Marketing/Product hiring readers. Homepage's four Professional entries are Skills, Experience, Projects and Education. AI appears in the Skills subtitle and real cases; industry is context within Experience. Projects includes professional and academic work.
+
+Keep the continuous eight-sector bowl and original registered scene/cut pairs immutable. Reassign approved neutral analytical/presentation scenes to the three work entries; the real-estate scene remains archived and is no longer a homepage entry. Preserve the Education pair and all four Life entries. Keep typography, palette, spacing and motion in tokens, English/Chinese, themes, native scrolling, accessibility, footer/Resume, and old fragment aliases.
+
+Work becomes an evidence-led page within the existing design system: compact split introduction with the actual dashboard preview; four matching section links; capability groups linked to evidence; sourced career timeline with a Sunlight case entry; a prominent sales-tracking project plus four academic studies; retained education. The Sunlight experience gives role/scope/contribution and links to the same case that Projects promotes, avoiding duplicate long-form content. Academic studies use sourced methods and expandable source narratives; do not invent charts or outcomes in the absence of original output files.
+
+One full-width case route, `#work/projects/sales-tracking`, tells the Sunlight system story: business problem, personal contribution, schema/status decisions, AI collaboration and validation, source→roll-up→dashboard, two actual sample screenshots, and user-activated official online demo. Screenshots come from Ying's supplied repository with source commit and hashes. Demo content is visibly labelled illustrative; 983 units, prices and sample signed value never become personal achievements. Real scope remains six projects and nearly 1,000 units as supplied. AI is an assisted implementation workflow, not an AI function claimed inside the sample dashboard.
+
+Load the remote iframe only after user activation; retain a direct online-demo link and source link, a load-failure message and cleanup on navigation. On phones prioritize opening the full-size demo. Preserve fragment navigation/back/forward and meaningful heading focus. All meaningful interactions must work without hover; reduced motion uses final states.
+
+Approaches considered: a GitHub-only link is weak evidence for nontechnical readers; embedding the entire long dashboard in the career timeline disrupts reading. Selected: actual preview → site case → optional large interactive demo, alongside a concise timeline.
+
+Keep the existing isolated baseline-derived worktree and confirmed Personal changes. Do not modify frozen audits, main, deployment branch or publish. Deliver a local browser-verified preview at 1440/1024/390 plus short/narrow sizes. Report physical-device, Safari and Lighthouse gaps separately.
+
+User addition during implementation: Education includes attendance ranges and official school logos. User-confirmed dates: Duke July 2023 to May 2024; UIBE September 2019 to June 2023. Show month/year in both languages, retain the provided graduation statements in source data and keep the supplied Resume PDF unchanged. Use unmodified public Duke wordmark and UIBE emblem assets with source hashes; maintain proportions and readable surfaces in both themes.

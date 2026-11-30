@@ -1,0 +1,12 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "edit_target": "drinks/coffee/p17-original.webp",
+  "input_sha256": "c597e2347c72583bca24b4d737912de1384c720413189ca297cd9de8293d0bf2",
+  "native": "drinks/coffee/source/p17-cutout.png",
+  "native_sha256": "a8792d9e30b19ad2aa78375ba4044d011d798bc86dfa67a76fa6e24249b2070a",
+  "serving": "drinks/coffee/p17-cutout.webp",
+  "serving_sha256": "9d91e5cbcf6444bc5b8a27da7bade21f2c6b621e994357861ba731ee53b03fca",
+  "prompt": "Use case: background-extraction. Image 1 is Ying's actual strawberry matcha latte photograph, the edit target. Image 2 is ONLY the photographic cutout treatment and 4:5 portrait canvas reference; do not borrow its glass or tiramisu ingredients. Extract the single real drink from Image 1 onto genuine transparent alpha. Preserve the exact clear disposable cup and its clear lid, proportions, perspective, matcha-green top layer, pale milk middle with strawberry swirls and deep red fruit layer at the base. Preserve actual irregular layers, colors and texture rather than redesigning the drink. Center the whole upright cup including its complete lid and base on a 4:5 portrait canvas with about 7 percent top/bottom breathing room. Natural photo-based light and clean edges consistent with the reference. Remove the countertop and all background; no floor plane, broad shadow, labels, text, logos, garnish, straw, new ingredients, replacement vessel, illustration or opaque/checkerboard background. Lightly neutralize the original green cast on the clear plastic only, preserving the source beverage colors. Keep this recognizably the same homemade drink.",
+  "notes": "AI-assisted background extraction. Full original photograph and original character art remain unchanged."
+}

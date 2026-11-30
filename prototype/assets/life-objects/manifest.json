@@ -1,0 +1,173 @@
+{
+  "purpose": "Approved Life object chapters; generated sample images, new character poses and material artwork",
+  "date": "2026-11-25",
+  "assets": [
+    {
+      "name": "coffee-latte",
+      "source_png": "coffee-latte.png",
+      "serving_file": "coffee-latte.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": false,
+      "sample_imagery": true,
+      "source_sha256": "35d721692cc5b776638a86227664660a932a464a049a1f45157733ef2be99cd5",
+      "serving_sha256": "cc4455d3e91327dec3fb85aac333586466cb24095cc596fcc6d2a9473ec32e1f",
+      "encoding": "WebP quality88; native dimensions",
+      "bytes": 155116
+    },
+    {
+      "name": "coffee-pourover",
+      "source_png": "coffee-pourover.png",
+      "serving_file": "coffee-pourover.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": false,
+      "sample_imagery": true,
+      "source_sha256": "c1a7beef1879d4efc411947e2eda3b5cf0d4934b55fc361ba2ca2dade4bce35f",
+      "serving_sha256": "0742352d97b0077adf46dfeee05029c540d68153b028d4c272f3cc74dc304848",
+      "encoding": "WebP quality88; native dimensions",
+      "bytes": 139270
+    },
+    {
+      "name": "coffee-iced",
+      "source_png": "coffee-iced.png",
+      "serving_file": "coffee-iced.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": false,
+      "sample_imagery": true,
+      "source_sha256": "388d60fc0c4282398e35635a37cd5b4aac02bbfd3ffb9e0b77dea5d11aee47f1",
+      "serving_sha256": "8b3db5b63ab556b660de5dea56a84a1254018127ede6a37b1b7b61ffd0d5a72d",
+      "encoding": "WebP quality88; native dimensions",
+      "bytes": 100922
+    },
+    {
+      "name": "coffee-espresso",
+      "source_png": "coffee-espresso.png",
+      "serving_file": "coffee-espresso.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": false,
+      "sample_imagery": true,
+      "source_sha256": "7b6ad96cd83febb6d63941393e6c1d2157a8cfb423d055424096bb8810e6fd5a",
+      "serving_sha256": "2bf91e45310c78fb1dc8d3b388643b75a0482db1af2976a29ae7c5e6e53e3db2",
+      "encoding": "WebP quality88; native dimensions",
+      "bytes": 123296
+    },
+    {
+      "name": "beef-noodles",
+      "source_png": "beef-noodles.png",
+      "serving_file": "beef-noodles.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": false,
+      "sample_imagery": true,
+      "source_sha256": "c60c26a8de2da5cb6559b77ff781f29c7f3999cc54c98d8184e35aa473981928",
+      "serving_sha256": "f6a623174988629687068322697218bc4a0bc624e41ca6a8adc36c2029d0d239",
+      "encoding": "WebP quality88; native dimensions",
+      "bytes": 176812
+    },
+    {
+      "name": "city-light",
+      "source_png": "city-light.png",
+      "serving_file": "city-light.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": false,
+      "sample_imagery": true,
+      "source_sha256": "6fc8323b9400df74f9bd0b351ce5d6eaedea2a41e711ab8fae12a04807712449",
+      "serving_sha256": "8045147994dae1c375fe49b1e77647f7034cfdaea6110bb32757311a0a3238a0",
+      "encoding": "WebP quality88; native dimensions",
+      "bytes": 229058
+    },
+    {
+      "name": "open-book",
+      "source_png": "open-book.png",
+      "serving_file": "open-book.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "sample_imagery": false,
+      "source_sha256": "4d901f445f0ed3afd9702766a272d1017e023653038f18e6f42d166517b7a6f7",
+      "serving_sha256": "6b2878e5154dcec9ce305628f980d96c63e63a662537d2aeb323c01135aa62bb",
+      "encoding": "lossless WebP; native canvas and alpha",
+      "bytes": 1638476
+    },
+    {
+      "name": "vinyl-record",
+      "source_png": "vinyl-record.png",
+      "serving_file": "vinyl-record.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "sample_imagery": false,
+      "source_sha256": "4574868dfd9ce499119d4675c65df50e94adc4d3bead9c697787f9f4d4034baf",
+      "serving_sha256": "ef75f85fc28b7b3f73a754bc72e4ba8871b3ad0710b401e8b2b1c28f4ec90c2f",
+      "encoding": "lossless WebP; native canvas and alpha",
+      "bytes": 739458
+    },
+    {
+      "name": "cooking-noodles-cut",
+      "source_png": "cooking-noodles-cut.png",
+      "serving_file": "cooking-noodles-cut.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "transparent": true,
+      "sample_imagery": false,
+      "source_sha256": "30df07083d53dcf2d0fb4f4e4b37fa1de626522ecaa16ed14969de6f502a7a02",
+      "serving_sha256": "0936104e297235dd66897d914a87ec508804b4303090a3d992c2ddbf1c194a09",
+      "encoding": "lossless WebP; native canvas and alpha",
+      "bytes": 645818
+    },
+    {
+      "name": "wellness-notes-cut",
+      "source_png": "wellness-notes-cut.png",
+      "serving_file": "wellness-notes-cut.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "sample_imagery": false,
+      "source_sha256": "c1fe6b87f2d2833e0f386882e9234909839d86bcc2f1cf3ab6e8f75c478ed4b8",
+      "serving_sha256": "8ea77d11ea58e6d9716366ba6ac2379329e08aafb81066cb388ce24863d62812",
+      "encoding": "lossless WebP; native canvas and alpha",
+      "bytes": 870206
+    },
+    {
+      "name": "record-sleeve",
+      "source_png": "record-sleeve.png",
+      "serving_file": "record-sleeve.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "sample_imagery": false,
+      "source_sha256": "6aea288bbf3c44e0b090a1de09757d198e87e5f795a4ed1c65b84f34acba3c71",
+      "serving_sha256": "d6f710cf61aaf7a90eb58624eb89013134ae0550dba686dcebe57a21aee1b420",
+      "encoding": "WebP quality92, alpha quality100; native canvas; exact alpha verified",
+      "bytes": 304352,
+      "reference": "Approved frameless Music visual exec-a0f5631a-a50a-47d4-b6b5-2a06675ba088.png",
+      "generation": "Built-in ImageGen, 2026-11-26; standalone printed sleeve with paper texture and terracotta arcs"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "asset": "coffee-latte.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "provenance": "AI-generated SAMPLE imagery; not the user's actual photo",
+  "tool": "Built-in image_gen (image_gen__imagegen)",
+  "use_case": "photorealistic-natural",
+  "original_output": "/Users/jinying/.codex/generated_images/01a215fd-1dca-7f03-a8a3-a8d0f9320e2f/exec-e6ae73ee-d66a-4f1d-8175-af7b9bb5a2a5.png",
+  "processing": "Resampled original 1254x1254 square to requested 1024x1024 with macOS sips; no crop or content edits.",
+  "prompt": "Use case: photorealistic-natural\nAsset type: SAMPLE editorial coffee photograph for a personal website café receipt card.\nPrimary request: Create one square 1024x1024 real photographic image of an ivory ceramic cup containing a beautiful latte with crisp, organic rosetta latte art, resting on a warm wooden café table.\nScene/backdrop: Quiet café table, only the cup and subtle wood surface visible.\nStyle/medium: Authentic editorial food photography, naturally textured, refined but believable.\nComposition/framing: Tight natural composition, slightly elevated angle so the latte art reads clearly, cup prominent and fully visible, square edge-to-edge photo.\nLighting/mood: Gentle window light, calm and intimate.\nColor palette: Muted copper, cream, and warm brown.\nMaterials/textures: Glazed ivory ceramic, fine milk foam, rich espresso crema, warm real wood grain.\nConstraints: Single image. No people, no hands, no text, no logos or branding, no border or framing, no watermark. This is sample imagery, not a photograph of the user."
+}

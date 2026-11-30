@@ -1,0 +1,13 @@
+{
+  "asset": "city-light.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "source": "AI-generated with built-in image_gen tool",
+  "status": "Generated sample visual study; not the user's actual photography or a record of the user's travel.",
+  "generatorOutput": "/Users/jinying/.codex/generated_images/01a215fd-420f-70d0-a8dc-c2c1287dbad2/exec-268ce32f-a038-4f7c-af34-9046e08c4774.png",
+  "processing": "Resized from 1254×1254 to 1024×1024 with macOS sips.",
+  "visualInspection": "Warm afternoon light, brownstone masonry, cream sash windows, dark navy ironwork, soft tree shadows; no people, captions or branding visible.",
+  "prompt": "Use case: photorealistic-natural\nAsset type: square 1024x1024 photographic visual study for a personal photography website.\nPrimary request: warm late-afternoon sunlight on a quiet New York brownstone street, observed through architectural window details and gentle shadows.\nScene/backdrop: a calm residential New York brownstone streetscape with warm rust-brown stone facades, tall cream-trimmed sash windows, and subtle dark navy ironwork.\nStyle/medium: natural editorial architectural photography with realistic masonry and reflected light.\nComposition/framing: square 1024x1024 photograph, considered intimate streetscape composition featuring architectural window details and partial adjoining facades, gentle perspective and a small hint of quiet sidewalk.\nLighting/mood: low late-afternoon sunlight softly illuminating stone and window frames, gentle elongated shadows, quiet observational mood.\nColor palette: warm cream, muted rust, subdued navy, restrained natural color.\nConstraints: no recognizable people, captions, text, logos, watermarks, signage, graphic overlays, illustration, or collages. This is explicitly generated SAMPLE imagery for a visual study, not a photograph taken by the user or a record of the user's travel. Do not print this disclosure in the image."
+}

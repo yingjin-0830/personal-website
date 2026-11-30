@@ -1,0 +1,67 @@
+{
+  "recorded_at_utc": "2026-11-29T17:28:54.477248+00:00",
+  "source": {
+    "path": "/Users/jinying/.codex/worktrees/life-object-chapters/Personal Website/prototype/qa/projects-gallery/source-assets/retail-risk.png",
+    "width": 1254,
+    "height": 1254,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 2103435,
+    "sha256": "072f1ffe243d5616a6f6dad1e597c58ffc749a8a2ef9458c42e9b7a4e24d78f1"
+  },
+  "serving": {
+    "path": "/Users/jinying/.codex/worktrees/life-object-chapters/Personal Website/prototype/assets/projects/method-studies/retail-risk.webp",
+    "width": 640,
+    "height": 640,
+    "format": "WEBP",
+    "mode": "RGB",
+    "bytes": 16760,
+    "sha256": "c01514576f7cd2857a886ce26eba5666c6a2969bfcecf00f3d6b15ba78f31ef7"
+  },
+  "generated_master": {
+    "path": "/Users/jinying/.codex/generated_images/01a22858-e32f-7780-9db3-20852d64cd39/exec-80f16069-417c-4318-b4be-12d294eb6fd8.png",
+    "width": 1254,
+    "height": 1254,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 2103435,
+    "sha256": "072f1ffe243d5616a6f6dad1e597c58ffc749a8a2ef9458c42e9b7a4e24d78f1"
+  },
+  "visual_reference": {
+    "path": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/food-drink-assets/projects/preview-1.png",
+    "width": 1448,
+    "height": 1086,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1713205,
+    "sha256": "206608cf759cdbc8d62f7fdd79228288568729c4caaaab6abaec4e30716706f9"
+  },
+  "asset": "retail-risk",
+  "generation": {
+    "tool": "built-in image_gen",
+    "intent": "generate",
+    "use_case": "infographic-diagram",
+    "requested_size": [
+      1024,
+      1024
+    ],
+    "native_output_preserved": true,
+    "prompt": "Use case: infographic-diagram.\nAsset type: one individual conceptual method illustration for a portfolio academic-project thumbnail, raster PNG, square 1024 × 1024.\nPrimary request: create a quiet, balanced retail financial risk framework diagram. This is an illustration of a method, not measured analytical results.\nReference aesthetic described: soft ivory/beige small tiles on a nearly uniform warm ivory background, fine taupe connector lines, a central very muted pale peach tile. Refined neutral conceptual diagram, spacious and clean, gently tactile flat illustration with extremely subtle paper texture, crisp precise lines and legible small text. No enclosing app UI or card boundary.\nComposition: the central tile says “Risk” then “Framework” on two centered lines. Exactly six surrounding factor tiles, arranged in three balanced rows of two, flanking the center with clear negative space and elegant thin right-angle taupe connectors. Six factor tiles are visually equal. Top pair Political and Economic; middle pair Social and Technological; lower pair Environmental and Legal. All six connect to the central Risk Framework tile in a coherent diagram. Keep the overall diagram centered with generous even canvas margins. Typography should remain clean at a 220 × 220 thumbnail size; full labels must not be clipped.\nText (verbatim, no other text): Central: “Risk Framework”. Top-left: large “P” with smaller “Political” underneath. Top-right: large “E” with smaller “Economic” underneath. Middle-left: large “S” with smaller “Social” underneath. Middle-right: large “T” with smaller “Technological” underneath. Lower-left: large “E” with smaller “Environmental” underneath. Lower-right: large “L” with smaller “Legal” underneath.\nStyle: minimalist professional concept illustration, plain dark warm taupe modern sans-serif lettering, clean geometric soft rectangular tiles with modest corner rounding, understated surface depth, subtle ivory/beige tile fills, restrained very pale peach center. No strong shadows, no gradients except barely perceptible material variation, no glow.\nConstraints: render all six PESTEL factors correctly and completely. No numeric scores, no metrics, no charts, no risk levels or invented results. No extra icons, no title heading, no footer, no branding, no watermark, no border around the image, no dashboard, no UI controls. Do not include any web page layout or project caption. Output one finished illustration only at 1024 × 1024 pixels."
+  },
+  "reference_role": "The reference was inspected visually to match the bottom-right Retail Financial Risk thumbnail aesthetic; the generated illustration corrects the reference miniature's incomplete factor set to all six PESTEL factors.",
+  "encoding": {
+    "tool": "cwebp",
+    "command": "cwebp -q 90 -resize 640 640 prototype/qa/projects-gallery/source-assets/retail-risk.png -o prototype/assets/projects/method-studies/retail-risk.webp",
+    "operations": [
+      "resize to 640 × 640",
+      "WebP quality 90 encoding"
+    ],
+    "source_edits": "None; the generated master is copied byte for byte at its actual native dimensions."
+  },
+  "conceptual_note": "Conceptual illustration of the PESTEL risk framework: Political, Economic, Social, Technological, Environmental and Legal. This is a method illustration, not measured analysis. No numeric scores, risk levels, metrics, claims or project results are represented.",
+  "verification": {
+    "visual_review": "All six factor labels and Risk Framework are present and correctly spelled; balanced neutral tiles and taupe connectors; no app UI or card boundary.",
+    "file_validation": "PNG source matches generated master SHA-256; serving WebP is 640 × 640.",
+    "publication": "Local asset only; no browser verification or publication performed."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "asset": "Household Income Analysis conceptual relationship illustration",
+  "note": "Conceptual illustration of household roles and income relationships. It represents no research results, measured values, or performance claims. Roles, Income and Household are diagram labels only.",
+  "generator": "Built-in image_gen tool",
+  "prompt": "Use case: stylized-concept.\nAsset type: one individual square raster portfolio project thumbnail.\nInput image: the supplied Projects page is a visual reference only. Match specifically the Household Income Analysis illustration in the top-right academic project card of the desktop grid. Do not reproduce the surrounding page or card.\nPrimary request: create one elegant conceptual relationship illustration matching that household diagram. On the left, vertically arrange two small soft beige paper tiles. The top tile contains a simple taupe people/roles icon above the exact word \"Roles\". The bottom tile contains a simple taupe stacked-coins icon above the exact word \"Income\". Connect both left tiles using thin taupe lines and one restrained bracket-like connection to a single soft muted-peach tile on the right. The right tile contains a small simple burnt-orange house icon above the exact word \"Household\".\nScene/backdrop: uninterrupted warm ivory ground with extremely subtle paper texture.\nStyle/medium: refined soft paper-like diagram shapes; quiet polished conceptual method art; restrained rounded tile corners and very subtle material depth, faithful to the selected reference. Match the neutral ivory, beige, taupe and muted peach palette and soft visual weight of the accompanying vegetable classification and horse method illustrations.\nComposition/framing: square composition, two left tiles and one right household tile balanced around a central connector. Comfortable generous internal margins; all tiles, icons, connectors and labels fully visible and readable when the entire square is displayed at 220 × 220 pixels. Place labels clearly below icons with simple dark neutral sans-serif lettering.\nText (verbatim): \"Roles\", \"Income\", \"Household\". Spell all three exactly. No other text.\nConstraints: conceptual illustration of household roles and income relationships, never measured results. No measured values, statistics, numbers, claims, outer card, border, enclosing panel, UI, page title, button, logos, watermark, or extra objects. One asset only.",
+  "reference": {
+    "path": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/food-drink-assets/projects/preview-1.png",
+    "sha256": "206608cf759cdbc8d62f7fdd79228288568729c4caaaab6abaec4e30716706f9",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "bytes": 1713205
+  },
+  "generated": {
+    "path": "/Users/jinying/.codex/generated_images/01a22858-9cb0-7321-82ca-352900de2dfa/exec-841a295c-1d77-4f4a-ac72-8f5e530ff0d2.png",
+    "sha256": "0f051be85768409dd1a1b361a87483f481934d696d9c259474e5ade621337159",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "bytes": 2054437
+  },
+  "source": {
+    "path": "prototype/qa/projects-gallery/source-assets/household.png",
+    "sha256": "0f051be85768409dd1a1b361a87483f481934d696d9c259474e5ade621337159",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "bytes": 2054437
+  },
+  "serving": {
+    "path": "prototype/assets/projects/method-studies/household.webp",
+    "sha256": "8fb6790337bcbc02927a8eef321e87a157e7a7bd7fb75869a90cae89c8b6ffec",
+    "width": 640,
+    "height": 640,
+    "mode": "RGB",
+    "bytes": 14756
+  },
+  "preservation": "Source PNG is a byte-identical copy of the generated native master, preserved without normalization.",
+  "encoding": {
+    "tool": "cwebp",
+    "arguments": "-q 90 -resize 640 640",
+    "source": "prototype/qa/projects-gallery/source-assets/household.png",
+    "note": "Serving resize and WebP encoding only; no handmade replacement art."
+  }
+}

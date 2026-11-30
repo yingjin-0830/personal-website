@@ -1,3 +1,6 @@
+import {SAMPLE} from './work-case.mjs?v=16.5-visual-balance';
+import {renderWorkNavigation} from './work-navigation.mjs?v=16.5-visual-balance';
+import {renderWorkProjects} from './work-projects.mjs?v=17.0-project-gallery';
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -5,10 +8,9 @@ const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character =>
 const copy = {
   en: {
     navigation: 'Work sections',
-    intro: 'Sales, marketing and business operations in New York real estate. A background in quantitative management, and a practical approach to making data useful.',
+    intro: 'I connect business questions, structured data and AI-assisted workflows — turning analysis into tools people can use.',
     experience: 'Experience', projects: 'Projects', skills: 'Skills', education: 'Education',
-    role: 'Role', companyWebsite: 'Company website', projectLabel: 'Academic project',
-    projectDetail: 'Explore project', projectDetailLabel: 'Explore project',
+    role: 'Role', companyWebsite: 'Company website',
     analytics: 'Commercial analytics', data: 'Data & tools', operations: 'Business operations',
     educationAlt: "Fashion illustration of Ying in master's graduation attire",
     bullets: {
@@ -35,10 +37,9 @@ const copy = {
   },
   zh: {
     navigation: '职业篇章导航',
-    intro: '在纽约房地产开发领域，连接销售、市场与业务运营。以量化管理为基础，让数据成为解决实际问题的方法。',
+    intro: '连接业务问题、数据分析与 AI 辅助工作流，把分析转化为可用的工具。',
     experience: '工作经历', projects: '项目', skills: '技能', education: '教育',
-    role: '职位', companyWebsite: '公司官网', projectLabel: '学术项目',
-    projectDetail: '了解项目', projectDetailLabel: '了解项目',
+    role: '职位', companyWebsite: '公司官网',
     analytics: '商业分析', data: '数据与工具', operations: '业务运营',
     educationAlt: '穿着硕士毕业礼服的 Ying 时装插画',
     bullets: {
@@ -65,57 +66,40 @@ const copy = {
   }
 };
 
-function sectionHeading(id, index, title) {
-  return `<header class="work-section-heading"><span class="kicker section-index" aria-hidden="true">${index}</span><h2 class="section-title" id="${id}-title">${escapeHTML(title)}</h2></header>`;
+function sectionHeading(id,index,title,description=''){
+ return `<header class="work-section-heading"><span class="kicker section-index" aria-hidden="true">${index}</span><div><h2 class="section-title" id="${id}-title" tabindex="-1">${escapeHTML(title)}</h2>${description?`<p>${escapeHTML(description)}</p>`:''}</div></header>`;
 }
-
-// Source records stay separate from the shorter timeline presentation.
-export function renderWork(language = 'en') {
-  const locale = language === 'zh' ? 'zh' : 'en';
-  const text = copy[locale];
-  const { experiences, skills } = window.YingContent;
-  const localize = value => window.YingI18n.localize(value, locale);
-  const sectionNames = ['experience', 'projects', 'skills', 'education'];
-  const nav = sectionNames.map(id => `<a href="#work/${id}" data-section-link="${id}">${escapeHTML(text[id])}</a>`).join('');
-
-  const roles = ['sunlight', 'kuaishou', 'deloitte', 'accenture'].map(id => {
-    const job = localize(experiences[id]);
-    const website = experiences[id].website;
-    return `<article class="work-role focus-item" id="${id === 'sunlight' ? 'real-estate' : id}">
-      <div class="role-date"><p>${escapeHTML(job.dates)}</p><span>${escapeHTML(job.location)}</span></div>
-      <div class="role-content">
-        <header class="role-heading"${id === 'sunlight' ? ' id="sales-marketing"' : ''}>
-          <p class="role-company">${escapeHTML(job.organization)}</p>
-          <h3>${escapeHTML(job.title)}</h3>
-        </header>
-        <ul class="role-results">${text.bullets[id].map(bullet => `<li>${escapeHTML(bullet)}</li>`).join('')}</ul>
-        ${website ? `<a class="work-source-link" href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text.companyWebsite)}<span aria-hidden="true"> ↗</span></a>` : ''}
-      </div>
-    </article>`;
-  }).join('');
-
-  const projects = ['household', 'vision', 'horses', 'walmart'].map((id, index) => {
-    const project = localize(experiences[id]);
-    return `<article class="work-project focus-item">
-      <span class="kicker project-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-      <div class="project-content"><p class="kicker">${escapeHTML(project.organization)}</p><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.lead)}</p><ul class="skill-tags" aria-label="${escapeHTML(text.skills)}">${project.chips.map(chip => `<li>${escapeHTML(chip)}</li>`).join('')}</ul></div>
-      <button class="work-project-link" data-experience="${id}" aria-label="${escapeHTML(`${text.projectDetailLabel} ${project.title}`)}">${escapeHTML(text.projectDetail)}<span aria-hidden="true"> ↗</span></button>
-    </article>`;
-  }).join('');
-
-  const groups = ['analytics', 'data', 'operations'].map(id => `<div class="work-skill-group focus-item"><h3>${escapeHTML(text[id])}</h3><ul class="skill-tags">${skills[id].map(skill => `<li>${escapeHTML(window.YingI18n.translate(skill, locale))}</li>`).join('')}</ul></div>`).join('');
-
-  const education = ['duke', 'uibe'].map(id => {
-    const school = localize(experiences[id]);
-    return `<article class="work-school focus-item" id="${id}"><p class="kicker">${escapeHTML(school.dates)}</p><h3>${escapeHTML(school.organization)}</h3><p class="school-degree">${escapeHTML(school.title)}</p><p class="school-description">${escapeHTML(school.lead)}</p><p class="school-location">${escapeHTML(school.location)}</p></article>`;
-  }).join('');
-
-  return `<div class="work-page">
-    <p class="work-intro">${escapeHTML(text.intro)}</p>
-    <nav class="work-index" aria-label="${escapeHTML(text.navigation)}">${nav}</nav>
-    <section class="work-section" id="experience" aria-labelledby="experience-title">${sectionHeading('experience', '01', text.experience)}<div class="work-timeline focus-group">${roles}</div></section>
-    <section class="work-section" id="projects" aria-labelledby="projects-title">${sectionHeading('projects', '02', text.projects)}<div class="work-projects focus-group">${projects}</div></section>
-    <section class="work-section" id="skills" aria-labelledby="skills-title"><span id="data-analytics" class="section-anchor" aria-hidden="true"></span>${sectionHeading('skills', '03', text.skills)}<div class="work-skills focus-group">${groups}</div></section>
-    <section class="work-section" id="education" aria-labelledby="education-title">${sectionHeading('education', '04', text.education)}<div class="work-education-layout"><div class="work-education focus-group">${education}</div><figure class="work-education-illustration"><div class="work-education-scene"><img src="assets/illustrations/cover-approved/education_full.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div><img class="work-education-cut" src="assets/illustrations/cover-approved/education_cut.webp" alt="${escapeHTML(text.educationAlt)}" width="1024" height="1536" loading="lazy" decoding="async"></figure></div></section>
-  </div>`;
+export function renderWork(language='en',heading='',section=''){
+ const locale=language==='zh'?'zh':'en',text=copy[locale],c=(en,zh)=>locale==='zh'?zh:en;
+ const {experiences,skills}=window.YingContent,localize=value=>window.YingI18n.localize(value,locale);
+ const nav=renderWorkNavigation(locale,section);
+ const roles=['sunlight','kuaishou','deloitte','accenture'].map(id=>{
+  const job=localize(experiences[id]),metric=job.stats?.[0],website=experiences[id].website;
+  return `<article class="work-role focus-item" id="${id==='sunlight'?'real-estate':id}"><div class="role-date"><p>${escapeHTML(job.dates)}</p><span>${escapeHTML(job.location)}</span>${metric?`<p class="role-metric"><strong>${escapeHTML(metric.value)}</strong><span>${escapeHTML(metric.label)}</span></p>`:''}</div><div class="role-content">${id==='sunlight'?'<span id="sunlight" class="section-anchor" aria-hidden="true"></span>':''}<header class="role-heading"${id==='sunlight'?' id="sales-marketing"':''}><p class="role-company">${escapeHTML(job.organization)}</p><h3 tabindex="-1">${escapeHTML(job.title)}</h3></header><ul class="role-results">${text.bullets[id].map(b=>`<li>${escapeHTML(b)}</li>`).join('')}</ul><div class="role-actions">${id==='sunlight'?`<a class="text-link" href="${SAMPLE.route}">${c('Explore the sales-tracking case','查看销售追踪系统案例')}</a>`:''}<button type="button" class="work-source-link" data-experience="${id}">${c('Role details','职责详情')}</button>${website?`<a class="work-source-link" href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text.companyWebsite)}</a>`:''}</div></div></article>`;
+ }).join('');
+ const capabilities=[
+  {title:c('Applied AI','用 AI 改进工作'),description:c('Use AI to support research, structure information and build useful workflows.','用 AI 支持研究、整理信息，并构建可用的工作流程。'),tags:['Claude','Gemini',c('Document extraction','文档提取')],href:SAMPLE.route,link:c('See it in the sales-tracking case','在销售追踪案例中查看')},
+  {title:c('Data & analytics','数据与分析'),description:c('Connect consistent data, analysis and dashboards to the question a team needs to answer.','把一致的数据、分析与仪表盘，连接到团队需要回答的业务问题。'),tags:['SQL','Python','R','Tableau'],href:'#work/projects',link:c('Explore analytical projects','浏览分析项目')},
+  {title:c('Business & product thinking','商业与产品思考'),description:c('Translate business needs into definitions, processes and testable requirements.','把业务需求转化为清楚的定义、流程与可检验的要求。'),tags:[c('Market research','市场研究'),'UAT',c('Stakeholder coordination','跨团队协作')],href:'#work/experience',link:c('Read the experience behind it','查看对应工作经历')}
+ ];
+ const capabilityHTML=capabilities.map((item,i)=>`<article class="work-capability"><span class="capability-number" aria-hidden="true">0${i+1}</span><h3>${item.title}</h3><p>${item.description}</p><ul class="skill-tags">${item.tags.map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul><a class="text-link" href="${item.href}">${item.link}</a></article>`).join('');
+ const tools=['analytics','data','operations'].map(id=>`<div><h4>${escapeHTML(text[id])}</h4><ul class="skill-tags">${skills[id].map(skill=>`<li>${escapeHTML(window.YingI18n.translate(skill,locale))}</li>`).join('')}</ul></div>`).join('');
+ const education=['duke','uibe'].map(id=>{
+  const school=localize(experiences[id]);
+  const dates=school.attendance;
+  const format=value=>{const [year,month]=value.split('-');return locale==='zh'?`${year}年${Number(month)}月`:`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(month)-1]} ${year}`;};
+  const logo=id==='duke'?'duke-wordmark.svg':'uibe-emblem.png';
+  return `<article class="work-school focus-item" id="${id}"><div class="school-logo school-logo--${id}">${id==='uibe'?`<img class="school-logo-dark" src="assets/logos/uibe-mark-3.png" width="1194" height="197" alt="${escapeHTML(school.organization)} ${c('logo','校标')}" loading="lazy" decoding="async"><img class="school-logo-light" src="assets/logos/uibe-mark-2.png" width="1194" height="197" alt="${escapeHTML(school.organization)} ${c('logo','校标')}" loading="lazy" decoding="async">`:`<img src="assets/logos/${logo}" width="101" height="34" alt="${escapeHTML(school.organization)} ${c('logo','校标')}" loading="lazy" decoding="async">`}</div><div class="school-content"><p class="kicker">${id==='duke'?'DUKE / FUQUA':'UIBE'}</p><p class="school-dates"><time datetime="${dates.start}">${format(dates.start)}</time><span aria-hidden="true"> — </span><span class="sr-only">${c(' to ',' 至 ')}</span><time datetime="${dates.end}">${format(dates.end)}</time></p><h3>${escapeHTML(school.organization)}</h3><p class="school-degree">${escapeHTML(school.title)}</p><p class="school-description">${escapeHTML(school.lead)}</p><p class="school-location">${escapeHTML(school.location)}</p></div></article>`;
+ }).join('');
+ const descriptions={skills:c('AI, analysis and business thinking.','AI、数据分析与商业思考。'),experience:c('The work, and my contribution.','我的职责与贡献。'),projects:c('Tools and studies, built around real questions.','围绕问题，构建工具与分析。'),education:c('A foundation in business and analytics.','商业与分析的学习基础。')};
+ const sections={
+ skills:`<span id="data-analytics" class="section-anchor" aria-hidden="true"></span><div class="work-capabilities">${capabilityHTML}</div><details class="work-toolset"><summary>${c('Tools & working methods','工具与工作方法')}</summary><div class="work-tools">${tools}</div></details>`,
+ experience:`<div class="work-timeline">${roles}</div>`,
+ projects:renderWorkProjects(locale,experiences),
+ education:`<div class="work-education-layout"><div class="work-education">${education}</div><figure class="work-education-illustration"><div class="work-education-scene"><img src="assets/illustrations/cover-approved/education_full.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div><img class="work-education-cut" src="assets/illustrations/cover-approved/education_cut.webp" alt="${escapeHTML(text.educationAlt)}" width="1024" height="1536" loading="lazy" decoding="async"></figure></div>`
+ };
+ if(sections[section])return `<div class="work-page${section==='projects'?' work-page--projects':''}">${nav}<header class="work-view-header"><div><p class="kicker">${c('PROFESSIONAL','职业篇章')}</p><h1 class="work-view-title" id="${section}-title" tabindex="-1">${escapeHTML(text[section])}<span class="accent-period">.</span></h1></div><p class="work-view-lead">${escapeHTML(descriptions[section])}</p></header><section class="work-section" id="${section}" aria-labelledby="${section}-title">${sections[section]}</section></div>`;
+ const title=heading||`<header class="page-header"><p class="kicker">${c('PROFESSIONAL','职业篇章')}</p><h1 class="page-title">WORK<span class="accent-period">.</span></h1><p class="accent-line">${c('Applied AI. Grounded in business.','AI 应用，落在业务里。')}</p></header>`;
+ const entries={skills:c('AI, data & business thinking','AI、数据与商业思考'),experience:c('Roles & contributions','职责与贡献'),projects:c('Working tools & analytical studies','业务工具与分析项目'),education:c('Business & analytics foundation','商业与分析的学习基础')};
+ return `<div class="work-page work-overview">${nav}<div class="work-overview-intro">${title}<div class="work-overview-aside"><p class="work-intro">${escapeHTML(text.intro)}</p><a class="text-link work-resume" href="assets/docs/Ying-Jin-Resume.pdf" data-resume>${c('Resume','简历')}</a></div></div><div class="work-entry-grid">${Object.keys(entries).map((id,i)=>`<a class="work-entry" href="#work/${id}"><span class="kicker">0${i+1}</span><div><h2>${text[id]}</h2><p>${entries[id]}</p></div></a>`).join('')}</div></div>`;
 }

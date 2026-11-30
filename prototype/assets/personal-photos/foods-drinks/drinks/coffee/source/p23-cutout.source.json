@@ -1,0 +1,12 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "edit_target": "drinks/coffee/p23-original.webp",
+  "input_sha256": "95633a52f8dbdaef266c64d1f43733448e2ffbc8dd8221cc2b74d13bb8577adb",
+  "native": "drinks/coffee/source/p23-cutout.png",
+  "native_sha256": "4690512f3b57b9a1ac572bc1ba19bc6592ed59704354e0a8d0d60ff30516af43",
+  "serving": "drinks/coffee/p23-cutout.webp",
+  "serving_sha256": "a7ab9f930ed170a0cf2d2c0e5aa211887edfc69487fde845611d38bb5458643b",
+  "prompt": "Use case: background-extraction. Image 1 is the edit target: Ying's actual strawberry matcha latte in a GLASS tumbler beside a cake roll. Image 2 is ONLY the approved photo-cutout treatment and 4:5 canvas reference; do not borrow its glass, tiramisu or biscuit. Extract ONLY the real glass drink and its existing clear glass straw from Image 1 onto genuine transparent alpha. Preserve the exact straight-sided glass tumbler, its proportions and perspective, existing angled glass straw, ice, green matcha top, pale milk middle with strawberry texture and red fruit layer at the bottom. Retain the source's irregular natural layers, color and realistic glass reflections; do not redesign or replace the drink. Center the complete upright glass and straw, with rim and base fully visible, on a 4:5 portrait canvas with modest breathing room. Match the reference's natural photographic treatment, not illustration. Remove the cake, plate, window, tabletop, laptop and entire surrounding background. No new garnish, ingredients, replacement vessel, lid, labels, text, logos, broad floor shadow, opaque background or baked-in checkerboard. Keep this recognizably the same homemade glass-cup drink.",
+  "notes": "AI-assisted background extraction. Full original photograph and original character art remain unchanged."
+}

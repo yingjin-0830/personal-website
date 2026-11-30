@@ -1,0 +1,12 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "edit_target": "cooking/p04-original.webp",
+  "input_sha256": "eedba525c0890a8a02b4f63d6e1bd2dbb08484b5d3259b94eefe20f074e271a4",
+  "native": "drinks/coffee/source/p04-cutout.png",
+  "native_sha256": "ef98fac1479abc026906515d0e1f1c41165e7c8a56d6013bdb68188f780dd141",
+  "serving": "drinks/coffee/p04-cutout.webp",
+  "serving_sha256": "1e9de42e52919110f83ef19918610bca543e07156161beed2b4e87667de44098",
+  "prompt": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. The target is ONLY the green layered drink in the UPPER RIGHT, behind the toast. Preserve its clear glass, green matcha top, clear coconut-water lower layer and visible metal spoon. The pale lower part is transparent coconut water, not milk. Remove the entire breakfast/plate/keyboard. Where the very top rim touches the original crop, complete only the minimal missing rim edge naturally; do not redesign the vessel.",
+  "notes": "AI-assisted derivative. Original photograph retained; extraction may reconstruct occluded/cropped edges. Original character art is unrelated and unchanged."
+}

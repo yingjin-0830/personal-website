@@ -1,7 +1,7 @@
 /* The approved wooden frame and separate souvenirs remain material artwork. */
-.collection-back { margin-bottom: var(--space-7); }
-.collection-heading { padding-bottom: var(--space-7); }
-.collection-heading .section-title { margin-top: var(--space-4); }
+.collection-back { margin-bottom: var(--space-5); }
+.collection-heading { padding-bottom: var(--space-6); }
+.collection-title {font-size:var(--view-title);margin:var(--space-4) 0 0;text-transform:uppercase;}
 .collection-layout {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,.32fr);
@@ -92,7 +92,6 @@
   width: 100%;
   padding: var(--space-3) 0;
   border: 0;
-  border-top: 1px solid var(--line);
   color: var(--ink);
   background: none;
   text-align: left;
@@ -109,7 +108,7 @@
   .magnet-surface { padding: var(--space-3); gap: var(--space-3); }
 }
 @media (max-width: 700px) {
-  .collection-back { margin-bottom: var(--space-6); }
+  .collection-back { margin-bottom: var(--space-5); }
   .collection-heading { padding-bottom: var(--space-6); }
   .collection-layout { grid-template-columns: minmax(0,1fr); gap: var(--space-7); }
   .magnet-frame { aspect-ratio: .74; border-width: var(--wood-frame-width-phone); outline-offset: var(--wood-outline-offset-phone); }

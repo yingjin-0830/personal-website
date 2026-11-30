@@ -1,0 +1,5 @@
+# Sunlight participation scope — 2026-11-29
+
+Ying confirmed involvement in more than 10 projects at Sunlight, and explicitly clarified this is overall participation rather than a correction to the sales-tracking system scope. Updated the Experience/role-details metric to 10+ with the specific label projects contributed to / 参与项目; updated the role-detail context in both languages. Existing six-project tracking claims and sample data remain distinct and unchanged. Entry/content/localization scripts receive cache version 16.6-sunlight-scope; unchanged presentation/player modules remain 16.5. Original résumé/frozen audit preserved. Local preview only.
+
+Verified: 88 Node tests pass, content/localization syntax and git diff --check pass. In-app browser Experience page renders 10+ / projects contributed to; Chinese role details render 10+ / 参与项目 and the clarified context. Sales-tracking scope remains six projects. Screenshots saved under sunlight-scope-2026-11-29. No horizontal overflow in the checked current viewport. No layout, Safari, physical-device or Lighthouse re-audit for this copy correction.

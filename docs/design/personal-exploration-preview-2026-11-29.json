@@ -1,0 +1,14 @@
+{
+  "status": "REJECTED: object-only overview hides the approved characters; do not implement",
+  "source": "/Users/jinying/.codex/generated_images/01a21572-1515-7fc0-a303-81f79ad7f232/exec-ab2ccfa9-75e8-4b33-ab89-4a30977ec797.png",
+  "preview": "http://127.0.0.1:4181/personal/",
+  "sha256": "fcc64c4f5a168065bdeb0c4c44cb93dec5fc9280c1e0a6e22e94dd6beab76965",
+  "notes": [
+    "Keep the original registered eight-sector Home art; generated board is a layout illustration, not replacement art.",
+    "Keep eleven individual Travel magnets and exploring state; board depiction is schematic.",
+    "All existing object chapters, characters and interactions continue below the Life opening.",
+    "Do not use generated notebook checks as personal health data or credentials."
+  ],
+  "replacementPreview": "http://127.0.0.1:4177/qa/personal-character-study/index.html#life",
+  "userConstraint": "Retain all current reviewed characters and their visual prominence; use original scene/object compositions."
+}

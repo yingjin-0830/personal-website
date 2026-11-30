@@ -1,0 +1,29 @@
+{
+  "asset": "vinyl-record.png",
+  "source": "/Users/jinying/.codex/generated_images/01a215fd-6420-76e3-9b8b-587a74635910/exec-fb7bb42d-6ec3-47d7-b5c7-53be759ec9c0.png",
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": true,
+  "source_dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "processing": "Downsampled to requested 1024x1024 with macOS sips, alpha retained.",
+  "source_alpha_validation": {
+    "color_type": 6,
+    "bit_depth": 8,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 481621,
+    "center_pixel_RGBA": [
+      255,
+      0,
+      0,
+      1
+    ]
+  },
+  "prompt": "Use case: product-mockup\nAsset type: transparent isolated raster vinyl record asset for a personal website; the disc will sit partially behind a live HTML record sleeve and rotate during real Spotify playback.\nPrimary request: ONE black vinyl record cutout, dead straight face-on orthographic view, perfectly circular disc, centered on a square 1024 by 1024 canvas. Disc occupies approximately 90 percent of frame, with its full circumference visible and clean transparent margins.\nScene/backdrop: genuinely transparent background, isolated record only.\nMaterials: elegant realistic black vinyl with subtle fine concentric grooves, soft restrained specular reflections, a plain warm burnt-orange circular center label and a small true center spindle hole.\nConstraints: no words, no letters, no numbers, no logos, no brand, no typography, no sleeve, no package, no UI, no hands, no scene, no angled perspective, no oval disc. True transparent alpha outside record and in center spindle hole. No opaque backdrop or checkerboard graphics."
+}

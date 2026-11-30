@@ -1,0 +1,13 @@
+{
+  "asset": "coffee-pourover.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "provenance": "AI-generated SAMPLE imagery; not the user's actual photo",
+  "tool": "Built-in image_gen (image_gen__imagegen)",
+  "use_case": "photorealistic-natural",
+  "original_output": "/Users/jinying/.codex/generated_images/01a215fd-1dca-7f03-a8a3-a8d0f9320e2f/exec-59b69a53-0f1e-4539-8e68-c8651636f845.png",
+  "processing": "Resampled square original to requested 1024x1024 with macOS sips; no crop or content edits.",
+  "prompt": "Use case: photorealistic-natural\nAsset type: SAMPLE editorial coffee photograph for receipt 02 and a photographic visual study on a personal website.\nPrimary request: One square 1024x1024 photograph of a clear glass V60-style pour-over coffee dripper sitting on an ivory ceramic server on a warm wooden café table. A narrow coffee stream is visible dripping from the dripper into the server. Coffee and a paper filter are visible in the transparent glass cone.\nStyle/medium: Authentic editorial café photography with believable glass, coffee, and ceramic textures.\nComposition/framing: Close natural composition at a slightly elevated three-quarter angle, complete dripper and server prominent within the square image, edge-to-edge photo.\nLighting/mood: Soft warm window light and quiet atmosphere, gentle shallow depth of field.\nColor palette: Muted copper, cream, warm brown, matching an ivory latte cup on a wooden café table.\nConstraints: Single image; no people, no hands, no branding, no logos, no text, no watermark, no border or framing. This is sample imagery, not the user's actual photograph."
+}

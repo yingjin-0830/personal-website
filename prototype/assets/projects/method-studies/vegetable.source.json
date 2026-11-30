@@ -1,0 +1,45 @@
+{
+  "asset": "Vegetable Image Classification conceptual method illustration",
+  "note": "Conceptual illustration of a classification method. It represents no research results, metrics, or measured performance.",
+  "generator": "Built-in image_gen tool",
+  "prompt": "Use case: stylized-concept.\nAsset type: one individual raster portfolio project thumbnail; 1024 × 1024 square.\nInput image: the supplied full Projects page is a visual reference only. Match specifically the Vegetable Image Classification art at the lower-left of its desktop project grid, also repeated on its phone preview. Do not reproduce the surrounding page.\nPrimary request: create one elegant conceptual method illustration. On the left, vertically arrange three separate small vegetable specimens: one ripe tomato with a green calyx, one small broccoli crown with a stalk, and one small leafy green lettuce. On the right, show a restrained abstract neural network with a few softly connected nodes, similar to the reference.\nScene/backdrop: one uninterrupted warm ivory/beige surface with extremely subtle paper texture, no containing card or border.\nStyle/medium: refined softly realistic botanical miniatures paired with delicate, diagram-like line work. Faithful to the reference's quiet, polished visual character.\nComposition/framing: vegetable column on the left; delicate bracket-like grouping and neural network on the right. Keep all elements fully within the square with generous comfortable internal margins. Make the vegetables and network readable when the complete square is displayed with object-fit contain at 220 × 220 pixels. Preserve airy spacing and balanced visual weight.\nColor palette: natural restrained tomato red and vegetable greens; soft taupe connecting lines and neutral nodes; only two or three very restrained burnt-orange output nodes.\nConstraints: conceptual illustration of a classification method, never a research result or data visualization. No UI, title, labels, letters, results, numbers, metrics, logos, watermark, border, enclosing card, outer drop shadow, or extra objects. One asset only.",
+  "reference": {
+    "path": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/food-drink-assets/projects/preview-1.png",
+    "sha256": "206608cf759cdbc8d62f7fdd79228288568729c4caaaab6abaec4e30716706f9",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "bytes": 1713205
+  },
+  "generated": {
+    "path": "/Users/jinying/.codex/generated_images/01a22858-9cb0-7321-82ca-352900de2dfa/exec-7c0b0a7a-d6da-4571-9d6b-f53ae443e086.png",
+    "sha256": "fcbb43b1ff6021d02795811df3ceb3049cef7684214349b373d6e1171000bafa",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "bytes": 2138978
+  },
+  "source": {
+    "path": "prototype/qa/projects-gallery/source-assets/vegetable.png",
+    "sha256": "fcbb43b1ff6021d02795811df3ceb3049cef7684214349b373d6e1171000bafa",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "bytes": 2138978
+  },
+  "serving": {
+    "path": "prototype/assets/projects/method-studies/vegetable.webp",
+    "sha256": "a13eb253985a582cd8f12b0e22ddf20485f776fa34ae28d8c5f8e9d41f079058",
+    "width": 640,
+    "height": 640,
+    "mode": "RGB",
+    "bytes": 26002
+  },
+  "preservation": "Source PNG is a byte-identical copy of the generated native master. The prompt requested 1024 × 1024, but the tool returned 1254 × 1254; preserved without source normalization.",
+  "encoding": {
+    "tool": "cwebp",
+    "arguments": "-q 90 -resize 640 640",
+    "source": "prototype/qa/projects-gallery/source-assets/vegetable.png",
+    "note": "Serving resize and WebP encoding only; no handmade replacement art."
+  }
+}

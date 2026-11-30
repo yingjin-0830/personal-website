@@ -1,0 +1,58 @@
+{
+  "asset": "horse-health",
+  "title": "Horse Health Analysis conceptual method illustration",
+  "status": "local preview awaiting visual approval",
+  "created_at": "2026-11-29",
+  "generator": {
+    "mode": "built-in image_gen",
+    "tool": "image_gen__imagegen",
+    "api_key_used": false
+  },
+  "prompt": "Use case: stylized-concept.\nAsset type: one individual 1024 × 1024 square raster method-illustration thumbnail for a portfolio academic project, viewed at about 220 × 220 pixels.\nReference image 1 is the full Projects concept page, used only as art-direction reference. Recreate the visual content and restrained warm style of its LOWER-LEFT Horse Health Analysis thumbnail as a fresh standalone illustration. Do not render any surrounding page, text, enclosing card or app UI.\nScene/backdrop: uniform warm ivory paper-like background with extremely subtle natural texture.\nSubject/composition: centered horizontal conceptual sequence across the middle of the square. A dignified warm muted taupe horse silhouette stands at left in full side profile, facing right; four natural legs, simple mane and tail. At center, one small cream paper data sheet represented only by a few short neutral gray abstract horizontal strokes, no writing, no numerals. At right, one restrained burnt-orange medical plus sign on a pale warm blush square paper tile. Small thin taupe right-pointing directional connections link horse to sheet and sheet to medical cross. The three objects are balanced, optically centered, separated and very clearly readable at thumbnail size. Horse is the largest object.\nStyle/medium: polished quiet editorial raster illustration with clean subtly softened edges, matte natural paper finish, very restrained soft shading, minimal depth. Match the reference thumbnail's muted palette and modest organic forms exactly. A crisp readable silhouette, no black outlines, no photographic scene, no landscape.\nComposition/framing: comfortable internal margin on all sides; all artwork lies within the central 82% width and middle 60% height; plenty of breathing room top and bottom. No crop, no tiny decoration.\nConstraints: no text, letters, numbers, percentages, metrics, health outcomes or claims, no labels, no watermark, no logo, no title, no UI or enclosing card; no border. Generate one finished square asset only.",
+  "reference": {
+    "path": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/food-drink-assets/projects/preview-1.png",
+    "role": "Art direction reference; lower-left Horse Health Analysis thumbnail"
+  },
+  "original_generated_path": "/Users/jinying/.codex/generated_images/01a22858-beca-7ef3-9550-7625af1eca6f/exec-2b1cf364-10cd-4d6e-8443-2c53c5ffd1bf.png",
+  "master": "prototype/qa/projects-gallery/source-assets/horse-health.png",
+  "serving": "prototype/assets/projects/method-studies/horse-health.webp",
+  "process": "Built-in image generation returned a native 1254×1254 PNG despite the requested 1024×1024 canvas. Master preserves the generated PNG bytes exactly. Only serving WebP resized and encoded using cwebp -q 90 -resize 640 640. No content editing.",
+  "files": {
+    "generated_source": {
+      "path": "/Users/jinying/.codex/generated_images/01a22858-beca-7ef3-9550-7625af1eca6f/exec-2b1cf364-10cd-4d6e-8443-2c53c5ffd1bf.png",
+      "sha256": "fee0bc8025726332ee8a43fd4a411e1e9c28d6676b509f213ebf0fbf7b4cf19a",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2004345
+    },
+    "reference": {
+      "path": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/food-drink-assets/projects/preview-1.png",
+      "sha256": "206608cf759cdbc8d62f7fdd79228288568729c4caaaab6abaec4e30716706f9",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1713205
+    },
+    "master": {
+      "path": "prototype/qa/projects-gallery/source-assets/horse-health.png",
+      "sha256": "fee0bc8025726332ee8a43fd4a411e1e9c28d6676b509f213ebf0fbf7b4cf19a",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2004345
+    },
+    "serving": {
+      "path": "prototype/assets/projects/method-studies/horse-health.webp",
+      "sha256": "94c6ac0000e45b4af8a8977505d412016ef349716aadf8e0d1fee960aed22fe2",
+      "dimensions": [
+        640,
+        640
+      ],
+      "bytes": 14820
+    }
+  }
+}

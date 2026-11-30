@@ -1,0 +1,12 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "edit_target": "drinks/cocktails/p13-edited.webp",
+  "input_sha256": "822aa959e180d90c8d82c1e32835291f897513f9d8acbd109881f2167452da7f",
+  "native": "drinks/cocktails/source/p13-cutout.png",
+  "native_sha256": "e22b26b04231592e5862930dc6faf7b4b7a42d0007c00b9b1ad46db4ae4fdf6c",
+  "serving": "drinks/cocktails/p13-cutout.webp",
+  "serving_sha256": "46f5f880d0ff18f478de87d4c4fabf6f54a396c09a83526f0f2b901f160b68dd",
+  "prompt": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. Keep the exact SHORT-STEMMED GOBLET and its full foot/base. Preserve the yellow pomelo/brandy drink, the same mint and ice, and its cloudy/lighter lower area. Do not replace it with a straight tumbler or add citrus slices.",
+  "notes": "AI-assisted derivative. Original photograph retained; extraction may reconstruct occluded/cropped edges. Original character art is unrelated and unchanged."
+}

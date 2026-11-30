@@ -6,11 +6,28 @@
   font-weight: 300 900;
   font-display: swap;
 }
+/* Approved Clean Professional Projects reading scope, 2026-11-29. */
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('assets/fonts/SourceSans3VF-Upright.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+/* Approved playlist-only serif, 2026-11-26; all other UI retains Montserrat. */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('assets/fonts/InstrumentSerif-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --bg: #1e2630;
   --ink: #f2eee7;
   --muted: #8e98a3;
+  --text-secondary: color-mix(in srgb, var(--ink) 82%, var(--bg));
   --accent: #d9774e;
   --dim: .3;
   --line: color-mix(in srgb, var(--ink) 12%, transparent);
@@ -22,8 +39,11 @@
   --inactive-filter: grayscale(1);
 
   --font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;
+  --font-reading: 'Source Sans 3', var(--font-family);
   --weight-display: 900;
   --weight-heading: 800;
+  --weight-section: 700;
+  --weight-item: 600;
   --weight-label: 500;
   --weight-body: 400;
   --weight-accent: 300;
@@ -32,19 +52,70 @@
   --tracking-kicker: .3em;
   --text-xs: 12px;
   --text-sm: 13px;
+  --text-ui: 14px;
+  --text-meta: 13px;
   --text-md: 16px;
   --text-lg: 17px;
   --text-lead: clamp(20px, 2.2vw, 28px);
-  --title-sm: clamp(24px, 2.7vw, 36px);
-  --title-md: clamp(34px, 4.2vw, 56px);
+  --title-sm: var(--item-title);
+  --title-md: var(--chapter-title);
   --title-page: clamp(64px, 8.8vw, 128px);
   --home-name-size: 148px;
   --home-greeting-size: 30px;
   --home-label-size: 34px;
   --home-kicker-size: 13px;
+  --home-entry-top: 3.8%;
+  --home-entry-width: 27.5%;
+  --home-entry-height: 15.5%;
+  --home-entry-inset: 1%;
   --leading-body: 1.6;
   --leading-title: .98;
   --measure: 65ch;
+  --measure-intro: 40ch;
+  --measure-compact: 46ch;
+  --leading-heading: 1.15;
+  --leading-lead: 1.45;
+  --tracking-meta: .14em;
+  --section-gap: clamp(64px, 7vw, 112px);
+  --group-gap: 48px;
+  --item-gap: 24px;
+  --view-title: clamp(42px, 5.5vw, 72px);
+  --item-title: clamp(22px, 2vw, 28px);
+  --overview-title: clamp(64px, 6.8vw, 96px);
+  --chapter-title: clamp(32px, 3vw, 40px);
+  --section-lead: clamp(19px, 1.6vw, 22px);
+  --dialog-title: clamp(28px, 4vw, 44px);
+  --dashboard-metric: clamp(28px, 2.8vw, 36px);
+  --preview-name-width: 142px;
+  --preview-bar-height: 20px;
+  --nav-glass: color-mix(in srgb, var(--bg) 82%, transparent);
+  --nav-edge: color-mix(in srgb, var(--ink) 12%, transparent);
+  --nav-shadow: 0 8px 24px -16px #0009, inset 0 1px 0 #ffffff0d;
+  --nav-highlight: linear-gradient(180deg, #ffffff1f, #ffffff0d);
+  --nav-highlight-edge: color-mix(in srgb, var(--ink) 15%, transparent);
+  --nav-highlight-shadow: 0 2px 8px #0002, inset 0 1px 0 #ffffff13;
+  --nav-blur: 16px;
+  --nav-saturation: 1.2;
+  --chart-title: 18px;
+  --progress-height: 220px;
+  --progress-axis-height: 32px;
+  --progress-value-month-width: 72px;
+  --progress-value-height: 24px;
+  --progress-stroke: 2.5px;
+  --dashboard-aside: 220px;
+  --dashboard-name: 150px;
+  --dashboard-name-mobile: 112px;
+  --dashboard-bar: 18px;
+  --dashboard-bar-small: 12px;
+  --dashboard-min-height: 480px;
+  --dashboard-compact-height: 320px;
+  --chart-closed: #59ba85;
+  --chart-confirmed: #58a9dc;
+  --chart-executed: #e3ba37;
+  --chart-out: #d9774e;
+  --chart-reserved: #b088cd;
+  --chart-available: #b7bdc4;
+  --chart-track: color-mix(in srgb, var(--ink) 4%, transparent);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -67,6 +138,72 @@
   --pill-radius: 999px;
   --life-image-mobile: 360px;
   --dialog-width: 960px;
+  --work-page-title: var(--overview-title);
+  --work-capability-title: clamp(23px, 2.1vw, 30px);
+  --work-feature-title: clamp(30px, 3vw, 44px);
+  --work-case-title: clamp(40px, 6vw, 76px);
+  --work-metric-size: 48px;
+  --work-preview-ratio: 16 / 10;
+  --work-case-max: 1200px;
+  --work-demo-height: 760px;
+  --work-heading-leading: 1.2;
+  --work-feature-leading: 1.12;
+  --work-metric-leading: 1.1;
+  --work-action-leading: 1.4;
+  --work-preview-scale: 1.015;
+  --project-surface: color-mix(in srgb, var(--ink) 4%, var(--bg));
+  --project-hover-edge: color-mix(in srgb, var(--accent) 40%, transparent);
+  --project-radius: 8px;
+  --project-action-radius: 3px;
+  --project-gap: 24px;
+  --project-padding: 24px;
+  --project-title: clamp(25px, 2vw, 29px);
+  --project-feature-title: clamp(28px, 2.6vw, 36px);
+  --project-image-min: 150px;
+  --project-image-height: 224px;
+  --project-preview-metric: clamp(24px, 2.4vw, 32px);
+  --project-preview-row: 24px;
+  --project-preview-bar: 14px;
+  --duke-mark-filter: none;
+  --school-logo-width: 140px;
+  --school-logo-height: 80px;
+  /* Life's paper/record objects are material artwork, not additional UI cards. */
+  --paper: #f2e4c9;
+  --paper-ink: #403526;
+  --paper-muted: #70604d;
+  --paper-line: #c9b58f;
+  --paper-accent: #a14d2c;
+  --film: #121619;
+  --film-ink: #f2eee7;
+  --film-muted: #b8b4ae;
+  --object-shadow: 0 12px 25px -15px #0009;
+  --paper-shadow: 0 8px 16px -10px #000a;
+  --life-section-title: var(--chapter-title);
+  --life-photo-title: var(--chapter-title);
+  --life-page-title: var(--overview-title);
+  --life-object-title: clamp(22px, 2.4vw, 32px);
+  --life-receipt-width: 208px;
+  --life-cutout-scale: 1.2;
+  --life-menu-list-height: 132px;
+  --life-row-gap: 48px;
+  --life-record-spin: 10s;
+  --playlist-font: 'Instrument Serif', Georgia, serif;
+  --playlist-title-size: clamp(21px, 1.75vw, 25px);
+  --playlist-inactive: .72;
+  --playlist-secondary: .62;
+  --playlist-hover: .92;
+  --playlist-height: 320px;
+  --playlist-cover-size: 360px;
+  --playlist-stage-height: 520px;
+  --playlist-disc-rest: 28px;
+  --playlist-disc-open: 75px;
+  --playlist-mobile-stage: 390px;
+  --music-actor-width: 220px;
+  --music-actor-height: 330px;
+  --music-actor-left: -72px;
+  --music-actor-bottom: -16px;
+  --life-book-ratio: 2;
+  --life-ticket-rotate: -1deg;
   --arc-separator: 2.5px;
   --arc-focus: 4px;
 
@@ -103,12 +240,33 @@
   --magnet-tooltip-max: 170px;
 }
 :root[data-mode='light'] {
+  --project-surface: color-mix(in srgb, var(--bg) 32%, #fff);
   color-scheme: light;
   --bg: #f3efe8;
   --ink: #1e2630;
   --muted: #686056;
   --accent: #b0502e;
   --dim: .4;
+  --nav-glass: color-mix(in srgb, var(--bg) 78%, transparent);
+  --nav-edge: color-mix(in srgb, var(--ink) 10%, transparent);
+  --nav-shadow: 0 6px 20px -16px #1e263050, inset 0 1px 0 #ffffff9c;
+  --nav-highlight: linear-gradient(180deg, #fffffff0, #ffffffb8);
+  --nav-highlight-edge: #ffffffd9;
+  --nav-highlight-shadow: 0 2px 6px #1e26301a, inset 0 1px 0 #fff;
+  --playlist-secondary: .66;
+  --duke-mark-filter: brightness(0);
+  --chart-closed: #357f59;
+  --chart-confirmed: #2f7fae;
+  --chart-executed: #b49119;
+  --chart-out: #c06538;
+  --chart-reserved: #9364b0;
+  --chart-available: #b2aea7;
+}
+@media (min-width: 701px) and (max-width: 1200px) {
+  :root {
+    --playlist-cover-size: 320px;
+    --playlist-disc-open: 55px;
+  }
 }
 @media (max-width: 700px) {
   :root {
@@ -118,6 +276,21 @@
     --home-greeting-size: 48px;
     --title-page: clamp(64px, 17vw, 100px);
     --text-lead: 20px;
+    --project-padding: 16px;
+    --project-gap: 20px;
+    --project-image-height: 208px;
+    --playlist-cover-size: 240px;
+    --playlist-disc-open: 45px;
+    --music-actor-width: 170px;
+    --music-actor-height: 255px;
+    --music-actor-left: -24px;
+    --music-actor-bottom: -10px;
+  }
+}
+@media (max-width: 360px) {
+  :root {
+    --playlist-cover-size: 210px;
+    --playlist-disc-open: 30px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

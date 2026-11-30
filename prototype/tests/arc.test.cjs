@@ -95,9 +95,9 @@ test('all eight real homepage links resolve to the intended Work or Life anchor'
   const { HOME_TILES } = await moduleAt('home.js');
   const { parseRoute } = await routes;
   const expected = [
-    ['real-estate', 'work', 'real-estate'],
-    ['sales-marketing', 'work', 'sales-marketing'],
-    ['data-analytics', 'work', 'data-analytics'],
+    ['skills', 'work', 'skills'],
+    ['experience', 'work', 'experience'],
+    ['projects', 'work', 'projects'],
     ['education', 'work', 'education'],
     ['coffee', 'life', 'coffee'],
     ['cooking', 'life', 'cooking'],
@@ -107,21 +107,21 @@ test('all eight real homepage links resolve to the intended Work or Life anchor'
   assert.equal(HOME_TILES.length, expected.length);
   HOME_TILES.forEach((tile, i) => {
     assert.equal(tile.name, expected[i][0]);
-    assert.deepEqual(parseRoute(tile.href), { page: expected[i][1], anchor: expected[i][2], collection: false });
+    assert.deepEqual(parseRoute(tile.href), { page: expected[i][1], anchor: expected[i][2], collection: false, ...(expected[i][1]==='work'?{section:expected[i][2]}:{}) });
   });
 });
 
 test('hash routing retains legacy page aliases and separates the Travel collection', async () => {
   const { parseRoute, routeKey } = await routes;
   for (const prefix of ['#work', '#/work', '#professional']) {
-    assert.deepEqual(parseRoute(`${prefix}/education`), { page: 'work', anchor: 'education', collection: false });
+    assert.deepEqual(parseRoute(`${prefix}/education`), { page: 'work', anchor: 'education', collection: false, section:'education' });
   }
-  assert.deepEqual(parseRoute('#professional/work/sunlight'), { page: 'work', anchor: 'experience', collection: false });
+  assert.deepEqual(parseRoute('#professional/work/sunlight'), { page: 'work', anchor: 'experience', collection: false, section:'experience' });
   assert.deepEqual(parseRoute('#personal/travel'), { page: 'life', anchor: 'travel', collection: false });
   const collection = parseRoute('#life/travel/collection');
   assert.deepEqual(collection, { page: 'life', anchor: 'travel', collection: true });
   assert.notEqual(routeKey(collection), routeKey(parseRoute('#life/travel')));
-  assert.equal(routeKey(parseRoute('#work/education')), routeKey(parseRoute('#work/projects')), 'Section links should not rebuild their shared page');
+  assert.notEqual(routeKey(parseRoute('#work/education')), routeKey(parseRoute('#work/projects')), 'Each Work section must show a focused view');
 });
 
 test('unknown, malformed and query-like hashes never expose an unapproved anchor', async () => {
@@ -157,4 +157,27 @@ test('mode bootstrap is parser-blocking and precedes the first stylesheet', () =
   assert.ok(bootstrap, 'Prepaint bootstrap must be loaded');
   assert.doesNotMatch(bootstrap[0], /\b(?:async|defer)\b|type\s*=\s*["']module["']/i);
   assert.ok(bootstrap.index < html.search(/<link\b[^>]*rel="stylesheet"/), 'Theme must be resolved before styled content paints');
+});
+
+test('Home side headings are real overview links and phone navigation exposes all eight named chapters',async()=>{
+ const {renderHome,HOME_TILES}=await moduleAt('home.js');
+ for(const lang of ['en','zh']){
+  const html=renderHome(lang);
+  assert.match(html,/<a[^>]*class="mobile-pro"[^>]*href="#work"/);
+  assert.match(html,/<a[^>]*class="mobile-per"[^>]*href="#life"/);
+  assert.equal((html.match(/class="mobile-pro"/g)||[]).length,1,'One real Work link survives responsive changes');
+  const nav=html.match(/<div class="home-chapters">([\s\S]*?)<\/div>/)?.[1];assert.ok(nav);
+  assert.equal((nav.match(/data-home-chapter=/g)||[]).length,8);
+  for(const tile of HOME_TILES){assert.ok(nav.includes(`href="${tile.href}"`));assert.ok(nav.includes(lang==='zh'?tile.zh:tile.title));}
+  assert.match(html,lang==='zh'?/AI 应用 · 数据分析 · 商业思考/:/Applied AI · Analytics · Business/);
+ }
+});
+
+test('Home accessible link names include their visible words for speech-input users',async()=>{
+ const {renderHome}=await moduleAt('home.js');
+ for(const lang of ['en','zh']){
+  const links=[...renderHome(lang).matchAll(/<a class="(mobile-pro|mobile-per|arc-label arc-label-pro|arc-label arc-label-per)"[^>]*aria-label="([^"]+)"/g)];
+  assert.equal(links.length,2);
+  for(const [,cls,name] of links)assert.ok(name.includes(lang==='zh'?(cls.includes('per')?'我的生活':'我的工作'):(cls.includes('per')?'Who I am':'What I do')));
+ }
 });

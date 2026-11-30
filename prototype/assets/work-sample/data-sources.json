@@ -1,0 +1,51 @@
+{
+  "source": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample",
+  "purpose": "Illustrative data only; CSV sources retained verbatim. Prepared JSON preserves unit, floor, type, status, price, contract signed and closing date. No invented rows.",
+  "sources": [
+    {
+      "file": "csv/harbor_pine.csv",
+      "url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/data/csv/harbor_pine.csv",
+      "gitBlob": "3af8152d974b51368e53434da73ddf5a65c0a2e2",
+      "sha256": "8857b9665dddc694d87f41f9b45d592e73b417781e948959b822cf3bc256e3d7"
+    },
+    {
+      "file": "csv/linden_court.csv",
+      "url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/data/csv/linden_court.csv",
+      "gitBlob": "2d4cd82c12a9ab90c0532b0ea06a898ffdc02b9c",
+      "sha256": "707ad8e66e4a57346050b03acb0af383716b0b0e5a57032b05f5ea735869665b"
+    },
+    {
+      "file": "csv/marlowe_house.csv",
+      "url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/data/csv/marlowe_house.csv",
+      "gitBlob": "35990538ce39e5cddbd39be45a683865c86c1212",
+      "sha256": "d8cb6ff0566596b05b6adca9b59bc2eb6f18fbcf8cd64ab4c4a20aabe19f505b"
+    },
+    {
+      "file": "csv/sycamore_yards.csv",
+      "url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/data/csv/sycamore_yards.csv",
+      "gitBlob": "e51e98a4f8324855194379349f2866564208e043",
+      "sha256": "46e9531d1aca3336323834e978e82102c800c6965e549be1720706a93e79683c"
+    },
+    {
+      "file": "csv/the_alder.csv",
+      "url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/data/csv/the_alder.csv",
+      "gitBlob": "54771b86628ea49d096b7cf8859545e8269e8a80",
+      "sha256": "e2a76c42ca710469a00630d27ba6873206cbcf87ee750ed5fafb81a84889b123"
+    },
+    {
+      "file": "csv/the_wren.csv",
+      "url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/data/csv/the_wren.csv",
+      "gitBlob": "aab25f0dde234590aa7c12e1440faea14571a3df",
+      "sha256": "416afe481118d0d4f36552fde18c52bf4448206c8b87cb93d0b2db0a46560c34"
+    }
+  ],
+  "prepared": {
+    "file": "sample-data.json",
+    "sha256": "7b5406fc59a7683b3c42bd5e943bd103145b384271d64021c0cac98075925008"
+  },
+  "preview": {
+    "file": "preview-data.mjs",
+    "sha256": "6a492b9b57e6c11536def8e3279cba2ce9b99db2e0560798faa7a67e5f190a98",
+    "source": "sample-data.json"
+  }
+}

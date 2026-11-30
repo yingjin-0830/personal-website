@@ -1,0 +1,54 @@
+{
+  "retrieved": "2026-11-26",
+  "owner": "Ying Jin, supplied public sample repository",
+  "assets": [
+    {
+      "name": "portfolio",
+      "source_url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/docs/screenshots/portfolio.png",
+      "source_git_blob": "3365a4e20a1f5cb6e3d0c7e5504f53058bcb3134",
+      "source_sha256": "4c26fb5c952585495b75b50d01bfdb6a7ae0df0bdbda352a1810322b32e0782e",
+      "serving_file": "portfolio.webp",
+      "serving_sha256": "80282b206cbd54585590815322f43aef1a9f290b5c3ad865918f8e3f4ccadf77",
+      "encoding": "WebP quality92; no crop or resize",
+      "illustrative_data": true
+    },
+    {
+      "name": "project",
+      "source_url": "https://github.com/yingjin-0830/sales-tracking-dashboard-sample/blob/main/docs/screenshots/project.png",
+      "source_git_blob": "a2e47da739821113a7a9b9d4d5154ed8a9817c96",
+      "source_sha256": "6cd3e9108302d32b4641a6231730cf0ad9aaf1316fd13f0e8b74f9e28bc39b07",
+      "serving_file": "project.webp",
+      "serving_sha256": "1963b0ccaa9d468bc6b0dc2ccb46db2d98a0f13cd80dbbb75d53da9bb775a59b",
+      "encoding": "WebP quality92; no crop or resize",
+      "illustrative_data": true
+    },
+    {
+      "name": "portfolio-complete-v2",
+      "source_url": "https://yingjin-0830.github.io/sales-tracking-dashboard-sample/",
+      "capture_date": "2026-11-26",
+      "capture_view": "All projects: full header, filters, metrics and six-project chart",
+      "source_capture": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/preview-glass-type-final/source-portfolio.jpg",
+      "source_sha256": "7419c29c2c23aa4b350562734f41c57ac2f62e7bdb340db196af0813c713dbe8",
+      "serving_file": "portfolio-complete-v2.webp",
+      "serving_sha256": "c9b6cb5d4301fff112b943b8eb92475aef9b73e9d78f7ebf400d7ad2d657d1ea",
+      "width": 1440,
+      "height": 1050,
+      "encoding": "WebP quality92; complete chart capture, no resize",
+      "illustrative_data": true
+    },
+    {
+      "name": "project-complete-v2",
+      "source_url": "https://yingjin-0830.github.io/sales-tracking-dashboard-sample/",
+      "capture_date": "2026-11-26",
+      "capture_view": "The Alder: full header, filters, metrics, monthly and cumulative charts",
+      "source_capture": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/preview-glass-type-final/source-project.jpg",
+      "source_sha256": "e665ae65468ac0ae171eba654e525282d184ba0a0ec0159dc16806096b227394",
+      "serving_file": "project-complete-v2.webp",
+      "serving_sha256": "86781c9ac1120d9f6b9a5fa921913cdf7bd9fc12c1eee13a55266f8401c90886",
+      "width": 1440,
+      "height": 1040,
+      "encoding": "WebP quality92; complete chart capture, no resize",
+      "illustrative_data": true
+    }
+  ]
+}

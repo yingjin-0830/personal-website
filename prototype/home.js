@@ -4,9 +4,9 @@ import { typewriter, reducedMotion } from './components/typewriter.js';
 const ns = 'http://www.w3.org/2000/svg';
 const artRoot = 'assets/illustrations/cover-approved';
 export const HOME_TILES = [
-  { name: 'real-estate', title: 'Real Estate', zh: '房地产', subtitle: 'Marketing analysis · New York', subtitleZh: '市场分析 · 纽约', href: '#work/real-estate' },
-  { name: 'sales-marketing', art: 'sales-marketing-presentation', title: 'Sales & Marketing', zh: '销售与市场', subtitle: 'Sunlight Development', subtitleZh: 'Sunlight Development', href: '#work/sales-marketing' },
-  { name: 'data-analytics', title: 'Data & Analytics', zh: '数据分析', subtitle: 'SQL · Python · Tableau', subtitleZh: 'SQL · Python · Tableau', href: '#work/data-analytics' },
+  { name: 'skills', art: 'data-analytics', title: 'Skills', zh: '技能', subtitle: 'Applied AI · Analytics · Business thinking', subtitleZh: 'AI 应用 · 数据分析 · 商业思考', href: '#work/skills' },
+  { name: 'experience', art: 'sales-marketing-presentation', title: 'Experience', zh: '工作经历', subtitle: 'Roles, decisions & contribution', subtitleZh: '职业经历、业务判断与贡献', href: '#work/experience' },
+  { name: 'projects', art: 'sales-marketing', title: 'Projects', zh: '项目', subtitle: 'Working tools & analytical studies', subtitleZh: '业务工具与分析项目', href: '#work/projects' },
   { name: 'education', title: 'Education', zh: '教育', subtitle: 'Duke Fuqua · MSQM', subtitleZh: '杜克大学福库商学院 · MSQM', href: '#work/education' },
   { name: 'coffee', title: 'Coffee', zh: '咖啡', subtitle: 'A ritual, a little curiosity', subtitleZh: '日常仪式与好奇心', href: '#life/coffee' },
   { name: 'cooking', title: 'Cooking', zh: '烹饪', subtitle: 'A little room to experiment', subtitleZh: '在厨房里，留一点实验的空间', href: '#life/cooking' },
@@ -16,8 +16,16 @@ export const HOME_TILES = [
 const make = (tag, attributes = {}) => { const el = document.createElementNS(ns, tag); for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value); return el; };
 
 export function renderHome(language = 'en') {
-  const zh = language === 'zh';
-  return `<section class="home-stage" id="home-stage" data-side="none" aria-labelledby="home-title"><h1 id="home-title" class="sr-only">Ying Jin.</h1><div class="mobile-corners" aria-hidden="true"><div class="mobile-pro"><span class="kicker">${zh ? '职业篇章' : 'Professional'}</span><strong>${zh ? '← 我的工作' : '← What I do'}</strong></div><div class="mobile-per"><span class="kicker">${zh ? '生活篇章' : 'Personal'}</span><strong>${zh ? '我的生活 →' : 'Who I am →'}</strong></div></div><div class="arc-wrap"><svg class="home-svg" viewBox="0 0 1200 840" role="group" aria-label="${zh ? '左边是职业，右边是生活。选择一个篇章。' : 'Professional on the left, personal on the right. Choose a chapter.'}"><defs id="arc-clips"></defs><g class="arc-label arc-label-pro" aria-hidden="true"><text class="arc-kicker" x="24" y="78">${zh ? '职业篇章' : 'PROFESSIONAL'}</text><text class="arc-label-title" x="22" y="122">${zh ? '← 我的工作' : '← What I do'}</text></g><g class="arc-label arc-label-per" aria-hidden="true"><text class="arc-kicker" x="1176" y="78" text-anchor="end">${zh ? '生活篇章' : 'PERSONAL'}</text><text class="arc-label-title" x="1178" y="122" text-anchor="end">${zh ? '我的生活 →' : 'Who I am →'}</text></g><text class="home-greeting" x="600" y="262" text-anchor="middle" id="home-greeting"></text><g aria-hidden="true"><text class="home-name" x="600" y="392" text-anchor="middle">YING</text><text class="home-name" x="600" y="520" text-anchor="middle">JIN<tspan class="accent-period">.</tspan></text></g><g id="arc-tiles"></g><g id="arc-figures" aria-hidden="true" pointer-events="none"></g></svg><div class="arc-tooltip" role="tooltip" id="arc-tooltip" hidden></div></div></section>`;
+  const zh = language === 'zh',positioning=zh?'AI 应用 · 数据分析 · 商业思考':'Applied AI · Analytics · Business';
+  const workName=zh?'我的工作 — 职业篇章与工作总览':'What I do — Professional / Work overview',lifeName=zh?'我的生活 — 生活篇章与生活总览':'Who I am — Personal / Life overview';
+  const chapters=(items,label)=>`<nav aria-label="${label}">${items.map(tile=>`<a href="${tile.href}" data-home-chapter="${tile.name}">${zh?tile.zh:tile.title}</a>`).join('')}</nav>`;
+  return `<section class="home-stage" id="home-stage" data-side="none" aria-labelledby="home-title"><h1 id="home-title" class="sr-only">Ying Jin.</h1>
+
+  <div class="arc-wrap"><nav class="mobile-corners" aria-label="${zh?'工作与生活':'Work and Life'}"><a class="mobile-pro" href="#work" aria-label="${workName}"><span class="kicker">${zh?'职业篇章':'Professional'}</span><strong>${zh?'我的工作':'What I do'}</strong></a><a class="mobile-per" href="#life" aria-label="${lifeName}"><span class="kicker">${zh?'生活篇章':'Personal'}</span><strong>${zh?'我的生活':'Who I am'}</strong></a></nav><svg class="home-svg" viewBox="0 0 1200 840" role="group" aria-label="${zh?'左边是职业，右边是生活。选择一个篇章。':'Professional on the left, personal on the right. Choose a chapter.'}"><defs id="arc-clips"></defs>
+  <g class="arc-label arc-label-pro" aria-hidden="true"><text class="arc-kicker" x="24" y="78">${zh?'职业篇章':'PROFESSIONAL'}</text><text class="arc-label-title" x="22" y="122">${zh?'← 我的工作':'← What I do'}</text></g>
+  <g class="arc-label arc-label-per" aria-hidden="true"><text class="arc-kicker" x="1176" y="78" text-anchor="end">${zh?'生活篇章':'PERSONAL'}</text><text class="arc-label-title" x="1178" y="122" text-anchor="end">${zh?'我的生活 →':'Who I am →'}</text></g>
+  <text class="home-greeting" x="600" y="262" text-anchor="middle" id="home-greeting"></text><g aria-hidden="true"><text class="home-name" x="600" y="392" text-anchor="middle">YING</text><text class="home-name" x="600" y="520" text-anchor="middle">JIN<tspan class="accent-period">.</tspan></text></g><g id="arc-tiles"></g><g id="arc-figures" aria-hidden="true" pointer-events="none"></g></svg><div class="arc-tooltip" role="tooltip" id="arc-tooltip" hidden></div></div>
+  <p class="home-mobile-positioning">${positioning}</p><div class="home-chapters">${chapters(HOME_TILES.slice(0,4),zh?'职业主题':'Professional chapters')}${chapters(HOME_TILES.slice(4),zh?'生活主题':'Personal chapters')}</div></section>`;
 }
 
 export function mountHome(root, language = 'en') {
@@ -106,6 +114,25 @@ export function mountHome(root, language = 'en') {
       if (event.key === ' ') { event.preventDefault(); location.hash = entry.tile.href.slice(1); }
       else if (event.key === 'Escape') { locked = null; setSide(null); dock(null); hideTip(); }
     });
+  }
+  const phone=matchMedia('(max-width: 700px)');
+  const syncPhoneNavigation=()=>{
+    const active=document.activeElement;
+    const focusedTile=entries.find(entry=>entry.link===active);
+    const focusedText=entries.find(entry=>root.querySelector(`[data-home-chapter="${entry.tile.name}"]`)===active);
+    if(phone.matches&&focusedTile)root.querySelector(`[data-home-chapter="${focusedTile.tile.name}"]`).focus({preventScroll:true});
+    if(phone.matches)tiles.setAttribute('aria-hidden','true');else tiles.removeAttribute('aria-hidden');
+    for(const entry of entries){
+      entry.link.setAttribute('tabindex',phone.matches?'-1':'0');
+      if(phone.matches)entry.link.setAttribute('aria-hidden','true');else entry.link.removeAttribute('aria-hidden');
+    }
+    if(!phone.matches&&focusedText)focusedText.link.focus({preventScroll:true});
+  };
+  syncPhoneNavigation();listen(phone,'change',syncPhoneNavigation);
+  for(const side of ['pro','per']){
+    const link=root.querySelector(`.mobile-${side}`);
+    listen(link,'focus',()=>{setSide(side);dock(null);hideTip();});
+    listen(link,'blur',()=>{if(!focused){setSide(locked);dock(null);}});
   }
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   listen(preference, 'change', () => dock(null));

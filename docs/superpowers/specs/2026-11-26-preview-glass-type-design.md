@@ -1,0 +1,14 @@
+# Project preview, glass navigation and text roles
+
+Approved 2026-11-26: Ying confirmed the Projects-list right-hand preview is the problematic area, accepted a single readable static result preview with Portfolio/One project interaction deeper in the case, and authorized these changes plus related display fixes. Prior discussion accepted a restrained frosted navigation capsule and consistent text roles. All iterations stay local.
+
+## Design
+
+1. Replace the compact live dashboard on the Projects list with a static, purpose-designed result figure: two illustrative metrics and one legible six-project chart. It is a preview of results, with no nested filters or tiny duplicated application UI. It links to the case. Use real source rollups and responsive HTML so labels retain readable type rather than scaling an entire application into a thumbnail.
+2. Work's five real hash links share one frosted capsule. A single persistent selected-item highlight slides between entries, including Back/Forward. Case routes identify Projects. Hover/focus never replace the current selection. Phones can scroll the compact navigation horizontally; the page itself must not overflow. Preserve keyboard and touch targets and show final states with reduced motion. Light/dark glass variants live in tokens; no framework or shader library.
+3. Text roles are coordinated globally: overview display, focused-page title, module/item title, lead, body and metadata. Same-role type/weight/color is shared. Primary titles use ink, body uses a legible secondary foreground, supporting text uses muted foreground. Remove the Photography-only heading-size exception and fix the confirmed specificity bug that makes the Projects methods line body-sized. Keep the approved Home artwork/type geometry and Music serif exception.
+4. Correct related display defects: original-sample screenshots must be complete purposeful captures, proportionally rendered and source-labelled; no stretched images or source-file overwrites. Restore the single-project case's source-based monthly/cumulative overview while retaining detailed floor/unit inspection. All data remains illustrative and computed from retained CSV rows. Preserve filter state, language state, focus and reading-position behavior.
+
+## Constraints and acceptance
+
+Buildless prototype/ ES modules; all UI design tokens in tokens.css. Keep source résumé content and approved art unchanged. No publication, push, merge or broad commit of previous uncommitted work. Check actual browser at 1440,1024,390 and a narrow/short window, both themes/languages. Verify selected navigation geometry and motion, static-preview legibility, model calculations, date/status filtering, image ratios, and text roles by computed browser styles. Source captures and complete source data are authoritative; never invent chart values. Finish with local preview and actual screenshots; separately report untested devices/Safari/Lighthouse.

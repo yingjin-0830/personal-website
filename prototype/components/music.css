@@ -1,0 +1,75 @@
+/* The album and its liner-note list share the page surface. */
+.life-chapter--music {grid-template-columns:minmax(0,.23fr) minmax(0,.77fr);}
+.music-object {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,1fr);gap:var(--space-6);align-items:center;}
+.record-object {position:relative;min-width:0;height:var(--playlist-stage-height);isolation:isolate;}
+.record-sleeve {position:absolute;top:var(--space-6);left:calc((100% - var(--playlist-cover-size))/2);width:var(--playlist-cover-size);height:var(--playlist-cover-size);padding:0;z-index:1;}
+.record-sleeve img {display:block;width:100%;height:100%;object-fit:contain;}
+.vinyl-pocket {position:absolute;top:var(--space-6);left:calc((100% - var(--playlist-cover-size))/2 + var(--playlist-disc-rest));width:var(--playlist-cover-size);height:var(--playlist-cover-size);overflow:clip;transition:left var(--duration-medium) var(--ease);z-index:0;}
+.vinyl-disc {display:block;width:100%;height:100%;max-width:none;animation:vinyl-spin var(--life-record-spin) linear infinite;animation-play-state:paused;}
+.music-object[data-expanded='true'] .vinyl-pocket,.music-object[data-playing='true'] .vinyl-pocket {left:calc((100% - var(--playlist-cover-size))/2 + var(--playlist-disc-open));}
+.music-object[data-playing='true'] .vinyl-disc {animation-play-state:running;}
+.life-actor--music {left:var(--music-actor-left);bottom:var(--music-actor-bottom);width:var(--music-actor-width);height:var(--music-actor-height);z-index:3;}
+.playlist-drawer {position:relative;z-index:4;min-width:0;opacity:0;visibility:hidden;transform:translateX(calc(var(--space-5)*-1));transition:opacity var(--duration-medium) var(--ease),transform var(--duration-medium) var(--ease),visibility var(--duration-medium);}
+.music-object[data-expanded='true'] .playlist-drawer {opacity:1;visibility:visible;transform:none;}
+.playlist-header {margin-bottom:var(--space-5);}
+.playlist-header .object-imprint {margin:0 0 var(--space-2);color:var(--ink);}
+.playlist-count {font-size:var(--text-xs);color:var(--muted);letter-spacing:var(--tracking-heading);}
+.track-scroll {height:var(--playlist-height);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--control-line) transparent;touch-action:pan-y;}
+.track-list {list-style:none;padding:0 var(--space-3) 0 0;margin:0;}
+.track-list li {margin:0;}
+.track-row {display:grid;grid-template-columns:var(--space-6) minmax(0,1fr) var(--space-5);align-items:start;gap:var(--space-3);width:100%;padding:var(--space-3) 0 var(--space-4);min-height:var(--touch-target);text-align:left;color:var(--ink);}
+.track-copy {min-width:0;display:block;}
+.track-title {display:block;font-family:var(--playlist-font);font-size:var(--playlist-title-size);font-weight:var(--weight-body);letter-spacing:0;line-height:1.15;opacity:var(--playlist-inactive);transition:opacity var(--duration-fast) var(--ease),color var(--duration-fast) var(--ease);overflow-wrap:anywhere;}
+.track-artist {display:block;font-size:var(--text-sm);line-height:1.4;margin-top:var(--space-1);opacity:var(--playlist-secondary);}
+.track-number {font-size:var(--text-xs);opacity:var(--playlist-secondary);padding-top:var(--space-1);font-variant-numeric:tabular-nums;}
+.track-action {display:flex;align-items:center;justify-content:center;padding-top:var(--space-1);opacity:0;}
+.track-row:hover .track-title,.track-row:focus-visible .track-title {opacity:var(--playlist-hover);}
+.track-row:hover .track-action,.track-row:focus-visible .track-action {opacity:1;}
+.track-row[data-selected='true'] .track-title {opacity:1;color:var(--accent);}
+.track-row[data-selected='true'] .track-action {opacity:1;color:var(--accent);}
+.playlist-controls {display:flex;align-items:center;gap:var(--space-2);padding-top:var(--space-4);}
+.music-control {display:inline-flex;align-items:center;justify-content:center;width:var(--touch-target);height:var(--touch-target);flex-shrink:0;}
+.music-control:disabled {opacity:var(--dim);}
+.music-control:not(:disabled):hover {color:var(--accent);}
+.music-control-main {border-radius:var(--pill-radius);background:var(--ink);color:var(--bg);}
+.music-control-main:not(:disabled):hover {background:var(--accent);color:var(--bg);}
+.playlist-controls .text-link {margin-left:auto;font-size:var(--text-xs);white-space:nowrap;}
+.music-status {min-height:3em;margin-top:var(--space-3);}
+.spotify-playback {margin-top:var(--space-2);font-size:var(--text-xs);color:var(--muted);}
+.spotify-playback summary {display:list-item;min-height:var(--touch-target);line-height:var(--touch-target);cursor:pointer;}
+.spotify-player {width:100%;min-width:280px;min-height:152px;}
+.spotify-player iframe {display:block;width:100%;border:0;}
+/* Spotify keeps its own visible controls. Dark surfaces visually blend into the page. */
+:root:not([data-mode='light']) .spotify-player {mix-blend-mode:lighten;}
+.music-icon-play {mask-image:url('../assets/icons/play.svg');}
+.music-icon-pause {mask-image:url('../assets/icons/pause.svg');}
+.music-icon-previous {mask-image:url('../assets/icons/skip-back.svg');}
+.music-icon-next {mask-image:url('../assets/icons/skip-forward.svg');}
+@keyframes vinyl-spin {to{transform:rotate(360deg);}}
+@media(max-width:1200px) and (min-width:701px) {
+ .life-chapter--music {grid-template-columns:minmax(0,1fr);}
+ .life-chapter--music .life-copy {max-width:var(--measure);}
+ .music-object {grid-template-columns:minmax(0,1fr) minmax(280px,1fr);max-width:850px;margin-inline:auto;width:100%;}
+ .record-object {width:100%;}
+}
+@media(max-width:700px) {
+ .life-chapter--music {grid-template-columns:minmax(0,1fr);}
+ .music-object {display:block;width:100%;}
+ .record-object {height:var(--playlist-mobile-stage);width:100%;}
+ .playlist-drawer {max-height:0;overflow:hidden;transform:translateY(calc(var(--space-3)*-1));}
+ .music-object[data-expanded='true'] .playlist-drawer {max-height:1000px;overflow:visible;transform:none;}
+ .playlist-header {margin-top:var(--space-5);}
+ .track-scroll {height:var(--playlist-height);}
+ .track-list {padding-right:var(--space-2);}
+ .track-row {grid-template-columns:var(--space-5) minmax(0,1fr) var(--space-5);gap:var(--space-2);}
+ .track-title {font-size:var(--playlist-title-size);}
+ .spotify-player {min-width:0;}
+}
+@media(max-width:360px) {
+ .playlist-controls {gap:var(--space-1);}
+ .playlist-controls .text-link {font-size:var(--text-xs);}
+}
+@media(prefers-reduced-motion:reduce) {
+ .vinyl-disc {animation:none;}
+ .playlist-drawer {transform:none;transition:none;}
+}

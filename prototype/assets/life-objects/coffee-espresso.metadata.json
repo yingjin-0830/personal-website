@@ -1,0 +1,13 @@
+{
+  "asset": "coffee-espresso.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "provenance": "AI-generated SAMPLE imagery; not the user's actual photo",
+  "tool": "Built-in image_gen (image_gen__imagegen)",
+  "use_case": "photorealistic-natural",
+  "original_output": "/Users/jinying/.codex/generated_images/01a215fd-1dca-7f03-a8a3-a8d0f9320e2f/exec-1147ea32-e519-462b-be03-253604318d88.png",
+  "processing": "Resampled square original to requested 1024x1024 with macOS sips; no crop or content edits.",
+  "prompt": "Use case: photorealistic-natural\nAsset type: SAMPLE editorial coffee photograph for an espresso café ticket and photographic study on a personal website.\nPrimary request: One square 1024x1024 real editorial close-up photograph of a tiny ivory ceramic demitasse cup containing freshly made espresso with tawny crema, resting on an ivory saucer on a warm wood tabletop.\nStyle/medium: Authentic editorial café photography, believable crema and subtle ceramic texture.\nComposition/framing: Tight natural three-quarter composition, slightly elevated angle so the espresso surface is visible, complete small cup and saucer clearly in frame, edge-to-edge square photo.\nLighting/mood: Soft warm morning window light, quiet intimate atmosphere, gentle shallow depth of field.\nColor palette: Muted copper, cream, tawny brown, matching a warm ivory latte cup café series.\nConstraints: One photo. No coffee brewer in frame, no people, no hands, no words, no brands, no logos, no watermark, no border or framing. This is sample imagery, not the user's own photograph."
+}

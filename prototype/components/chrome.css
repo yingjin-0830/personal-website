@@ -13,15 +13,15 @@
 .mode-toggle:hover svg { transform: rotate(-15deg); }
 .language-toggle { min-width: var(--touch-target); min-height: var(--touch-target); font-size: var(--text-xs); color: var(--muted); }
 .language-toggle:hover { color: var(--accent); }
-.site-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); border-top: 1px solid var(--line); padding-block: var(--space-5); color: var(--muted); }
+.site-footer { display: flex; align-items: center; justify-content: flex-end; padding-block: var(--space-7); color: var(--muted); }
 .site-footer a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch-target); text-decoration: none; font-size: var(--text-sm); }
 .site-footer a:hover { color: var(--accent); }
-.footer-links { display: flex; align-items: center; gap: var(--space-5); }
+.footer-links { display: flex; align-items: center; gap: var(--space-3); }
 .footer-links a { min-width: var(--touch-target); }
 .social-mark { width: var(--icon-size); height: var(--icon-size); display: block; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
+.email-mark { mask-image: url('../assets/icons/envelope-simple.svg'); }
 .github-mark { mask-image: url('../assets/logos/github.svg'); }
 .linkedin-mark { mask-image: url('../assets/logos/linkedin-silhouette.svg'); }
 @media (max-width: 700px) {
-  .site-footer { flex-direction: column; align-items: flex-start; gap: 0; }
-  .footer-links { gap: var(--space-6); }
+  .site-footer { justify-content: flex-start; }
 }

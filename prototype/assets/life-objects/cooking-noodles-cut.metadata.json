@@ -1,0 +1,31 @@
+{
+  "asset": "cooking-noodles-cut.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1536
+  },
+  "source": "AI edit with built-in image_gen; transparent_background=true",
+  "generatorOutput": "/Users/jinying/.codex/generated_images/01a215fd-420f-70d0-a8dc-c2c1287dbad2/exec-9a8b5b76-9d52-441c-86c8-fe9d67f59d96.png",
+  "references": [
+    "/Users/jinying/.codex/worktrees/life-object-chapters/Personal Website/prototype/assets/illustrations/cover-approved/cooking_cut.png",
+    "/Users/jinying/.codex/generated_images/01a21572-1515-7fc0-a303-81f79ad7f232/exec-03e176da-45aa-4168-b48d-2892e935847d.png"
+  ],
+  "alphaInspection": {
+    "format": "8-bit RGBA PNG",
+    "range": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 1021402,
+    "fullyTransparentPercent": 64.94,
+    "cornersFullyTransparent": true,
+    "alphaAbove8Bounds": [
+      306,
+      15,
+      716,
+      1535
+    ],
+    "visualQA": "Composited onto navy for inspection. Clean silhouette, no background halo or outline. Both shoes visible, close lower margin. Raw RGB viewer may show discarded background RGB; correct alpha compositing is clean."
+  },
+  "prompt": "Use case: identity-preserve\nAsset type: transparent full-body illustrated character cutout for a personal cooking website.\nInput images: Image 1 is the EDIT TARGET and exact character identity reference. Image 2 is a supporting composition and mood reference only.\nPrimary request: Create one transparent-background full-body version of the adult cooking woman from Image 1. Preserve her exact adult facial identity, facial proportions, warm expression, brown eyes, copper-brown low ponytail with soft loose face-framing strands, softly modeled detailed illustration style, sage green apron tied at waist, white short-sleeve shirt, pale trousers and cream shoes. Change only arms, hands, pose and prop: she naturally holds a ceramic bowl of Chinese braised beef noodle soup in one hand at mid-torso height and chopsticks in the other hand lifting a small cluster of noodles above the bowl. Bowl visibly contains thick noodles, braised beef, green scallions and bok choy.\nComposition/framing: Portrait approximately 1024x1536. Full body head-to-shoes with entire silhouette visible, centered, character fills most vertical height, modest close margins, no large empty margins; no cropping anywhere. Keep the adult proportions and clothing unchanged. Anatomically correct hands.\nLighting/mood: soft warm modeled shading consistent with Image 1.\nConstraints: This must have a genuinely transparent background, alpha=0 around the character. Remove the existing image's dark background and hazy glowing halo completely. Character only. No backdrop, no floor, no glow, no shadow cloud, no outline, no border, no white fringe, no text. Do not render a webpage or the menu book."
+}

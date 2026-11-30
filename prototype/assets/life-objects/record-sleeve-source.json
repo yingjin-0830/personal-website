@@ -1,0 +1,17 @@
+{
+  "name": "record-sleeve",
+  "source_png": "record-sleeve.png",
+  "serving_file": "record-sleeve.webp",
+  "size": [
+    1254,
+    1254
+  ],
+  "transparent": true,
+  "sample_imagery": false,
+  "source_sha256": "6aea288bbf3c44e0b090a1de09757d198e87e5f795a4ed1c65b84f34acba3c71",
+  "serving_sha256": "d6f710cf61aaf7a90eb58624eb89013134ae0550dba686dcebe57a21aee1b420",
+  "encoding": "WebP quality92, alpha quality100; native canvas; exact alpha verified",
+  "bytes": 304352,
+  "reference": "Approved frameless Music visual exec-a0f5631a-a50a-47d4-b6b5-2a06675ba088.png",
+  "generation": "Built-in ImageGen, 2026-11-26; standalone printed sleeve with paper texture and terracotta arcs"
+}

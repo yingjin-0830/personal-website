@@ -1,0 +1,75 @@
+{
+  "created": "2026-11-29",
+  "selected_direction": "Clean Professional; first displayed preview",
+  "generated_with": "Built-in Image Gen",
+  "items": [
+    {
+      "name": "vegetable",
+      "file": "vegetable.webp",
+      "dimensions": [
+        640,
+        640
+      ],
+      "sha256": "a13eb253985a582cd8f12b0e22ddf20485f776fa34ae28d8c5f8e9d41f079058",
+      "source": "source/vegetable.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "fcbb43b1ff6021d02795811df3ceb3049cef7684214349b373d6e1171000bafa",
+      "provenance": "vegetable.source.json",
+      "meaning": "Conceptual method illustration; not a chart of project results"
+    },
+    {
+      "name": "household",
+      "file": "household.webp",
+      "dimensions": [
+        640,
+        640
+      ],
+      "sha256": "8fb6790337bcbc02927a8eef321e87a157e7a7bd7fb75869a90cae89c8b6ffec",
+      "source": "source/household.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "0f051be85768409dd1a1b361a87483f481934d696d9c259474e5ade621337159",
+      "provenance": "household.source.json",
+      "meaning": "Conceptual method illustration; not a chart of project results"
+    },
+    {
+      "name": "horse-health",
+      "file": "horse-health.webp",
+      "dimensions": [
+        640,
+        640
+      ],
+      "sha256": "94c6ac0000e45b4af8a8977505d412016ef349716aadf8e0d1fee960aed22fe2",
+      "source": "source/horse-health.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "fee0bc8025726332ee8a43fd4a411e1e9c28d6676b509f213ebf0fbf7b4cf19a",
+      "provenance": "horse-health.source.json",
+      "meaning": "Conceptual method illustration; not a chart of project results"
+    },
+    {
+      "name": "retail-risk",
+      "file": "retail-risk.webp",
+      "dimensions": [
+        640,
+        640
+      ],
+      "sha256": "c01514576f7cd2857a886ce26eba5666c6a2969bfcecf00f3d6b15ba78f31ef7",
+      "source": "source/retail-risk.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "072f1ffe243d5616a6f6dad1e597c58ffc749a8a2ef9458c42e9b7a4e24d78f1",
+      "provenance": "retail-risk.source.json",
+      "meaning": "Conceptual method illustration; not a chart of project results"
+    }
+  ]
+}

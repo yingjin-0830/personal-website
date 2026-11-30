@@ -1,9 +1,12 @@
 /* One token source, small presentation components, no framework. */
-@import url('tokens.css?v=10.0');
-@import url('base.css?v=10.0');
-@import url('components/chrome.css?v=10.0');
-@import url('components/home.css?v=10.0');
-@import url('components/work.css?v=10.5-inner-aligned');
-@import url('components/life.css?v=10.5-inner-art');
-@import url('components/magnets.css?v=10.0');
-@import url('components/dialog.css?v=10.0');
+@import url('tokens.css?v=18.0-personal-content');
+@import url('base.css?v=16.5-visual-balance');
+@import url('components/chrome.css?v=16.5-visual-balance');
+@import url('components/home.css?v=16.5-visual-balance');
+@import url('components/section-navigation.css?v=16.5-visual-balance');
+@import url('components/work.css?v=17.0-project-gallery');
+@import url('components/work-dashboard.css?v=16.5-visual-balance');
+@import url('components/life.css?v=18.0-personal-content');
+@import url('components/music.css?v=16.5-visual-balance');
+@import url('components/magnets.css?v=16.5-visual-balance');
+@import url('components/dialog.css?v=16.5-visual-balance');

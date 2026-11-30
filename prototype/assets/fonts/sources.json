@@ -17,6 +17,22 @@
       "file": "merriweather-italic.ttf",
       "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/merriweather/Merriweather-Italic%5Bopsz%2Cwdth%2Cwght%5D.ttf",
       "sha256": "f68a8f4989258679e4fbaf50aa42400132b5373c2d9d2514ba82ef6e85947a0b"
+    },
+    {
+      "file": "InstrumentSerif-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf",
+      "sha256": "498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88",
+      "downloaded": "2026-11-26",
+      "processing": "Unmodified official font; playlist titles only; user-approved serif exception",
+      "license_file": "InstrumentSerif-OFL.txt"
+    },
+    {
+      "file": "SourceSans3VF-Upright.woff2",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/release/WOFF2/VF/SourceSans3VF-Upright.ttf.woff2",
+      "sha256": "5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8",
+      "downloaded": "2026-11-29",
+      "processing": "Unmodified official variable WOFF2; selected Projects reading/title/control scope only",
+      "license_file": "SourceSans3-OFL.txt"
     }
   ]
 }

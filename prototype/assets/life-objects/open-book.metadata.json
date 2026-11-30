@@ -1,0 +1,20 @@
+{
+  "asset": "open-book.png",
+  "source": "/Users/jinying/.codex/generated_images/01a215fd-6420-76e3-9b8b-587a74635910/exec-e118bf03-15fb-43c1-8137-ca89a8433451.png",
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": true,
+  "dimensions": {
+    "width": 1536,
+    "height": 1024
+  },
+  "alpha_validation": {
+    "color_type": 6,
+    "bit_depth": 8,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pixels": 127666,
+    "preserved_without_reencoding": true
+  },
+  "reference_inspected": "/Users/jinying/.codex/generated_images/01a21572-1515-7fc0-a303-81f79ad7f232/exec-03e176da-45aa-4168-b48d-2892e935847d.png",
+  "prompt": "Use case: product-mockup\nAsset type: transparent raster paper material asset for a personal website; live HTML text will be overlaid on both blank pages.\nPrimary request: ONE open blank cream paper cookbook/notebook spread, entire book visible, landscape approximately 3:2. A perfectly straight directly top-down orthographic view, pages aligned flat to image plane. Two equally sized full blank warm-ivory pages. Match the warm elegant tactile open cookbook in the supplied website style reference, but isolate only the book.\nScene/backdrop: genuinely transparent background, clean cutout, no surface or surrounding scene.\nSubject/material: lightly aged warm ivory matte uncoated paper with subtle natural fiber grain, gently rounded outer paper corners, a subtle central vertical crease, thin tan cover edges and a modest paper stack visible only around the outer edges. Soft natural studio light, graceful tactile photographed paper, restrained warm beige shadows within the book crease. Low realistic paper depth, no excessive page curl.\nComposition: book horizontal, symmetrical, straight with no tilt or perspective convergence. The spread fills most of landscape canvas with small transparent margins. Both entire pages remain fully visible and almost flat, broad empty page areas for HTML menu/note overlays.\nConstraints: absolutely blank pages: no text, no typography, no glyphs, no printing, no food, no photo, no illustrations, no doodles, no ruling, no decorations, no page numbers, no objects. No hands. No surrounding scene. No visible checkerboard pattern. Actual transparent alpha outside book, no opaque background. Do not reproduce any other part of the website mockup."
+}

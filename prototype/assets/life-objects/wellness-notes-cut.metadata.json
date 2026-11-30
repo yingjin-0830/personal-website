@@ -1,0 +1,35 @@
+{
+  "asset": "wellness-notes-cut.png",
+  "source": "/Users/jinying/.codex/generated_images/01a215fd-6420-76e3-9b8b-587a74635910/exec-1102bfdf-774e-49af-9714-d213c9708c69.png",
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": true,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "alpha_validation": {
+    "color_type": 6,
+    "bit_depth": 8,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 879065,
+    "solid_subject_bounds": [
+      111,
+      21,
+      1138,
+      1230
+    ],
+    "preserved_without_reencoding": true
+  },
+  "references": [
+    {
+      "role": "Identity and illustration style",
+      "path": "/Users/jinying/.codex/worktrees/life-object-chapters/Personal Website/prototype/assets/illustrations/inner-approved/wellness_cut.png"
+    },
+    {
+      "role": "Accepted wellness notebook pose",
+      "path": "/Users/jinying/.codex/generated_images/01a21572-1515-7fc0-a303-81f79ad7f232/exec-03e176da-45aa-4168-b48d-2892e935847d.png"
+    }
+  ],
+  "prompt": "Use case: identity-preserve\nAsset type: single transparent illustrated character cutout for a personal website Wellness chapter.\nInput images: Image 1 is the exact character identity and illustration-style reference. Image 2 is an approved website mockup; use only the seated notebook pose of its bottom Wellness woman as composition guidance. Do not render the website or any surrounding scene.\nPrimary request: Transform the woman in Image 1 into a relaxed cross-legged seated pose with a small open cream notebook resting in her lap, one hand lightly supporting the notebook and the other holding a slim pen near her chin. Thoughtful curious expression, gaze slightly upward toward her right. Keep the same adult woman's face, eyes, copper-brown hair, warm skin tone, elegant body proportions and softly modeled polished illustration style from Image 1. Same muted sage green athletic tank top and matching sage leggings, delicate gold necklace and small gold earrings, clean pale sneakers. Copper-brown wavy hair softly gathered back; replace the cap with a subtle pale cream headband to match the approved notebook pose. Mature adult appearance.\nComposition: ONLY ONE complete seated woman with her notebook and pen. Entire figure from top of head to both complete shoes and all crossed legs visible. Center on a sensible square canvas with small clear margins around every part. No clipping. All limbs anatomically coherent; natural hands and fingers.\nBackground: genuinely transparent alpha, clean cutout contour. Remove ALL halo/glow from Image 1. Absolutely no visible halo, aura, surrounding wash, floor, scene, cast shadow backdrop, or background.\nConstraints: preserve identity and the source's soft modeled illustration quality, warm brown hair and sage outfit. This is a curious personal nutrition notebook illustration; no professional healthcare identity, no medical coat, no stethoscope, no hospital objects. No food, no extra props, no text, no UI, no labels, no logos, no ruling. No extra fingers or duplicate limbs. No opaque backdrop or checkerboard pattern."
+}

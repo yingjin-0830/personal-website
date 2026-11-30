@@ -1,0 +1,121 @@
+{
+  "method": "Built-in Image Gen; source-preserving light photo edits; user permits generative background/content editing",
+  "common_prompt": "Edit this actual home-made food/drink photograph lightly for Ying’s personal website. Keep the subject recognizably identical to the original: same food, ingredient quantities/arrangement, plate or glass, view angle and natural textures. No new garnish, no replacement vessel, no fake steam or artificial shine. Gentle exposure/white-balance correction and restrained crop only, plus the specified background cleanup. Retain natural home/window light. Output one photographic image only, with no text, labels, frame, collage or watermark. ",
+  "jobs": [
+    {
+      "id": "P01",
+      "source": "preview/p01-img0139.jpg",
+      "ratio": "1:1 square",
+      "instruction": "Keep the exact four shrimp-and-avocado toast pieces and the distinctive original pale plate with brown rim. Reframe square with a little breathing room around the food. Remove the distracting cropped slice/plate at the left edge and tidy the distant tabletop only. Preserve the original toast shapes, shrimp, avocado, herbs and plate angle. Mildly correct warm cast; no added food."
+    },
+    {
+      "id": "P11",
+      "source": "preview/p11-img4220.jpg",
+      "ratio": "1:1 square",
+      "instruction": "Preserve the actual steak pieces, fries, paper liner and original plate arrangement. Reframe as a balanced square food detail; keep realistic meat texture and doneness. Tidy surrounding table distractions but retain the paper liner and authentic cooking character. Lightly balance exposure and color; no new steak, garnish, sauce or invented side dish."
+    },
+    {
+      "id": "P12",
+      "source": "preview/p12-img4320.jpg",
+      "ratio": "4:5 portrait",
+      "instruction": "Keep this exact iced coffee glass, original ice/foam, straw and garnish on the rim. Maintain the original drink color and proportions. Make a 4:5 portrait with the full glass and base visible; slightly straighten and remove minor distracting background/table marks. Preserve the pale wall/table setting and soft light. Do not change the drink or add toppings."
+    },
+    {
+      "id": "P15",
+      "source": "preview/p15-img4930.jpg",
+      "ratio": "4:5 portrait",
+      "instruction": "Preserve the original orange-gold drink, mint leaves, ice and stemmed glass, including their proportions and placement. Make a 4:5 portrait crop with the entire glass/base visible. Gently simplify the dark upper background and clean tiny tabletop marks, retaining natural highlights and original color. No new fruit, garnish, ice or replacement glass."
+    },
+    {
+      "id": "P19",
+      "source": "preview/p19-img5427.jpg",
+      "ratio": "4:5 portrait",
+      "instruction": "Keep the exact stemmed goblet with green foam over the milk-white lower layer. Preserve original bubbles, layers, green color, glass reflections and silhouette. Compose a 4:5 portrait with whole glass/base and modest breathing room. Lightly soften distracting dark/red background details and tidy the tabletop, without creating a commercial studio scene or changing the drink."
+    },
+    {
+      "id": "P25",
+      "source": "preview/p25-img9037.jpg",
+      "ratio": "1:1 square",
+      "instruction": "Keep the same browned toast pieces, blueberries, white plate and fork in their original arrangement. Reframe square for an inviting personal breakfast image, maintaining all food textures and actual berry quantities. Clean peripheral distractions and gently neutralize white balance. No added berries, syrup, garnish or redesigned plating."
+    },
+    {
+      "id": "P29",
+      "source": "preview/p29-img9171.jpg",
+      "ratio": "1:1 square",
+      "instruction": "Preserve this exact browned baked cheesecake/cake, its cut opening, irregular handmade crust and white plate. Reframe square with the cake contained and the cut texture visible. Remove tiny surrounding distractions only; gently improve exposure and preserve true cream and brown colors. Do not repair the cut slice, beautify into a different cake, add fruit, powdered sugar or sauce."
+    },
+    {
+      "id": "P32",
+      "source": "preview/p32-img9466.jpg",
+      "ratio": "1:1 square",
+      "instruction": "Preserve the exact shrimp, their arrangement, golden sauce/herb seasoning and original white bowl/plate. Reframe square with natural breathing room and the rim substantially visible. Remove background drink/table distractions only and gently correct exposure and white balance. Keep the shrimp/seasoning real; no extra seafood, garnish or new props."
+    },
+    {
+      "id": "P14",
+      "source": "drinks/cocktails/p14-original.webp",
+      "instruction": "Correct sideways orientation by rotating 90 degrees clockwise; reframe upright 4:5; preserve the same rounded glass, pale drink, ice, mint, original hand, condensation and dark/white home background. Mild exposure/white balance and tidy crop only. Keep rim/base complete. No redesigned glass/hand, no new ingredients/garnish/props, no text/logo/frame. Recipe is white rum, coconut water, mint, pineapple juice; do not add props to illustrate it.",
+      "native_output": "drinks/cocktails/source/p14-edited.png",
+      "provenance": "drinks/cocktails/source/p14-edited.source.json"
+    },
+    {
+      "id": "P03",
+      "purpose": "transparent drink receipt image",
+      "source": "drinks/coffee/p03-edited.webp",
+      "instruction": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. The target is the layered coconut latte: the source's clear rounded tumbler, white lower layer, dark coffee upper layer and exactly the visible ice. Keep the same tilted viewing angle and crema texture. Remove only the tabletop/background."
+    },
+    {
+      "id": "P04",
+      "purpose": "transparent drink receipt image",
+      "source": "cooking/p04-original.webp",
+      "instruction": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. The target is ONLY the green layered drink in the UPPER RIGHT, behind the toast. Preserve its clear glass, green matcha top, clear coconut-water lower layer and visible metal spoon. The pale lower part is transparent coconut water, not milk. Remove the entire breakfast/plate/keyboard. Where the very top rim touches the original crop, complete only the minimal missing rim edge naturally; do not redesign the vessel."
+    },
+    {
+      "id": "P09",
+      "purpose": "transparent drink receipt image",
+      "source": "cooking/p09-original.webp",
+      "instruction": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. The target is ONLY the matcha latte glass in the UPPER RIGHT, beside the toast. Preserve the actual rounded clear tumbler, green foamy top, opaque pale milk layer, existing metal spoon and liquid level. Remove the toast, plate, keyboard and table. Do not add mint leaves, straw or garnish."
+    },
+    {
+      "id": "P13",
+      "purpose": "transparent drink receipt image",
+      "source": "drinks/cocktails/p13-edited.webp",
+      "instruction": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. Keep the exact SHORT-STEMMED GOBLET and its full foot/base. Preserve the yellow pomelo/brandy drink, the same mint and ice, and its cloudy/lighter lower area. Do not replace it with a straight tumbler or add citrus slices."
+    },
+    {
+      "id": "P14",
+      "purpose": "transparent drink receipt image",
+      "source": "drinks/cocktails/p14-edited.webp",
+      "instruction": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. Keep the exact low rounded tumbler and its pale cloudy drink, same ice and mint. Remove the holding hand as well as the background; reconstruct only the small glass area previously occluded by the thumb so the same glass is complete. No new garnish, pineapple piece, straw, handle or stem."
+    },
+    {
+      "id": "P07",
+      "purpose": "upright correction",
+      "source": "cooking/p07-original.webp",
+      "instruction": "Use case: precise-object-edit. The attached photograph is sideways. Correct orientation by rotating the entire original scene 90 degrees CLOCKWISE: the blue candle and flame must point UP, the cake/plate must sit horizontally, and the phone's existing birthday text should read upright. Preserve the complete original scene and its aspect ratio after rotation (portrait 3:4, approximately1200×1600). This is an orientation correction only. Preserve the same irregular heart-shaped homemade tiramisu, cocoa surface, cream layers, single blue candle, flame, plate, phone/keyboard and surrounding objects. Do not restyle, retouch, recolor, replace the cake or add decorations. Do not invent or rewrite the birthday message. Keep the actual photograph and original natural lighting, no new text or frame."
+    },
+    {
+      "id": "P17",
+      "purpose": "transparent drink cutout; glass P23 selected, takeaway P17 library alternate",
+      "source": "drinks/coffee/p17-original.webp",
+      "instruction": "Use case: background-extraction. Image 1 is Ying's actual strawberry matcha latte photograph, the edit target. Image 2 is ONLY the photographic cutout treatment and 4:5 portrait canvas reference; do not borrow its glass or tiramisu ingredients. Extract the single real drink from Image 1 onto genuine transparent alpha. Preserve the exact clear disposable cup and its clear lid, proportions, perspective, matcha-green top layer, pale milk middle with strawberry swirls and deep red fruit layer at the base. Preserve actual irregular layers, colors and texture rather than redesigning the drink. Center the whole upright cup including its complete lid and base on a 4:5 portrait canvas with about 7 percent top/bottom breathing room. Natural photo-based light and clean edges consistent with the reference. Remove the countertop and all background; no floor plane, broad shadow, labels, text, logos, garnish, straw, new ingredients, replacement vessel, illustration or opaque/checkerboard background. Lightly neutralize the original green cast on the clear plastic only, preserving the source beverage colors. Keep this recognizably the same homemade drink.",
+      "native_output": "drinks/coffee/source/p17-cutout.png",
+      "provenance": "drinks/coffee/source/p17-cutout.source.json"
+    },
+    {
+      "id": "P23",
+      "purpose": "transparent drink cutout; glass P23 selected, takeaway P17 library alternate",
+      "source": "drinks/coffee/p23-original.webp",
+      "instruction": "Use case: background-extraction. Image 1 is the edit target: Ying's actual strawberry matcha latte in a GLASS tumbler beside a cake roll. Image 2 is ONLY the approved photo-cutout treatment and 4:5 canvas reference; do not borrow its glass, tiramisu or biscuit. Extract ONLY the real glass drink and its existing clear glass straw from Image 1 onto genuine transparent alpha. Preserve the exact straight-sided glass tumbler, its proportions and perspective, existing angled glass straw, ice, green matcha top, pale milk middle with strawberry texture and red fruit layer at the bottom. Retain the source's irregular natural layers, color and realistic glass reflections; do not redesign or replace the drink. Center the complete upright glass and straw, with rim and base fully visible, on a 4:5 portrait canvas with modest breathing room. Match the reference's natural photographic treatment, not illustration. Remove the cake, plate, window, tabletop, laptop and entire surrounding background. No new garnish, ingredients, replacement vessel, lid, labels, text, logos, broad floor shadow, opaque background or baked-in checkerboard. Keep this recognizably the same homemade glass-cup drink.",
+      "native_output": "drinks/coffee/source/p23-cutout.png",
+      "provenance": "drinks/coffee/source/p23-cutout.source.json"
+    }
+  ],
+  "additional_prompts": {
+    "P03": "Use case: precise-object-edit. Edit target: this real homemade iced coffee photo supplied by Ying. Make a VERY LIGHT photographic edit for a personal website, not a new rendering of a different drink. Preserve this exact glass, its proportions, existing white milk/dark coffee layers, original foam and the two prominent ice pieces, all natural imperfections/reflections and the original view angle. Crop to a balanced 4:5 portrait composition with the entire glass and its base visible plus a little breathing room. Remove the tablet/keyboard from the upper-left background and inpaint only that background into the same natural pale tabletop. Correct the slight green/yellow cast gently, open shadows a little, retain soft natural window light and true coffee colors. Keep the photo recognizably the same homemade drink. No added garnish, no new ice, no props, no lettering, no fake steam, no illustrated or plastic texture, no aggressive saturation, no replacement glass. Output one clean photo only, no borders, collage, labels or watermark.",
+    "P06": "Use case: precise-object-edit. Edit target: this actual home-cooked noodle bowl photo supplied by Ying. Make a restrained photographic crop and cleanup for her website menu. Preserve the exact main foreground glass bowl and its food arrangement: original beef slices, two egg halves, wide noodles, tofu, chili condiment and green vegetable; retain their actual colors, textures, shapes and quantities rather than redesigning the dish. Create a 1:1 square crop focused on this main bowl, with its rim and food comfortably contained. Remove the keyboard and separate plate in the upper background, replacing only that area with the same simple light tabletop; do not add tableware or ingredients. Maintain the original camera angle and homemade character, gently neutralize excessive yellow cast and improve exposure/contrast a little. Natural window light, not studio advertising gloss. Do not add or remove food from the main bowl, change its vessel, make new garnishes or create fake steam. No typography, watermark, frame, collage or before-and-after layout. One lightly edited real food photo.",
+    "P13": "Use case: precise-object-edit. Edit target: this real homemade gold-colored mint drink in its original short-stem goblet supplied by Ying. Give it only a subtle photographic polish for a personal website. Keep this EXACT drink, pale golden color/gradient, visible ice, existing mint/citrus garnish, glass outline, stem/base, perspective and real reflections. Reframe as a 4:5 portrait showing the whole glass with generous but restrained breathing room. Slightly straighten if needed, balance exposure and white balance gently, clean distracting tiny surface marks, and softly simplify the dark upper background while retaining the original pale tabletop and natural home-light character. Do not invent ingredients or garnish, replace the glass, add liquid, change the beverage color, add props, fake condensation or create a studio stock-photo scene. Preserve the source photo’s identity. No labels, borders, collage or watermark. One natural edited photograph only."
+  },
+  "review_notes": {
+    "P11": "User confirmed the dish is cumin-roasted lamb chops. The earlier prompt contained a provisional misidentification as steak/fries; visual comparison confirms the source chops and onion arrangement were retained. Catalog/title use the user-confirmed name."
+  }
+}

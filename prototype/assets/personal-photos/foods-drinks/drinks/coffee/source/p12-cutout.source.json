@@ -1,0 +1,11 @@
+{
+  "status": "preview only; not approved for website implementation",
+  "method": "Built-in image_gen background extraction, transparent PNG",
+  "source": "/Users/jinying/.codex/visualizations/2026/11/26/01a21572-1515-7fc0-a303-81f79ad7f232/food-drink-assets/web/coffee/p12-edited.webp",
+  "source_sha256": "e59ffd185fa7d876e73c40ff153edb0a6e3e073870c44c93cc7c08feebcaefed",
+  "generated_original": "/Users/jinying/.codex/generated_images/01a21572-1515-7fc0-a303-81f79ad7f232/exec-d83e7548-50ee-4a28-9d24-a9238a12e5e8.png",
+  "cutout_sha256": "5f94808538ab55eff6d5fd420fb71da425dadbc928d8c859c452a4abc4b1a39f",
+  "prompt": "Remove only wall and table; preserve complete real tiramisu latte, cream/cocoa, glass straw and ladyfinger; no person, text, receipt or new props; transparent background.",
+  "character": "Original coffee_cut.webp is reused unchanged; all other figures, poses and compositions preserved.",
+  "layout": "Keep original six chapters and carousel; replace only first receipt in isolated preview with the real tiramisu drink cutout and user-confirmed name/note."
+}

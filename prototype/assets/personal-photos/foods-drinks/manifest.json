@@ -1,0 +1,1123 @@
+{
+  "prepared": "2026-11-29",
+  "source": "Personal photographs supplied by Ying Jin",
+  "originals_modified": false,
+  "usage_status": "Local website integration authorized 2026-11-29; publication not approved",
+  "unconfirmed_names": "Empty titles remain pending user naming; visual notes are not recipe names",
+  "photos": [
+    {
+      "id": "P01",
+      "original_file": "IMG_0139.HEIC",
+      "source_sha256": "0e3d0751af9c557b1a1f573b76e6eae5cebffdf3f244b07fd50d4ee5220d8800",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": true,
+      "title": "牛油果大虾mini吐司",
+      "description": "appetizer",
+      "visual_note": "方盘上的牛油果与虾仁吐司",
+      "titles": {
+        "zh": "牛油果大虾mini吐司",
+        "en": "Avocado & Shrimp Mini Toasts"
+      },
+      "descriptions": {
+        "zh": "appetizer",
+        "en": "Appetizer"
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1254,
+      "processed_height": 1254,
+      "processed_sha256": "32473fba5dc93260ab8bcc7a59507b975fe9220686b3793a3bf7e48e5b099432",
+      "processed_bytes": 200884,
+      "web_sha256": "232970b020c4ee59ddebf439d60abc62666e04e134d6531c15e25d2cdf6f7832",
+      "web_bytes": 188052,
+      "web_original": "cooking/p01-original.webp",
+      "thumbnail": "cooking/p01-thumb.webp",
+      "processed": "cooking/p01-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P02",
+      "original_file": "IMG_0144.HEIC",
+      "source_sha256": "7911b74e0c8563f980afe289009b09f04ef327af8da8a6a2eacfd20c4e3cb24d",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "草莓三明治",
+      "description": "多汁的草莓搭配清爽的希腊酸奶和吐司",
+      "visual_note": "白盘上的草莓夹心三明治",
+      "titles": {
+        "zh": "草莓三明治",
+        "en": "Strawberry Sandwich"
+      },
+      "descriptions": {
+        "zh": "多汁的草莓搭配清爽的希腊酸奶和吐司",
+        "en": "Juicy strawberries with refreshing Greek yogurt and toast."
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "web_sha256": "3344729c41347b72177846c25c9d6313a6c48463109a2d72abaa1d93e05f01d1",
+      "web_bytes": 155148,
+      "web_original": "cooking/p02-original.webp",
+      "thumbnail": "cooking/p02-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P03",
+      "original_file": "IMG_0193.HEIC",
+      "source_sha256": "bcdcb0950def89d41efb7aeca3e60f9f9a1f42e2b42d8595148f5d1912c82068",
+      "category": "drinks/coffee",
+      "tags": [
+        "coffee"
+      ],
+      "selected": true,
+      "title": "厚乳椰香拿铁",
+      "description": "",
+      "visual_note": "分层冰咖啡，左侧有键盘",
+      "titles": {
+        "zh": "厚乳椰香拿铁",
+        "en": "Rich Coconut Latte"
+      },
+      "descriptions": {
+        "zh": "",
+        "en": ""
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1122,
+      "processed_height": 1402,
+      "processed_sha256": "5a52a454fe591814bab81eb021c0c01196a78cfc22fa9c2616295adb2b4eae2d",
+      "processed_bytes": 191034,
+      "web_sha256": "341e331bced5d46989f3ffcf765df75d882a78f64d3407f0ed1c074a1d95d7b8",
+      "web_bytes": 176356,
+      "web_original": "drinks/coffee/p03-original.webp",
+      "thumbnail": "drinks/coffee/p03-thumb.webp",
+      "processed": "drinks/coffee/p03-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "drinks/coffee"
+      ],
+      "cutout": {
+        "native": "drinks/coffee/source/p03-cutout.png",
+        "native_sha256": "a3b58735f4af03a7b0d5395c48521b32cffb7d09de4f6a298297e26935719660",
+        "serving": "drinks/coffee/p03-cutout.webp",
+        "provenance": "drinks/coffee/source/p03-cutout.source.json",
+        "source_input": "drinks/coffee/p03-edited.webp",
+        "description": "Transparent photo-based drink derivative matching the approved P12 receipt treatment; full original photo stays in details.",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "576e3fff45f0e2d09e3ad10b532802a3b3e6c2535ef241bde18e360fff30825a"
+      }
+    },
+    {
+      "id": "P04",
+      "original_file": "IMG_0444.heic",
+      "source_sha256": "89f381c7ff15227beca69251c33858c13cd27671a1675b093c7cee8062664f83",
+      "category": "cooking",
+      "tags": [
+        "food",
+        "coffee"
+      ],
+      "selected": false,
+      "title": "牛油果煎蛋三明治，抹茶椰子水",
+      "description": "我最爱的清爽的早餐搭配之一",
+      "visual_note": "牛油果煎蛋三明治与椰青美式",
+      "titles": {
+        "zh": "牛油果煎蛋三明治，抹茶椰子水",
+        "en": "Avocado & Fried Egg Sandwich, Matcha Coconut Water"
+      },
+      "descriptions": {
+        "zh": "我最爱的清爽的早餐搭配之一",
+        "en": "One of my favorite refreshing breakfast combinations."
+      },
+      "name_source": "Ying corrected drink identity 2026-11-29; English is a faithful translation",
+      "web_sha256": "eedba525c0890a8a02b4f63d6e1bd2dbb08484b5d3259b94eefe20f074e271a4",
+      "web_bytes": 144098,
+      "web_original": "cooking/p04-original.webp",
+      "thumbnail": "cooking/p04-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking",
+        "drinks/coffee"
+      ],
+      "name_history": [
+        {
+          "titles": {
+            "zh": "牛油果煎蛋三明治，椰青美式",
+            "en": "Avocado & Fried Egg Sandwich, Coconut Water Americano"
+          },
+          "status": "Superseded by Ying: drink is matcha coconut water, not Americano."
+        }
+      ],
+      "cutout": {
+        "native": "drinks/coffee/source/p04-cutout.png",
+        "native_sha256": "ef98fac1479abc026906515d0e1f1c41165e7c8a56d6013bdb68188f780dd141",
+        "serving": "drinks/coffee/p04-cutout.webp",
+        "provenance": "drinks/coffee/source/p04-cutout.source.json",
+        "source_input": "cooking/p04-original.webp",
+        "description": "Transparent photo-based drink derivative matching the approved P12 receipt treatment; full original photo stays in details.",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "1e9de42e52919110f83ef19918610bca543e07156161beed2b4e87667de44098"
+      }
+    },
+    {
+      "id": "P05",
+      "original_file": "IMG_0585.HEIC",
+      "source_sha256": "8efda2c223ad370fcf4bde9ae87f041ba3f409a778bd679a272363fe57e95af0",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "焦糖蛋挞",
+      "description": "",
+      "visual_note": "烤盘上的蛋挞",
+      "titles": {
+        "zh": "焦糖蛋挞",
+        "en": "Caramel Egg Tarts"
+      },
+      "descriptions": {
+        "zh": "",
+        "en": ""
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "web_sha256": "d2a8ac20f188d941bfbf9ef15da15744984145ed0e564815261ffdda238163d4",
+      "web_bytes": 164282,
+      "web_original": "cooking/p05-original.webp",
+      "thumbnail": "cooking/p05-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P06",
+      "original_file": "IMG_0636.HEIC",
+      "source_sha256": "8e6df534555543d3d6265bc1200bf2b29a4cb479853f52fa3ec1b76beba48385",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": true,
+      "title": "卤牛腱子面",
+      "description": "料多多的卤牛腱子面",
+      "visual_note": "卤牛腱子面，配有鸡蛋、豆腐与青菜",
+      "titles": {
+        "zh": "卤牛腱子面",
+        "en": "Braised Beef Shank Noodles"
+      },
+      "descriptions": {
+        "zh": "料多多的卤牛腱子面",
+        "en": "Braised beef shank noodles, generously topped."
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1254,
+      "processed_height": 1254,
+      "processed_sha256": "27bd2496ba56bbf4a95a0bf55b0b31a5b55851bb8a39b9af942ac12a1f775966",
+      "processed_bytes": 332972,
+      "web_sha256": "8b03c58891f2a556d3b08114b6f7bd75a660f1064a1be874cb50d8b8749d2cba",
+      "web_bytes": 256366,
+      "web_original": "cooking/p06-original.webp",
+      "thumbnail": "cooking/p06-thumb.webp",
+      "processed": "cooking/p06-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P07",
+      "original_file": "IMG_1344.JPG",
+      "source_sha256": "a9bfb8c04d95308a0d76fd2f11cc12c6af6727c01155a7531cd9351ebce1d074",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "手作提拉米苏",
+      "description": "",
+      "visual_note": "带蜡烛的甜品与生日画面",
+      "titles": {
+        "zh": "手作提拉米苏",
+        "en": "Homemade Tiramisu"
+      },
+      "descriptions": {
+        "zh": "",
+        "en": ""
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "web_sha256": "ae13283d7438f199cdfdf453ce5f000a7596866aacbd6f379d74646a036118e4",
+      "web_bytes": 167758,
+      "web_original": "cooking/p07-original.webp",
+      "thumbnail": "cooking/p07-thumb.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "cooking"
+      ],
+      "processed": "cooking/p07-upright.webp",
+      "processed_width": 1086,
+      "processed_height": 1448,
+      "processed_sha256": "d3a2f3ca0101b5f97a8485b3f6499c5cacee1ba8afbceec23b6d054639e24d7b",
+      "processed_bytes": 238826,
+      "edited_master": "cooking/source/p07-upright.png",
+      "provenance": "cooking/source/p07-upright.source.json",
+      "edit_note": "AI辅助方向校正：顺时针转正生日提拉米苏照片；原始横向照片保留。"
+    },
+    {
+      "id": "P09",
+      "original_file": "IMG_2527.HEIC",
+      "source_sha256": "001bdac3f383010b909b1dbbfef5aaa192506192c4403a100d854190028a11f4",
+      "category": "cooking",
+      "tags": [
+        "food",
+        "coffee"
+      ],
+      "selected": false,
+      "title": "牛油果煎蛋吐司、抹茶拿铁",
+      "description": "",
+      "visual_note": "抹茶饮品与早餐吐司",
+      "titles": {
+        "zh": "牛油果煎蛋吐司、抹茶拿铁",
+        "en": "Avocado & Fried Egg Toast, Matcha Latte"
+      },
+      "descriptions": {
+        "zh": "",
+        "en": ""
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "web_sha256": "11d50754d3fdd4c6114dbcba37f450efd44518dc5b28f640ed435c9ca2e9b2dc",
+      "web_bytes": 213984,
+      "web_original": "cooking/p09-original.webp",
+      "thumbnail": "cooking/p09-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking",
+        "drinks/coffee"
+      ],
+      "cutout": {
+        "native": "drinks/coffee/source/p09-cutout.png",
+        "native_sha256": "c2a39b548c2fac1d2bd3ae33906299ab92f36fe20e33f345170455ab93b1a45c",
+        "serving": "drinks/coffee/p09-cutout.webp",
+        "provenance": "drinks/coffee/source/p09-cutout.source.json",
+        "source_input": "cooking/p09-original.webp",
+        "description": "Transparent photo-based drink derivative matching the approved P12 receipt treatment; full original photo stays in details.",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "1bfd1ee5c77a7d86e855078382f47190bbee816d2c56c248bf49eda57e25b6d9"
+      }
+    },
+    {
+      "id": "P10",
+      "original_file": "IMG_4117.HEIC",
+      "source_sha256": "1d40d649b21de9c0725e60d5bbc2cc95844cbfe554ef1b69daa889e24f7b6f7f",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "酸菜鱼",
+      "description": "",
+      "visual_note": "双耳碗内的鱼肉与绿色汤汁",
+      "titles": {
+        "zh": "酸菜鱼",
+        "en": "Fish with Pickled Mustard Greens"
+      },
+      "descriptions": {
+        "zh": "",
+        "en": ""
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "web_sha256": "2adf1990b80e4ba70171e5d359a4e9b5735005078d40009a4f75b5da585a78b7",
+      "web_bytes": 211094,
+      "web_original": "cooking/p10-original.webp",
+      "thumbnail": "cooking/p10-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P11",
+      "original_file": "IMG_4220.HEIC",
+      "source_sha256": "9f4eddb69489f532cf8b2a3092aa9f0604b84673c0d202841cd3b62f77e76160",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": true,
+      "title": "孜然烤羊排",
+      "description": "",
+      "visual_note": "孜然烤羊排与洋葱的烤盘近照",
+      "titles": {
+        "zh": "孜然烤羊排",
+        "en": "Cumin-Roasted Lamb Chops"
+      },
+      "descriptions": {
+        "zh": "",
+        "en": ""
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1254,
+      "processed_height": 1254,
+      "processed_sha256": "c0798b08d9abfcc6801c38aa90a937f716c6388ed3af86bcea9a09eeb0fb8955",
+      "processed_bytes": 403006,
+      "web_sha256": "84dabf7b911d5e59da807951a8f032e0556dc6438e4326fc247672aeca0e44c2",
+      "web_bytes": 257210,
+      "web_original": "cooking/p11-original.webp",
+      "thumbnail": "cooking/p11-thumb.webp",
+      "processed": "cooking/p11-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P12",
+      "original_file": "IMG_4320.HEIC",
+      "source_sha256": "cb296b028e9c106056ff2f591a9fd59098dad7c012f86425575f48228d766f4b",
+      "category": "drinks/coffee",
+      "tags": [
+        "coffee"
+      ],
+      "selected": true,
+      "title": "提拉米苏拿铁",
+      "description": "液体版提拉米苏！",
+      "visual_note": "配有手指饼干的提拉米苏拿铁",
+      "titles": {
+        "zh": "提拉米苏拿铁",
+        "en": "Tiramisu Latte"
+      },
+      "descriptions": {
+        "zh": "液体版提拉米苏！",
+        "en": "Tiramisu, in a glass!"
+      },
+      "name_source": "Ying confirmed 2026-11-29; English is a faithful translation",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1122,
+      "processed_height": 1402,
+      "processed_sha256": "e59ffd185fa7d876e73c40ff153edb0a6e3e073870c44c93cc7c08feebcaefed",
+      "processed_bytes": 138792,
+      "web_sha256": "8568d6a2fafc84e7afbdb24927830197a3877893f0be2b54d83d5549509f07bb",
+      "web_bytes": 127420,
+      "web_original": "drinks/coffee/p12-original.webp",
+      "thumbnail": "drinks/coffee/p12-thumb.webp",
+      "processed": "drinks/coffee/p12-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "drinks/coffee"
+      ],
+      "cutout": {
+        "native": "drinks/coffee/source/p12-cutout.png",
+        "native_sha256": "5f94808538ab55eff6d5fd420fb71da425dadbc928d8c859c452a4abc4b1a39f",
+        "provenance": "drinks/coffee/source/p12-cutout.source.json",
+        "serving": "drinks/coffee/p12-cutout.webp",
+        "description": "Approved transparent AI background extraction derived from Ying P12 photo; figure artwork is separate and unchanged.",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "464580d5e3a61be28d8c22686b136f645f50e44587b0b1bbcf5237baa348ad25"
+      }
+    },
+    {
+      "id": "P13",
+      "original_file": "IMG_4926.HEIC",
+      "source_sha256": "b60188113f04a01d4c402a931d1b86a904ad9133a0f4b2bec8b1fcd24ee570e0",
+      "category": "drinks/cocktails",
+      "tags": [
+        "cocktail"
+      ],
+      "selected": true,
+      "title": "柚见薄荷",
+      "description": "柚子汁、白兰地、薄荷与青柠。",
+      "visual_note": "薄荷与金黄色饮品，高脚杯",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1122,
+      "processed_height": 1402,
+      "processed_sha256": "822aa959e180d90c8d82c1e32835291f897513f9d8acbd109881f2167452da7f",
+      "processed_bytes": 74946,
+      "web_sha256": "430ec50e204f1ead4666f1c9f7904d4f824cd2a19a19502c650fb193cf68b3fb",
+      "web_bytes": 78824,
+      "web_original": "drinks/cocktails/p13-original.webp",
+      "thumbnail": "drinks/cocktails/p13-thumb.webp",
+      "processed": "drinks/cocktails/p13-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "drinks/cocktails"
+      ],
+      "titles": {
+        "zh": "柚见薄荷",
+        "en": "Pomelo Garden"
+      },
+      "descriptions": {
+        "zh": "柚子汁、白兰地、薄荷与青柠。",
+        "en": "Pomelo juice, brandy, mint & lime."
+      },
+      "ingredients": {
+        "zh": [
+          "柚子汁",
+          "白兰地",
+          "薄荷",
+          "青柠"
+        ],
+        "en": [
+          "Pomelo juice",
+          "Brandy",
+          "Mint",
+          "Lime"
+        ]
+      },
+      "name_source": "Ingredients confirmed by Ying 2026-11-29; original drink name proposed by website designer at her request",
+      "cutout": {
+        "native": "drinks/cocktails/source/p13-cutout.png",
+        "native_sha256": "e22b26b04231592e5862930dc6faf7b4b7a42d0007c00b9b1ad46db4ae4fdf6c",
+        "serving": "drinks/cocktails/p13-cutout.webp",
+        "provenance": "drinks/cocktails/source/p13-cutout.source.json",
+        "source_input": "drinks/cocktails/p13-edited.webp",
+        "description": "Transparent photo-based drink derivative matching the approved P12 receipt treatment; full original photo stays in details.",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "46f5f880d0ff18f478de87d4c4fabf6f54a396c09a83526f0f2b901f160b68dd"
+      }
+    },
+    {
+      "id": "P14",
+      "original_file": "IMG_4927.HEIC",
+      "source_sha256": "4553c19c53284850f8972dcc8eaaf5a10c1316d7696e96c25d1cdeea30de56d5",
+      "category": "drinks/cocktails",
+      "tags": [
+        "cocktail"
+      ],
+      "selected": true,
+      "title": "椰风菠影",
+      "description": "白朗姆、椰子水、薄荷叶与菠萝汁。",
+      "visual_note": "手持浅色饮品的近照",
+      "web_sha256": "2aaaa5bce85ffa0e9405401ccc136e5f3ebc8fe15c98646a029268f36e624f62",
+      "web_bytes": 59464,
+      "web_original": "drinks/cocktails/p14-original.webp",
+      "thumbnail": "drinks/cocktails/p14-thumb.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "drinks/cocktails"
+      ],
+      "titles": {
+        "zh": "椰风菠影",
+        "en": "Pineapple Breeze"
+      },
+      "descriptions": {
+        "zh": "白朗姆、椰子水、薄荷叶与菠萝汁。",
+        "en": "White rum, coconut water, mint & pineapple juice."
+      },
+      "ingredients": {
+        "zh": [
+          "白朗姆",
+          "椰子水",
+          "薄荷叶",
+          "菠萝汁"
+        ],
+        "en": [
+          "White rum",
+          "Coconut water",
+          "Mint",
+          "Pineapple juice"
+        ]
+      },
+      "name_source": "Ingredients confirmed by Ying 2026-11-29; original drink name proposed by website designer at her request",
+      "processed": "drinks/cocktails/p14-edited.webp",
+      "processed_width": 1122,
+      "processed_height": 1402,
+      "processed_sha256": "7dd5ef6f643f9ba5baa0df28be370365140201f4f8f1403885bc3c97aa4f37ab",
+      "processed_bytes": 90522,
+      "edited_master": "drinks/cocktails/source/p14-edited.png",
+      "edit_note": "AI辅助轻修：顺时针转正、竖版裁剪、轻微曝光与白平衡调整；保留原杯、手、冰块和薄荷。",
+      "provenance": "drinks/cocktails/source/p14-edited.source.json",
+      "cutout": {
+        "native": "drinks/cocktails/source/p14-cutout.png",
+        "native_sha256": "62c5b3b52b7d9bbdd704e8bfe2331302ecf14951a58a98557936b7e6a7462420",
+        "serving": "drinks/cocktails/p14-cutout.webp",
+        "provenance": "drinks/cocktails/source/p14-cutout.source.json",
+        "source_input": "drinks/cocktails/p14-edited.webp",
+        "description": "Transparent photo-based drink derivative matching the approved P12 receipt treatment; full original photo stays in details.",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "fa9057d291c673b40d31a3ac3f7baeab701c9ddc09911c5a491d12078e763a2f"
+      }
+    },
+    {
+      "id": "P15",
+      "original_file": "IMG_4930.HEIC",
+      "source_sha256": "df33deb1c8956c1a80ba854c00bba2d6a27d242e8be0f0383b66e7bac78ae511",
+      "category": "drinks/cocktails",
+      "tags": [
+        "cocktail"
+      ],
+      "selected": true,
+      "title": "柚见薄荷",
+      "description": "柚子汁、白兰地、薄荷与青柠。",
+      "visual_note": "薄荷与橙黄色饮品，高脚杯",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1122,
+      "processed_height": 1402,
+      "processed_sha256": "513a500c315f5257adbacfbbef936dee1f3b9f1fd3d4a80c9f8ea7e2e53288db",
+      "processed_bytes": 111630,
+      "web_sha256": "b2e5a6699bb4893ecff2124b977714ce2f8025b1f54428d7c788252c46b1045b",
+      "web_bytes": 76820,
+      "web_original": "drinks/cocktails/p15-original.webp",
+      "thumbnail": "drinks/cocktails/p15-thumb.webp",
+      "processed": "drinks/cocktails/p15-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "drinks/cocktails"
+      ],
+      "titles": {
+        "zh": "柚见薄荷",
+        "en": "Pomelo Garden"
+      },
+      "descriptions": {
+        "zh": "柚子汁、白兰地、薄荷与青柠。",
+        "en": "Pomelo juice, brandy, mint & lime."
+      },
+      "ingredients": {
+        "zh": [
+          "柚子汁",
+          "白兰地",
+          "薄荷",
+          "青柠"
+        ],
+        "en": [
+          "Pomelo juice",
+          "Brandy",
+          "Mint",
+          "Lime"
+        ]
+      },
+      "name_source": "Ingredients confirmed by Ying 2026-11-29; original drink name proposed by website designer at her request",
+      "duplicate_of": "P13",
+      "website_use": false,
+      "variant_note": "Ying confirmed the same drink as P13; retain this photograph in the library, show only P13."
+    },
+    {
+      "id": "P16",
+      "original_file": "IMG_5164.HEIC",
+      "source_sha256": "0ce9ac1d2b0d809fee5bd627a10ad7194e271b247620590f10e0d4ee89ca3216",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "俯拍的肉片、鸡蛋、番茄与面食",
+      "web_sha256": "fbc64a9a833948de0de5c7507c724cdd94cf1dd6e48defe532f375f4aeb54c93",
+      "web_bytes": 244984,
+      "web_original": "cooking/p16-original.webp",
+      "thumbnail": "cooking/p16-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P17",
+      "original_file": "IMG_5226.HEIC",
+      "source_sha256": "2ab73ae4f15de56f10303d55a125988dd2731a5188a2a2120e7bab5e42b8e871",
+      "category": "drinks/coffee",
+      "tags": [
+        "coffee"
+      ],
+      "selected": false,
+      "title": "草莓抹茶拿铁",
+      "description": "草莓与抹茶的分层搭配。",
+      "visual_note": "透明杯中的绿色与红色分层饮品",
+      "web_sha256": "c597e2347c72583bca24b4d737912de1384c720413189ca297cd9de8293d0bf2",
+      "web_bytes": 70714,
+      "web_original": "drinks/coffee/p17-original.webp",
+      "thumbnail": "drinks/coffee/p17-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "drinks/coffee"
+      ],
+      "titles": {
+        "en": "Strawberry Matcha Latte",
+        "zh": "草莓抹茶拿铁"
+      },
+      "descriptions": {
+        "en": "Layers of strawberry and matcha.",
+        "zh": "草莓与抹茶的分层搭配。"
+      },
+      "cutout": {
+        "native": "drinks/coffee/source/p17-cutout.png",
+        "native_sha256": "a8792d9e30b19ad2aa78375ba4044d011d798bc86dfa67a76fa6e24249b2070a",
+        "serving": "drinks/coffee/p17-cutout.webp",
+        "provenance": "drinks/coffee/source/p17-cutout.source.json",
+        "source_input": "drinks/coffee/p17-original.webp",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "9d91e5cbcf6444bc5b8a27da7bade21f2c6b621e994357861ba731ee53b03fca"
+      },
+      "usage_note": "Takeaway-cup alternate retained in the library; website uses glass-cup P23.",
+      "name_source": "Ying confirmed strawberry matcha latte 2026-11-29; glass-cup P23 chosen as primary. English is a translation; short caption describes visible layers."
+    },
+    {
+      "id": "P18",
+      "original_file": "IMG_5227.HEIC",
+      "source_sha256": "e486d6a47b475296f8ab8536975596ef1dc4bfd228d3dbfc3d6078da34eb558b",
+      "category": "drinks/coffee",
+      "tags": [
+        "coffee"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "两杯绿色饮品与牛奶包装",
+      "web_sha256": "59224910ddb88997760fa6868645102d6a96ef2fe460172c97d1ed1436bed89a",
+      "web_bytes": 122808,
+      "web_original": "drinks/coffee/p18-original.webp",
+      "thumbnail": "drinks/coffee/p18-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "drinks/coffee"
+      ]
+    },
+    {
+      "id": "P19",
+      "original_file": "IMG_5427.HEIC",
+      "source_sha256": "0aa7c594d30bf199445c73862b38d094794e8c9c81d1bb6c44c9a8e864163655",
+      "category": "drinks/coffee",
+      "tags": [
+        "coffee"
+      ],
+      "selected": true,
+      "title": "",
+      "description": "",
+      "visual_note": "高脚杯中的绿色泡沫与奶白分层饮品",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1122,
+      "processed_height": 1402,
+      "processed_sha256": "6f1d6d2f3461d9781d42a07b4bb9390d7bbbbef6db6fed023d5b1cd7a30681fc",
+      "processed_bytes": 71474,
+      "web_sha256": "ab586bce9ee633e165da6bde8a3cbc76af1068cd175d0c102e1ca74769567b78",
+      "web_bytes": 51196,
+      "web_original": "drinks/coffee/p19-original.webp",
+      "thumbnail": "drinks/coffee/p19-thumb.webp",
+      "processed": "drinks/coffee/p19-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "drinks/coffee"
+      ]
+    },
+    {
+      "id": "P20",
+      "original_file": "IMG_5662.HEIC",
+      "source_sha256": "0f402ae6cf85c967b49ff7491dab57487f075921bcd6aa32505b6bcf34b28d28",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "浅色盘中的三明治",
+      "web_sha256": "bc7640c46970ab5f7feed6fb0e04e90ba3ec6de95581633fa6bdbfde15334728",
+      "web_bytes": 100684,
+      "web_original": "cooking/p20-original.webp",
+      "thumbnail": "cooking/p20-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P21",
+      "original_file": "IMG_5941.HEIC",
+      "source_sha256": "28f1af271e12a588ab2034f9da67c86105a427e8b451eab3ee2ccffe4573a3f8",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "有土豆与胡萝卜的炖煮料理",
+      "web_sha256": "1a6d991c9ac4b00800f76552858be0d6f53f42dcb3fa8f87f35f5b85c37d1ae5",
+      "web_bytes": 320176,
+      "web_original": "cooking/p21-original.webp",
+      "thumbnail": "cooking/p21-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P22",
+      "original_file": "IMG_6536.HEIC",
+      "source_sha256": "9b802778c98aa960ac78fbe767dd07396dc5bf85030d589584af1ed1ee814f9e",
+      "category": "cooking",
+      "tags": [
+        "food",
+        "coffee"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "切开的夹心卷与绿色饮品",
+      "web_sha256": "f9bf136c57b37a0b33ec6e98274a19f8b0cf7a5fcb3fabca0ccbc87fa773a171",
+      "web_bytes": 172432,
+      "web_original": "cooking/p22-original.webp",
+      "thumbnail": "cooking/p22-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking",
+        "drinks/coffee"
+      ]
+    },
+    {
+      "id": "P23",
+      "original_file": "IMG_7411.HEIC",
+      "source_sha256": "95fd60de60100cdfc7cd88135450ca6e27a6b734a7937c85432d74f1ff534582",
+      "category": "drinks/coffee",
+      "tags": [
+        "coffee",
+        "food"
+      ],
+      "selected": true,
+      "title": "草莓抹茶拿铁",
+      "description": "草莓与抹茶的分层搭配。",
+      "visual_note": "窗边的绿色分层饮品与蛋糕卷",
+      "web_sha256": "95633a52f8dbdaef266c64d1f43733448e2ffbc8dd8221cc2b74d13bb8577adb",
+      "web_bytes": 208592,
+      "web_original": "drinks/coffee/p23-original.webp",
+      "thumbnail": "drinks/coffee/p23-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "drinks/coffee",
+        "cooking"
+      ],
+      "titles": {
+        "en": "Strawberry Matcha Latte",
+        "zh": "草莓抹茶拿铁"
+      },
+      "descriptions": {
+        "en": "Layers of strawberry and matcha.",
+        "zh": "草莓与抹茶的分层搭配。"
+      },
+      "cutout": {
+        "native": "drinks/coffee/source/p23-cutout.png",
+        "native_sha256": "4690512f3b57b9a1ac572bc1ba19bc6592ed59704354e0a8d0d60ff30516af43",
+        "serving": "drinks/coffee/p23-cutout.webp",
+        "provenance": "drinks/coffee/source/p23-cutout.source.json",
+        "source_input": "drinks/coffee/p23-original.webp",
+        "width": 640,
+        "height": 800,
+        "serving_sha256": "a7ab9f930ed170a0cf2d2c0e5aa211887edfc69487fde845611d38bb5458643b"
+      },
+      "usage_note": "Website receipt primary; details use full photo.",
+      "name_source": "Ying confirmed strawberry matcha latte 2026-11-29; glass-cup P23 chosen as primary. English is a translation; short caption describes visible layers."
+    },
+    {
+      "id": "P24",
+      "original_file": "IMG_7633.HEIC",
+      "source_sha256": "23d484afece021e5774e20aca9c9dfadc52b6f6814791b96d282a1cb073d4850",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "浅色盘中的牛油果吐司",
+      "web_sha256": "c57c91e5960948d65e4b4950ddcf8a13df0d8ec3093c2245b5bebfdfc61c4aa9",
+      "web_bytes": 240706,
+      "web_original": "cooking/p24-original.webp",
+      "thumbnail": "cooking/p24-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P25",
+      "original_file": "IMG_9037.HEIC",
+      "source_sha256": "c9542f74a8af22dd3f90e57ab88bc5d9ecb033ff3d927918c3dd4bd54a523899",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": true,
+      "title": "",
+      "description": "",
+      "visual_note": "蓝莓与煎吐司，白盘摆放",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1254,
+      "processed_height": 1254,
+      "processed_sha256": "0605c8f3f8708b7b41978f79c5e5f25b5ea568286540995248e8069588c5d114",
+      "processed_bytes": 229884,
+      "web_sha256": "b461aad69e3e0eb7335d424b1ee1819f0281f0462f23563068662016bcde8890",
+      "web_bytes": 171246,
+      "web_original": "cooking/p25-original.webp",
+      "thumbnail": "cooking/p25-thumb.webp",
+      "processed": "cooking/p25-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P26",
+      "original_file": "IMG_9047.HEIC",
+      "source_sha256": "5404d2fc4d84c253a3626710937109fd2f388e90266ed5f18189b94048fa25bc",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "白碗里的彩色炒饭",
+      "web_sha256": "109b26a17342f3016fad5feddf809e782407d31e9ffd62f98420fdb0795bccec",
+      "web_bytes": 228350,
+      "web_original": "cooking/p26-original.webp",
+      "thumbnail": "cooking/p26-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P27",
+      "original_file": "IMG_9058.HEIC",
+      "source_sha256": "8bb0f2060d7c99adad942dc458bcfdc97e57bb1baffda71bcfbddca569c2b10a",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "白碗里的番茄鸡蛋料理",
+      "web_sha256": "facf879e3de3492932c772bb5efdce36da98985f915a8a88c13e3bdba5bf7881",
+      "web_bytes": 157866,
+      "web_original": "cooking/p27-original.webp",
+      "thumbnail": "cooking/p27-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P28",
+      "original_file": "IMG_9144.HEIC",
+      "source_sha256": "e1e38170c25dbb09839248065e1634f4312a5934e1369b1084b8a3ec9c2b3034",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "一盘炒面与桌面饮品",
+      "web_sha256": "9452f55e15b744f59cb55b2504c2408ad73c7274368cd37cda0563298724a175",
+      "web_bytes": 162860,
+      "web_original": "cooking/p28-original.webp",
+      "thumbnail": "cooking/p28-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P29",
+      "original_file": "IMG_9171.HEIC",
+      "source_sha256": "def4ef1562412f47d044553eda8a17d9a3c814e71e4a35f0fced8f8c443d27ce",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": true,
+      "title": "",
+      "description": "",
+      "visual_note": "切开一角的烘焙蛋糕",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1254,
+      "processed_height": 1254,
+      "processed_sha256": "4581a710929b01520cae5fd1417a9709831c18658dbf286081913c86edf03122",
+      "processed_bytes": 220752,
+      "web_sha256": "fd7797d6a5993bcb044177b2d4d13f82bef2684cc9dbc96a7207e0b8fd8469f7",
+      "web_bytes": 162004,
+      "web_original": "cooking/p29-original.webp",
+      "thumbnail": "cooking/p29-thumb.webp",
+      "processed": "cooking/p29-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P30",
+      "original_file": "IMG_9366.HEIC",
+      "source_sha256": "2eb42d4cc5ede62d1e3d6def0bb30de0f67c1e1bee469900dded6ca0288ec0b7",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "红黑碗中的汤面与配料",
+      "web_sha256": "a1a85a06fd8c80e26156f9ef170b5cd03cceaeaa697ecf264baaa6e4c415bc0f",
+      "web_bytes": 212346,
+      "web_original": "cooking/p30-original.webp",
+      "thumbnail": "cooking/p30-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P31",
+      "original_file": "IMG_9367.HEIC",
+      "source_sha256": "f5c0df1a4023ffb1b726d21937c2bd2d8341379b3e13b9f0f4dfe1b891b28b2f",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "炒锅中的炒饭过程照",
+      "web_sha256": "791d28ee73192658815c882ea15247271b9a8495f52c48ac444e1c012e70c635",
+      "web_bytes": 214082,
+      "web_original": "cooking/p31-original.webp",
+      "thumbnail": "cooking/p31-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P32",
+      "original_file": "IMG_9466.HEIC",
+      "source_sha256": "e5df491d6e98fd8982dc5eefb3b44a54745bbfedfa70e805795c833ec584b05c",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": true,
+      "title": "",
+      "description": "",
+      "visual_note": "白盘中的虾与酱汁",
+      "edit_note": "AI 辅助轻修：裁剪、曝光与白平衡调整，整理背景；原图保留。",
+      "processed_width": 1254,
+      "processed_height": 1254,
+      "processed_sha256": "bf965ee6820377ef3584162260d77c4368e7f5dc5f3131636161dc7b277d18b2",
+      "processed_bytes": 184436,
+      "web_sha256": "870334f50155691231c87e5a3c3bf162591bae9b846d2fdab91a0117560d269b",
+      "web_bytes": 129730,
+      "web_original": "cooking/p32-original.webp",
+      "thumbnail": "cooking/p32-thumb.webp",
+      "processed": "cooking/p32-edited.webp",
+      "ai_assisted_edit": true,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P33",
+      "original_file": "IMG_9655.HEIC",
+      "source_sha256": "89cac201885e2d9c3e01f760f82481dc263ad19b71ec3bbf1b1bc68f377006a5",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "红黑碗中的汤面近照",
+      "web_sha256": "059068c204a7ae05e8bd38ab018de01e58d692107b9dd5ed6c648d1c65934515",
+      "web_bytes": 201678,
+      "web_original": "cooking/p33-original.webp",
+      "thumbnail": "cooking/p33-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P34",
+      "original_file": "IMG_9668.HEIC",
+      "source_sha256": "2e372abcedf12b97e4867397e7bc037f8368e0600ab0265191d0a15f4457e640",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "两碗面食的餐桌合照",
+      "web_sha256": "6db5fb1d91580066ecd87195bebcec051fab48b4dae686d09b0c02cc26e9fd63",
+      "web_bytes": 232594,
+      "web_original": "cooking/p34-original.webp",
+      "thumbnail": "cooking/p34-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P35",
+      "original_file": "IMG_9799.HEIC",
+      "source_sha256": "417f7ceac1fc6846875df51caaff7d19ba1289271d8aec5c37873989a39b5731",
+      "category": "cooking",
+      "tags": [
+        "food"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "玻璃碗中的肉片料理",
+      "web_sha256": "b3c95a65655b3312a6d5d52e1bac77e282c76ff12e93c6a3e989ab62092515cf",
+      "web_bytes": 218712,
+      "web_original": "cooking/p35-original.webp",
+      "thumbnail": "cooking/p35-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "P36",
+      "original_file": "IMG_9848.HEIC",
+      "source_sha256": "d195ea1d592c10b1b157d3d4c7806b77fbf19d80a5dc0d854f21910fd7d0c4b3",
+      "category": "drinks/coffee",
+      "tags": [
+        "coffee"
+      ],
+      "selected": false,
+      "title": "",
+      "description": "",
+      "visual_note": "透明杯中的绿白分层饮品",
+      "web_sha256": "5675f915f7ec7cdfd8847e58fe986ce109ffbaeb6dca75bb7605f6299146e515",
+      "web_bytes": 59312,
+      "web_original": "drinks/coffee/p36-original.webp",
+      "thumbnail": "drinks/coffee/p36-thumb.webp",
+      "ai_assisted_edit": false,
+      "collections": [
+        "drinks/coffee"
+      ]
+    }
+  ],
+  "excluded": [
+    "P08 — user requested this non-food portrait be ignored"
+  ],
+  "collection_notes": "Breakfast photos belong to drinks/coffee and cooking without duplicate physical files. Pending names stay off the page."
+}

@@ -1,0 +1,12 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "edit_target": "drinks/coffee/p03-edited.webp",
+  "input_sha256": "5a52a454fe591814bab81eb021c0c01196a78cfc22fa9c2616295adb2b4eae2d",
+  "native": "drinks/coffee/source/p03-cutout.png",
+  "native_sha256": "a3b58735f4af03a7b0d5395c48521b32cffb7d09de4f6a298297e26935719660",
+  "serving": "drinks/coffee/p03-cutout.webp",
+  "serving_sha256": "576e3fff45f0e2d09e3ad10b532802a3b3e6c2535ef241bde18e360fff30825a",
+  "prompt": "Use case: background-extraction. Image 1 is the actual photograph to edit. Image 2 is ONLY the approved tiramisu cutout's photographic treatment and portrait-canvas reference; do not add tiramisu or borrow its glass. Extract only the real drink from Image 1. A single photorealistic isolated glass on genuine transparent alpha, upright and centered on a 4:5 portrait canvas, with modest consistent breathing room (about 7% top/bottom), complete rim and base. Match the reference's clean photographic cutout and natural light, not illustration or vector. Preserve the source drink's actual glass, proportions, colors, layers, ice, texture and existing utensils/garnish. No new ingredients, no generic replacement glass, no logos/text, no opaque background, no checkerboard baked in, no table, no plate/food/keyboard/hand or other surrounding objects. Keep believable translucent glass highlights and avoid a broad floor shadow. The target is the layered coconut latte: the source's clear rounded tumbler, white lower layer, dark coffee upper layer and exactly the visible ice. Keep the same tilted viewing angle and crema texture. Remove only the tabletop/background.",
+  "notes": "AI-assisted derivative. Original photograph retained; extraction may reconstruct occluded/cropped edges. Original character art is unrelated and unchanged."
+}

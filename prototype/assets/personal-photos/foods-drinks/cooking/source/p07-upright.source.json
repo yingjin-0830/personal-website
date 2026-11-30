@@ -1,0 +1,12 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "edit_target": "cooking/p07-original.webp",
+  "input_sha256": "ae13283d7438f199cdfdf453ce5f000a7596866aacbd6f379d74646a036118e4",
+  "native": "cooking/source/p07-upright.png",
+  "native_sha256": "7528207911a32540500079975c864777f595df2798fd7fa85ca72ea398633e1c",
+  "serving": "cooking/p07-upright.webp",
+  "serving_sha256": "d3a2f3ca0101b5f97a8485b3f6499c5cacee1ba8afbceec23b6d054639e24d7b",
+  "prompt": "Use case: precise-object-edit. The attached photograph is sideways. Correct orientation by rotating the entire original scene 90 degrees CLOCKWISE: the blue candle and flame must point UP, the cake/plate must sit horizontally, and the phone's existing birthday text should read upright. Preserve the complete original scene and its aspect ratio after rotation (portrait 3:4, approximately1200×1600). This is an orientation correction only. Preserve the same irregular heart-shaped homemade tiramisu, cocoa surface, cream layers, single blue candle, flame, plate, phone/keyboard and surrounding objects. Do not restyle, retouch, recolor, replace the cake or add decorations. Do not invent or rewrite the birthday message. Keep the actual photograph and original natural lighting, no new text or frame.",
+  "notes": "AI-assisted derivative. Original photograph retained; extraction may reconstruct occluded/cropped edges. Original character art is unrelated and unchanged."
+}

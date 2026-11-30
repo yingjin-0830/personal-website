@@ -1,0 +1,6 @@
+Caret-left, caret-right, play, pause, skip-back, skip-forward and envelope-simple: @phosphor-icons/core 2.1.1, regular weight, MIT License.
+https://github.com/phosphor-icons/core
+Downloaded from https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/
+
+Envelope-simple added 2026-11-28 from the pinned 2.1.1 source above.
+SHA256: f114441afbd3c3da8aee24ba4cddea1576cf55aa304eb507410fca494c8ee169

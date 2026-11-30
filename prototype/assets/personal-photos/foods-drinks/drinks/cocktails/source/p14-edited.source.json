@@ -1,0 +1,10 @@
+{
+  "method": "Built-in image_gen",
+  "date": "2026-11-29",
+  "source": "drinks/cocktails/p14-original.webp",
+  "source_sha256": "2aaaa5bce85ffa0e9405401ccc136e5f3ebc8fe15c98646a029268f36e624f62",
+  "native": "drinks/cocktails/source/p14-edited.png",
+  "native_sha256": "675e0a037f83d9b58e953f447300993d4679ad4fc2207b1694e4092c0a207f23",
+  "prompt": "Correct sideways orientation by rotating 90 degrees clockwise; reframe upright 4:5; preserve the same rounded glass, pale drink, ice, mint, original hand, condensation and dark/white home background. Mild exposure/white balance and tidy crop only. Keep rim/base complete. No redesigned glass/hand, no new ingredients/garnish/props, no text/logo/frame. Recipe is white rum, coconut water, mint, pineapple juice; do not add props to illustrate it.",
+  "publication": "Not published; approved local photo-content scope."
+}

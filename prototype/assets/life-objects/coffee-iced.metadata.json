@@ -1,0 +1,13 @@
+{
+  "asset": "coffee-iced.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "provenance": "AI-generated SAMPLE imagery; not the user's actual photo",
+  "tool": "Built-in image_gen (image_gen__imagegen)",
+  "use_case": "photorealistic-natural",
+  "original_output": "/Users/jinying/.codex/generated_images/01a215fd-1dca-7f03-a8a3-a8d0f9320e2f/exec-da9198b6-4dfb-415e-ba65-2bff232a5222.png",
+  "processing": "Resampled square original to requested 1024x1024 with macOS sips; no crop or content edits.",
+  "prompt": "Use case: photorealistic-natural\nAsset type: SAMPLE editorial coffee photograph for a personal website café receipt.\nPrimary request: One square 1024x1024 real photograph of an iced latte in a clear glass, with distinct rich espresso and cream-colored milk swirls and a few clear ice cubes, on a quiet warm wooden tabletop.\nStyle/medium: Authentic editorial café photography, believable glass reflections and fluid textures.\nComposition/framing: Natural close composition, slightly elevated three-quarter angle, whole glass visible and prominent within the square photo, edge-to-edge photographic image.\nLighting/mood: Soft side window light, calm café atmosphere, subtle shallow depth of field.\nColor palette: Muted cream and brown, warm wood, consistent with an ivory latte cup and glass pour-over dripper café series.\nConstraints: Single image; no text, no brand, no logos, no people, no hands, no watermark, no border or framing. Sample imagery, not the user's own photograph."
+}

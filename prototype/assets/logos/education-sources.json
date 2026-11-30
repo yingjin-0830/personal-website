@@ -1,0 +1,31 @@
+{
+  "retrieved": "2026-11-26",
+  "purpose": "Identify the schools attended by Ying Jin",
+  "processing": "Official source files retained unmodified. UIBE uses the official paired transparent wordmarks by theme. Duke uses the original transparent white wordmark, with a CSS monochrome contrast filter in light mode; no recreated outlines or backing plates.",
+  "assets": [
+    {
+      "file": "duke-wordmark.svg",
+      "url": "https://www.duke.edu/wp-content/plugins/duke-blocks/assets/images/duke-wordmark-white.svg",
+      "source_page": "https://brand.duke.edu/logos/",
+      "sha256": "b05e6c4549c7ed3ede729387877965e03497570e9848a50a873de25b302f4d2c"
+    },
+    {
+      "file": "uibe-emblem.png",
+      "url": "https://www.uibe.edu.cn/2025/images/sub021_img1.png",
+      "source_page": "https://www.uibe.edu.cn/xywh/xhxq/index.htm",
+      "sha256": "183e5bfaa2cf010a4b8f19688d010d462093c36eccfc0312f638c8acd8fe6424"
+    },
+    {
+      "file": "uibe-mark-2.png",
+      "url": "https://www.uibe.edu.cn/2025/images/sub021_img2.png?260902=",
+      "source_page": "https://www.uibe.edu.cn/xywh/xhxq/index.htm",
+      "sha256": "f8c7195b37cb5da44ad7a383e6b2650acccdb480af3205c6373c28608f8c16f9"
+    },
+    {
+      "file": "uibe-mark-3.png",
+      "url": "https://www.uibe.edu.cn/2025/images/sub021_img3.png?260902=",
+      "source_page": "https://www.uibe.edu.cn/xywh/xhxq/index.htm",
+      "sha256": "205b0037d293d9fd062a4cb39b57ab3d1a76b51c192e26835e9294f18f6a8248"
+    }
+  ]
+}

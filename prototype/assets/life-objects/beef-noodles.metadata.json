@@ -1,0 +1,12 @@
+{
+  "asset": "beef-noodles.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "source": "AI-generated with built-in image_gen tool",
+  "status": "Sample illustrative imagery; not the user's actual dish.",
+  "generatorOutput": "/Users/jinying/.codex/generated_images/01a215fd-420f-70d0-a8dc-c2c1287dbad2/exec-ee402fba-b816-4626-aa70-5afa906e5a62.png",
+  "processing": "Resized from 1254×1254 to requested 1024×1024 with macOS sips.",
+  "prompt": "Use case: photorealistic-natural\nAsset type: single square 1024x1024 editorial food photograph for a personal cooking website, explicitly sample illustrative imagery rather than a photograph of the site owner's actual dish.\nPrimary request: a beautiful steaming ceramic bowl of Chinese braised beef noodle soup.\nScene/backdrop: quiet warm wooden tabletop, softly blurred cream and warm wood background.\nSubject: thick wheat noodles clearly visible in rich clear-brown broth, generous tender sliced braised beef, finely sliced green scallions, fresh bok choy.\nStyle/medium: natural high-quality editorial food photography with realistic ingredients and ceramic textures.\nComposition/framing: natural angled overhead perspective, close framing, whole ceramic bowl visible and centered, square 1024x1024 composition. Food occupies most of frame. Subtle visible steam.\nLighting/mood: soft window light, warm and appetizing, restrained muted tones.\nColor palette: warm muted cream and wood, brown broth, green vegetables, suitable for a vintage cream recipe book on a navy personal site.\nConstraints: one photograph only; no text, labels, branding, watermark, people, hands, utensils, or graphic overlays."
+}

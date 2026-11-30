@@ -17,8 +17,8 @@ const experiences = {
     ],
     "stats": [
       {
-        "value": "6",
-        "label": "development projects"
+        "value": "10+",
+        "label": "projects contributed to"
       },
       {
         "value": "~1,000",
@@ -32,7 +32,7 @@ const experiences = {
     "sections": [
       {
         "title": "The context",
-        "text": "Marketing analytics and cross-functional operations across New York real estate development projects."
+        "text": "Contributed to 10+ development projects at Sunlight Development, with work spanning marketing analytics and cross-functional operations."
       },
       {
         "title": "What I do",
@@ -212,7 +212,8 @@ const experiences = {
   },
   "household": {
     "kind": "project",
-    "title": "Behind the household",
+    "title": "Household Income Analysis",
+    "story_title": "Behind the household",
     "organization": "Econometric modeling",
     "kicker": "ACADEMIC PROJECT / R",
     "lead": "Exploring household roles and income through econometric modeling.",
@@ -237,7 +238,8 @@ const experiences = {
   },
   "vision": {
     "kind": "project",
-    "title": "A fresh perspective",
+    "title": "Vegetable Image Classification",
+    "story_title": "A fresh perspective",
     "organization": "Vegetable recognition",
     "kicker": "ACADEMIC PROJECT / PYTHON",
     "lead": "Comparing approaches to vegetable image classification.",
@@ -259,7 +261,8 @@ const experiences = {
   },
   "horses": {
     "kind": "project",
-    "title": "Better data. Better care.",
+    "title": "Horse Health Analysis",
+    "story_title": "Better data. Better care.",
     "organization": "Horse health analysis",
     "kicker": "ACADEMIC PROJECT / R + TABLEAU",
     "lead": "Using horse-health data to inform treatment decisions.",
@@ -281,7 +284,8 @@ const experiences = {
   },
   "walmart": {
     "kind": "project",
-    "title": "Retail risk, in view.",
+    "title": "Retail Financial Risk",
+    "story_title": "Retail risk, in view.",
     "organization": "Walmart risk analysis",
     "kicker": "ACADEMIC PROJECT / RISK MANAGEMENT",
     "lead": "Examining risks in retail financial services.",
@@ -308,6 +312,7 @@ const experiences = {
     "organization": "Duke University",
     "kicker": "EDUCATION / DUKE UNIVERSITY",
     "dates": "Graduated May 2024",
+    "attendance": {"start": "2023-07", "end": "2024-05"},
     "location": "Durham, NC",
     "lead": "The Fuqua School of Business · Business Analytics",
     "chips": [
@@ -332,6 +337,7 @@ const experiences = {
     "organization": "University of International Business and Economics",
     "kicker": "EDUCATION / UIBE",
     "dates": "Graduated Jun 2023",
+    "attendance": {"start": "2019-09", "end": "2023-06"},
     "location": "Beijing, China",
     "lead": "University of International Business and Economics",
     "chips": [
