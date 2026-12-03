@@ -1,5 +1,5 @@
 import {STATUSES,summarizeUnits} from './work-dashboard-model.mjs?v=16.5-visual-balance';
-import {renderProjectProgress} from './work-progress.mjs?v=20.1-refined-release';
+import {renderProjectProgress} from './work-progress.mjs?v=20.2-refined-release';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const c=(lang,en,zh)=>lang==='zh'?zh:en;
 const demo='https://yingjin-0830.github.io/sales-tracking-dashboard-sample/';

@@ -1,7 +1,7 @@
 import {DISHES,local} from './life-content.mjs?v=18.2-strawberry-bar';
 import {carouselState,createReceiptDrag} from './life-model.mjs?v=16.5-visual-balance';
 import {mountMusic} from './music.mjs?v=16.5-visual-balance';
-import {createImageReveal} from './image-reveal.js?v=20.1-refined-release';
+import {createImageReveal} from './image-reveal.js?v=20.2-refined-release';
 const remembered={coffee:0,dish:'beef-noodles'};
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
 export function mountLife(root,lang='en') {

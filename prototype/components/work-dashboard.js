@@ -1,7 +1,7 @@
 import {chartScrollPosition} from './work-chart-scroll.mjs?v=16.5-visual-balance';
-import {renderDashboardContent} from './work-dashboard.mjs?v=20.1-refined-release';
+import {renderDashboardContent} from './work-dashboard.mjs?v=20.2-refined-release';
 import {transitionDashboard} from './work-dashboard-model.mjs?v=16.5-visual-balance';
-import {createChartMotion} from './chart-motion.js?v=20.1-refined-release';
+import {createChartMotion} from './chart-motion.js?v=20.2-refined-release';
 export function mountDashboard(root,language='en',initialSnapshots=[]){
  const controller=new AbortController();let disposed=false;
  const cleanups=[],snapshots=[];

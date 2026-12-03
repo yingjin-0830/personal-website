@@ -1,4 +1,4 @@
-import {SAMPLE,samplePreview} from './work-case.mjs?v=20.1-refined-release';
+import {SAMPLE,samplePreview} from './work-case.mjs?v=20.2-refined-release';
 
 const choose=(language,en,zh)=>language==='zh'?zh:en;
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

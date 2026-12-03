@@ -77,9 +77,47 @@ test('closing observes completion after a pending reverse becomes ready',async t
  animation.reverse=()=>{reverse();animation.finished=new Promise(()=>{});};
  const closing=motion.close(()=>closed++);
  ready();await Promise.resolve();await Promise.resolve();
- env.finish();await Promise.resolve();await Promise.resolve();
+ env.finish();await new Promise(setImmediate);
  assert.equal(closed,1,'The reverse completion handle must be read after its pending play task');
  await closing;
+});
+
+test('a lost native completion cannot keep a transparent modal open beyond its motion duration',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const {createDetailMotion}=await moduleAt('detail-motion.js');
+ const env=environment(),motion=createDetailMotion(env.dialog);t.after(()=>motion.destroy());let closed=0;
+ const opened=motion.open(env.trigger);env.finish();await opened;
+ env.animations[0].ready=new Promise(()=>{});
+ const closing=motion.close(()=>closed++);
+ t.mock.timers.tick(200);await Promise.resolve();await Promise.resolve();
+ assert.equal(closed,1,'Closing must not rely exclusively on a native animation promise');
+ await closing;
+});
+
+test('reset settles a lost close deadline without dismissing a newer reading session',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const {createDetailMotion}=await moduleAt('detail-motion.js');
+ const env=environment(),motion=createDetailMotion(env.dialog);t.after(()=>motion.destroy());let closed=0,settled=false;
+ const opened=motion.open(env.trigger);env.finish();await opened;
+ env.animations[0].ready=new Promise(()=>{});
+ motion.close(()=>closed++).then(()=>settled=true);motion.reset();
+ const next=motion.open(env.trigger);env.finish();await next;
+ await new Promise(setImmediate);
+ assert.equal(settled,true,'Reset must release the old wait before its deadline');
+ t.mock.timers.tick(200);await new Promise(setImmediate);
+ assert.equal(closed,0);
+});
+
+test('reduced motion settles a lost native close without waiting for its deadline',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const {createDetailMotion}=await moduleAt('detail-motion.js');
+ const env=environment(),motion=createDetailMotion(env.dialog);t.after(()=>motion.destroy());let closed=0;
+ const opened=motion.open(env.trigger);env.finish();await opened;
+ env.animations[0].ready=new Promise(()=>{});
+ const closing=motion.close(()=>closed++);env.preference.set(true);
+ await new Promise(setImmediate);
+ assert.equal(closed,1,'A changed motion preference must settle the current close immediately');
+ t.mock.timers.tick(200);await closing;assert.equal(closed,1);
 });
 
 test('route reset cancels an old close without closing a newly reused dialog',async()=>{

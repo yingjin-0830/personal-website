@@ -4,7 +4,15 @@ export function createDetailMotion(dialog){
  let session=null,sequence=0,closing=null,destroyed=false;
  const current=item=>session===item&&item.sequence===sequence&&!destroyed;
  function reset(){
-  sequence++;session?.animation.cancel();session=null;closing=null;dialog.removeAttribute('data-detail-motion');
+  sequence++;session?.settleClose?.();session?.animation.cancel();session=null;closing=null;dialog.removeAttribute('data-detail-motion');
+ }
+ function reverse(item){
+  return new Promise(resolve=>{
+   let settled=false;
+   const settle=()=>{if(settled)return;settled=true;clearTimeout(item.closeTimer);item.settleClose=null;resolve();};
+   item.settleClose=settle;item.closeTimer=setTimeout(settle,item.duration);
+   try{item.animation.reverse();item.animation.finished.catch(settle);Promise.resolve(item.animation.ready).then(()=>item.animation.finished).then(settle,settle);}catch{settle();}
+  });
  }
  async function open(trigger){
   reset();
@@ -20,7 +28,7 @@ export function createDetailMotion(dialog){
   try{
    animation=dialog.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(${limit('--dialog-motion-scale')||1})`},{opacity:1,transform:'none'}],{duration,easing:css.getPropertyValue('--ease').trim(),fill:'both'});
   }catch{return false;}
-  const item={sequence,trigger,animation,direction:'opening'};session=item;dialog.setAttribute('data-detail-motion','');
+  const item={sequence,trigger,animation,duration,direction:'opening'};session=item;dialog.setAttribute('data-detail-motion','');
   try{await animation.finished;}catch{return false;}
   return current(item)&&item.direction==='opening';
  }
@@ -30,14 +38,18 @@ export function createDetailMotion(dialog){
   closing=(async()=>{
    if(item&&current(item)&&item.trigger.isConnected&&!preference.matches&&item.animation.currentTime>0){
     item.direction='closing';
-    try{item.animation.reverse();await item.animation.ready;await item.animation.finished;}catch{}
+    await reverse(item);
    }
    if(started!==sequence||destroyed)return;
    session?.animation.cancel();session=null;dialog.removeAttribute('data-detail-motion');callback();
   })();
   return closing;
  }
- const reduced=()=>{if(preference.matches){try{session?.animation.finish();}catch{reset();}}};
+ const reduced=()=>{
+  if(!preference.matches)return;
+  if(session?.direction==='closing'){session.settleClose?.();return;}
+  try{session?.animation.finish();}catch{reset();}
+ };
  preference.addEventListener('change',reduced);
  return{open,close,reset,
   navigate(){const wasOpen=dialog.open;reset();if(wasOpen)dialog.close();return wasOpen;},

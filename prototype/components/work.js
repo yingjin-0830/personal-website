@@ -1,6 +1,6 @@
-import {SAMPLE} from './work-case.mjs?v=20.1-refined-release';
+import {SAMPLE} from './work-case.mjs?v=20.2-refined-release';
 import {renderWorkNavigation} from './work-navigation.mjs?v=16.5-visual-balance';
-import {renderWorkProjects} from './work-projects.mjs?v=20.1-refined-release';
+import {renderWorkProjects} from './work-projects.mjs?v=20.2-refined-release';
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));

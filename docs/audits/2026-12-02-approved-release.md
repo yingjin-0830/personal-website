@@ -1,12 +1,12 @@
 # Approved portfolio release — 2026-12-02
 
-Ying explicitly approved implementation and GitHub deployment after reviewing1120px/grouped layouts and the revised dark scene. Release key:20.1-refined-release. This includes all previously approved uncommitted typography, Skills/Experience, What I explore, object-led Life and compact interaction changes, plus native selected layouts. No study controls/QA code are part of the release.
+Ying explicitly approved implementation and GitHub deployment after reviewing1120px/grouped layouts and the revised dark scene. Release key:20.2-refined-release. This includes all previously approved uncommitted typography, Skills/Experience, What I explore, object-led Life and compact interaction changes, plus native selected layouts. No study controls/QA code are part of the release.
 
 ## Local verification
 
-- Node suite:112/112passed, zero failures. New overview renderer regression failed before implementation. Two detail regressions failed before fixing first-frame rewind and sampling completion before reverse.ready. Final output `/private/tmp/approved-portfolio-final-tests.log`.
+- Node suite:115/115passed, zero failures. New overview renderer regression failed before implementation. Two detail regressions failed before fixing first-frame rewind and sampling completion before reverse.ready. Initial112-test output `/private/tmp/approved-portfolio-final-tests.log`; final115-test output `/private/tmp/approved-portfolio-hotfix-final-tests.log`.
 - Syntax:19changed JS/CJS modules passed. Runtime graph:16changed import edges use the final cache key; no missing import paths. Whitespace diff check passed. Assets, source résumé and frozen2026-11-24audit have no diff.
-- Independent source review found two P2issues, both fixed: stale dashboard query in the case import chain; Photography's narrow copy column. No remaining Critical/Important source findings are retained. The reviewer independently ran112tests and checked the preserved baseline/tree.
+- Independent source review found two P2issues, both fixed: stale dashboard query in the case import chain; Photography's narrow copy column. A subsequent focused review of the close-deadline correction found reduced-motion settlement should be immediate and the reset regression should assert before its timer expires; both were corrected and verified. The reviewer independently ran112tests and checked the preserved baseline/tree.
 
 ## Actual local browser
 
@@ -23,11 +23,15 @@ ChatGPT in-app browser, native source atlocalhost4188. Screenshot/evidence direc
 
 ## Detail outlier resolution
 
-Native controller probe ran the unmodified old source through12sessions. It observed three zero-time reversals jumping to200ms and two completed-open sessions failing to close within600ms. A one-variable candidate awaiting reverse.ready removed the close timeouts. Final source also dismisses at zero progress before reversal, and closed12/12sessions without rewind; first-frame dismissals took0–1ms. Raw results are detail-lifecycle-before.json, detail-lifecycle-ready-candidate.json and detail-lifecycle-final.json in the motion-refinement visualization directory. The two regressions are in object-feedback.test.cjs. This resolves the earlier study's outstanding Escape investigation on the measured browser.
+Native controller probe ran the unmodified old source through12sessions. It observed three zero-time reversals jumping to200ms and two completed-open sessions failing to close within600ms. A one-variable candidate awaiting reverse.ready removed the close timeouts. Final source also dismisses at zero progress before reversal, and closed12/12sessions without rewind; first-frame dismissals took0–1ms. Raw results are detail-lifecycle-before.json, detail-lifecycle-ready-candidate.json and detail-lifecycle-final.json in the motion-refinement visualization directory. The two regressions are in object-feedback.test.cjs. These initial controller results did not expose a later public repeat-open failure; the correction below supersedes the initial completion claim.
 
 ## Publication and limitations
 
-Publish atomically over editorial-flat09a6c5a4bfd2e20f2ccc273d868aa6b018b6e622, using its exact shared base tree3271df3c76d76343cdeed44ca3a94f0692fa0103 and a lease-checked fast-forward. Main8ac143aaa3012ce9797ef8a5db34c5e112ec4b9b and the frozen baseline remain preserved. Remote commit/workflow/online evidence will be recorded after publication.
+Initial production commit4481a7679b5ce04a5ec143382339fd74d47bb342 deployed over editorial-flat09a6c5a4bfd2e20f2ccc273d868aa6b018b6e622, preserving its exact base tree. Pages workflow47011700202 build and deploy jobs succeeded. Public Work showed1120px and original registered artwork; the case retained exact sample totals. Repeated public Tiramisu Close then exposed a lost native completion promise leaving the transparent modal open.
+
+Corrective release20.2-refined-release retains native reversal and adds a maximum wait equal to the existing200ms animation duration. Normal animation completion releases earlier; lost ready/finished completion cannot trap the modal. Reset settles the old wait before its deadline while sequence guards protect a new session. A changed reduced-motion preference settles active close immediately. Three new behavioral regressions were observed failing before correction; the full suite now passes115/115. Focused independent review findings on immediate reduced-motion settlement and pre-deadline reset assertion were addressed.
+
+Actual local final controller probe closed12/12sessions without rewind (finished-open dismissal201–202ms in the measured native browser); six actual Tiramisu opens alternating Close and Escape all reached zero open dialogs. Evidence: detail-lifecycle-deadline-final.json and release-2026-12-02/local-repeat-close-20.2.json in the chat visualization directory. Final source/payload/workflow and public checks are recorded after corrective deployment. Main8ac143aaa3012ce9797ef8a5db34c5e112ec4b9b and the frozen baseline remain preserved.
 
 The managed worktree's shared .git is outside writable roots. GitHub Git-data tools publish the verified file snapshot; local files and uncommitted state remain preserved, with the remote release SHA recorded for later reconciliation. Ignored QA is excluded.
 
