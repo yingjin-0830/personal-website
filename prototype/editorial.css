@@ -1,12 +1,12 @@
 /* One token source, small presentation components, no framework. */
-@import url('tokens.css?v=18.0-personal-content');
-@import url('base.css?v=16.5-visual-balance');
-@import url('components/chrome.css?v=16.5-visual-balance');
+@import url('tokens.css?v=20.1-refined-release');
+@import url('base.css?v=20.1-refined-release');
+@import url('components/chrome.css?v=20.1-refined-release');
 @import url('components/home.css?v=16.5-visual-balance');
 @import url('components/section-navigation.css?v=16.5-visual-balance');
-@import url('components/work.css?v=17.0-project-gallery');
-@import url('components/work-dashboard.css?v=16.5-visual-balance');
-@import url('components/life.css?v=18.0-personal-content');
-@import url('components/music.css?v=16.5-visual-balance');
+@import url('components/work.css?v=20.1-refined-release');
+@import url('components/work-dashboard.css?v=20.1-refined-release');
+@import url('components/life.css?v=20.1-refined-release');
+@import url('components/music.css?v=20.1-refined-release');
 @import url('components/magnets.css?v=16.5-visual-balance');
-@import url('components/dialog.css?v=16.5-visual-balance');
+@import url('components/dialog.css?v=20.1-refined-release');

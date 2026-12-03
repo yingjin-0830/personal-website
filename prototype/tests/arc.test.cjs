@@ -178,6 +178,6 @@ test('Home accessible link names include their visible words for speech-input us
  for(const lang of ['en','zh']){
   const links=[...renderHome(lang).matchAll(/<a class="(mobile-pro|mobile-per|arc-label arc-label-pro|arc-label arc-label-per)"[^>]*aria-label="([^"]+)"/g)];
   assert.equal(links.length,2);
-  for(const [,cls,name] of links)assert.ok(name.includes(lang==='zh'?(cls.includes('per')?'我的生活':'我的工作'):(cls.includes('per')?'Who I am':'What I do')));
+  for(const [,cls,name] of links)assert.ok(name.includes(lang==='zh'?(cls.includes('per')?'我的探索':'我的工作'):(cls.includes('per')?'What I explore':'What I do')));
  }
 });

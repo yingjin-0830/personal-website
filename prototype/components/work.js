@@ -1,6 +1,6 @@
-import {SAMPLE} from './work-case.mjs?v=16.5-visual-balance';
+import {SAMPLE} from './work-case.mjs?v=20.1-refined-release';
 import {renderWorkNavigation} from './work-navigation.mjs?v=16.5-visual-balance';
-import {renderWorkProjects} from './work-projects.mjs?v=17.0-project-gallery';
+import {renderWorkProjects} from './work-projects.mjs?v=20.1-refined-release';
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -69,20 +69,23 @@ const copy = {
 function sectionHeading(id,index,title,description=''){
  return `<header class="work-section-heading"><span class="kicker section-index" aria-hidden="true">${index}</span><div><h2 class="section-title" id="${id}-title" tabindex="-1">${escapeHTML(title)}</h2>${description?`<p>${escapeHTML(description)}</p>`:''}</div></header>`;
 }
+function roleResult(value){
+ return String(value).split(/((?:\$)?\d+(?:[,.]\d+)*(?:[MK])?[+%]*)/g).map((part,index)=>index%2?`<strong>${escapeHTML(part)}</strong>`:escapeHTML(part)).join('');
+}
 export function renderWork(language='en',heading='',section=''){
  const locale=language==='zh'?'zh':'en',text=copy[locale],c=(en,zh)=>locale==='zh'?zh:en;
  const {experiences,skills}=window.YingContent,localize=value=>window.YingI18n.localize(value,locale);
  const nav=renderWorkNavigation(locale,section);
  const roles=['sunlight','kuaishou','deloitte','accenture'].map(id=>{
   const job=localize(experiences[id]),metric=job.stats?.[0],website=experiences[id].website;
-  return `<article class="work-role focus-item" id="${id==='sunlight'?'real-estate':id}"><div class="role-date"><p>${escapeHTML(job.dates)}</p><span>${escapeHTML(job.location)}</span>${metric?`<p class="role-metric"><strong>${escapeHTML(metric.value)}</strong><span>${escapeHTML(metric.label)}</span></p>`:''}</div><div class="role-content">${id==='sunlight'?'<span id="sunlight" class="section-anchor" aria-hidden="true"></span>':''}<header class="role-heading"${id==='sunlight'?' id="sales-marketing"':''}><p class="role-company">${escapeHTML(job.organization)}</p><h3 tabindex="-1">${escapeHTML(job.title)}</h3></header><ul class="role-results">${text.bullets[id].map(b=>`<li>${escapeHTML(b)}</li>`).join('')}</ul><div class="role-actions">${id==='sunlight'?`<a class="text-link" href="${SAMPLE.route}">${c('Explore the sales-tracking case','查看销售追踪系统案例')}</a>`:''}<button type="button" class="work-source-link" data-experience="${id}">${c('Role details','职责详情')}</button>${website?`<a class="work-source-link" href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text.companyWebsite)}</a>`:''}</div></div></article>`;
+  return `<li class="work-role focus-item${id==='sunlight'?' is-current':''}" id="${id==='sunlight'?'real-estate':id}"><div class="role-date"><p class="role-date-label">${escapeHTML(job.dates)}${id==='sunlight'?`<span class="role-current">${c('Current','当前')}</span>`:''}</p></div><article class="role-content">${id==='sunlight'?'<span id="sunlight" class="section-anchor" aria-hidden="true"></span>':''}<header class="role-heading"${id==='sunlight'?' id="sales-marketing"':''}><h2 class="role-company" tabindex="-1">${escapeHTML(job.organization)}</h2><p class="role-title">${escapeHTML(job.title)}</p><p class="role-location">${escapeHTML(job.location)}</p></header><ul class="role-results" role="list">${text.bullets[id].map(b=>`<li>${roleResult(b)}</li>`).join('')}</ul>${metric?`<p class="role-metric"><strong>${escapeHTML(metric.value)}</strong> <span>${escapeHTML(metric.label)}</span></p>`:''}<div class="role-actions">${id==='sunlight'?`<a class="text-link" href="${SAMPLE.route}">${c('Explore the sales-tracking case','查看销售追踪系统案例')}</a>`:''}<button type="button" class="work-source-link" data-experience="${id}">${c('Role details','职责详情')}</button>${website?`<a class="work-source-link" href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text.companyWebsite)}</a>`:''}</div></article></li>`;
  }).join('');
  const capabilities=[
   {title:c('Applied AI','用 AI 改进工作'),description:c('Use AI to support research, structure information and build useful workflows.','用 AI 支持研究、整理信息，并构建可用的工作流程。'),tags:['Claude','Gemini',c('Document extraction','文档提取')],href:SAMPLE.route,link:c('See it in the sales-tracking case','在销售追踪案例中查看')},
   {title:c('Data & analytics','数据与分析'),description:c('Connect consistent data, analysis and dashboards to the question a team needs to answer.','把一致的数据、分析与仪表盘，连接到团队需要回答的业务问题。'),tags:['SQL','Python','R','Tableau'],href:'#work/projects',link:c('Explore analytical projects','浏览分析项目')},
   {title:c('Business & product thinking','商业与产品思考'),description:c('Translate business needs into definitions, processes and testable requirements.','把业务需求转化为清楚的定义、流程与可检验的要求。'),tags:[c('Market research','市场研究'),'UAT',c('Stakeholder coordination','跨团队协作')],href:'#work/experience',link:c('Read the experience behind it','查看对应工作经历')}
  ];
- const capabilityHTML=capabilities.map((item,i)=>`<article class="work-capability"><span class="capability-number" aria-hidden="true">0${i+1}</span><h3>${item.title}</h3><p>${item.description}</p><ul class="skill-tags">${item.tags.map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul><a class="text-link" href="${item.href}">${item.link}</a></article>`).join('');
+ const capabilityHTML=capabilities.map((item,i)=>{const category=['ai','data','business'][i];return `<article class="work-capability" data-capability="${category}" aria-labelledby="capability-${category}"><h2 class="capability-title" id="capability-${category}">${item.title}</h2><p>${item.description}</p><ul class="skill-tags">${item.tags.map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul><a class="text-link" href="${item.href}">${item.link}</a></article>`;}).join('');
  const tools=['analytics','data','operations'].map(id=>`<div><h4>${escapeHTML(text[id])}</h4><ul class="skill-tags">${skills[id].map(skill=>`<li>${escapeHTML(window.YingI18n.translate(skill,locale))}</li>`).join('')}</ul></div>`).join('');
  const education=['duke','uibe'].map(id=>{
   const school=localize(experiences[id]);
@@ -94,12 +97,13 @@ export function renderWork(language='en',heading='',section=''){
  const descriptions={skills:c('AI, analysis and business thinking.','AI、数据分析与商业思考。'),experience:c('The work, and my contribution.','我的职责与贡献。'),projects:c('Tools and studies, built around real questions.','围绕问题，构建工具与分析。'),education:c('A foundation in business and analytics.','商业与分析的学习基础。')};
  const sections={
  skills:`<span id="data-analytics" class="section-anchor" aria-hidden="true"></span><div class="work-capabilities">${capabilityHTML}</div><details class="work-toolset"><summary>${c('Tools & working methods','工具与工作方法')}</summary><div class="work-tools">${tools}</div></details>`,
- experience:`<div class="work-timeline">${roles}</div>`,
+ experience:`<ol class="work-timeline" role="list" aria-label="${c('Career timeline, most recent first','工作经历时间线，最近在前')}">${roles}</ol>`,
  projects:renderWorkProjects(locale,experiences),
  education:`<div class="work-education-layout"><div class="work-education">${education}</div><figure class="work-education-illustration"><div class="work-education-scene"><img src="assets/illustrations/cover-approved/education_full.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div><img class="work-education-cut" src="assets/illustrations/cover-approved/education_cut.webp" alt="${escapeHTML(text.educationAlt)}" width="1024" height="1536" loading="lazy" decoding="async"></figure></div>`
  };
  if(sections[section])return `<div class="work-page${section==='projects'?' work-page--projects':''}">${nav}<header class="work-view-header"><div><p class="kicker">${c('PROFESSIONAL','职业篇章')}</p><h1 class="work-view-title" id="${section}-title" tabindex="-1">${escapeHTML(text[section])}<span class="accent-period">.</span></h1></div><p class="work-view-lead">${escapeHTML(descriptions[section])}</p></header><section class="work-section" id="${section}" aria-labelledby="${section}-title">${sections[section]}</section></div>`;
  const title=heading||`<header class="page-header"><p class="kicker">${c('PROFESSIONAL','职业篇章')}</p><h1 class="page-title">WORK<span class="accent-period">.</span></h1><p class="accent-line">${c('Applied AI. Grounded in business.','AI 应用，落在业务里。')}</p></header>`;
  const entries={skills:c('AI, data & business thinking','AI、数据与商业思考'),experience:c('Roles & contributions','职责与贡献'),projects:c('Working tools & analytical studies','业务工具与分析项目'),education:c('Business & analytics foundation','商业与分析的学习基础')};
- return `<div class="work-page work-overview">${nav}<div class="work-overview-intro">${title}<div class="work-overview-aside"><p class="work-intro">${escapeHTML(text.intro)}</p><a class="text-link work-resume" href="assets/docs/Ying-Jin-Resume.pdf" data-resume>${c('Resume','简历')}</a></div></div><div class="work-entry-grid">${Object.keys(entries).map((id,i)=>`<a class="work-entry" href="#work/${id}"><span class="kicker">0${i+1}</span><div><h2>${text[id]}</h2><p>${entries[id]}</p></div></a>`).join('')}</div></div>`;
+ const illustration=`<figure class="work-overview-art"><div class="work-overview-scene"><img src="assets/illustrations/cover-approved/data-analytics_full.webp" width="1024" height="1536" alt=""></div><img class="work-overview-cut" src="assets/illustrations/cover-approved/data-analytics_cut.webp" width="1024" height="1536" alt="${c('Ying with business charts','Ying 与业务图表')}"></figure>`;
+ return `<div class="work-page work-overview">${nav}<div class="work-overview-panel"><div class="work-overview-copy"><div class="work-overview-intro">${title}<div class="work-overview-aside"><p class="work-intro">${escapeHTML(text.intro)}</p><a class="text-link work-resume" href="assets/docs/Ying-Jin-Resume.pdf" data-resume>${c('Resume','简历')}</a></div></div><div class="work-entry-grid">${Object.keys(entries).map(id=>`<a class="work-entry" href="#work/${id}"><h2>${text[id]}</h2><p>${entries[id]}</p></a>`).join('')}</div></div>${illustration}</div></div>`;
 }

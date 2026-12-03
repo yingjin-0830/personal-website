@@ -1,6 +1,7 @@
 import {DISHES,local} from './life-content.mjs?v=18.2-strawberry-bar';
 import {carouselState,createReceiptDrag} from './life-model.mjs?v=16.5-visual-balance';
 import {mountMusic} from './music.mjs?v=16.5-visual-balance';
+import {createImageReveal} from './image-reveal.js?v=20.1-refined-release';
 const remembered={coffee:0,dish:'beef-noodles'};
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
 export function mountLife(root,lang='en') {
@@ -39,7 +40,8 @@ export function mountLife(root,lang='en') {
   resize=new ResizeObserver(update);resize.observe(rail);
   const m=metrics();rail.scrollLeft=remembered.coffee*(m.itemWidth+m.gap);update();
  }
- const setDish=id=>{
+ const dishImage=root.querySelector('[data-dish-image]'),imageReveal=dishImage?createImageReveal(dishImage):null;
+ const setDish=(id,animate=true)=>{
   const item=DISHES.find(dish=>dish.id===id);if(!item)return;
   remembered.dish=id;
   root.querySelectorAll('[data-menu-select]').forEach(button=>{const selected=button.dataset.menuSelect===id;button.setAttribute('aria-pressed',String(selected));button.lastElementChild.textContent=selected?'•':'+';});
@@ -50,9 +52,10 @@ export function mountLife(root,lang='en') {
   image.width=item.width;image.height=item.height;
   root.querySelector('[data-dish-title]').textContent=local(item.title,lang);
   root.querySelector('[data-dish-note]').textContent=local(item.photoNote,lang);
+  if(animate)imageReveal?.reveal();
  };
  listen(root,'click',event=>{const button=event.target.closest('[data-menu-select]');if(button&&root.contains(button))setDish(button.dataset.menuSelect);});
- if(root.querySelector('.menu-book'))setDish(remembered.dish);
+ if(root.querySelector('.menu-book'))setDish(remembered.dish,false);
  const disposeSpotify=mountMusic(root,lang);
- return()=>{cancelAnimationFrame(frame);resize?.disconnect();removals.forEach(remove=>remove());disposeSpotify();};
+ return()=>{cancelAnimationFrame(frame);resize?.disconnect();imageReveal?.destroy();removals.forEach(remove=>remove());disposeSpotify();};
 }

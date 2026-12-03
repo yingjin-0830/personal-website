@@ -17,13 +17,14 @@ const make = (tag, attributes = {}) => { const el = document.createElementNS(ns,
 
 export function renderHome(language = 'en') {
   const zh = language === 'zh',positioning=zh?'AI 应用 · 数据分析 · 商业思考':'Applied AI · Analytics · Business';
-  const workName=zh?'我的工作 — 职业篇章与工作总览':'What I do — Professional / Work overview',lifeName=zh?'我的生活 — 生活篇章与生活总览':'Who I am — Personal / Life overview';
+  const lifeTitle=zh?'我的探索':'What I explore';
+  const workName=zh?'我的工作 — 职业篇章与工作总览':'What I do — Professional / Work overview',lifeName=`${lifeTitle} — ${zh?'生活篇章与生活总览':'Personal / Life overview'}`;
   const chapters=(items,label)=>`<nav aria-label="${label}">${items.map(tile=>`<a href="${tile.href}" data-home-chapter="${tile.name}">${zh?tile.zh:tile.title}</a>`).join('')}</nav>`;
   return `<section class="home-stage" id="home-stage" data-side="none" aria-labelledby="home-title"><h1 id="home-title" class="sr-only">Ying Jin.</h1>
 
-  <div class="arc-wrap"><nav class="mobile-corners" aria-label="${zh?'工作与生活':'Work and Life'}"><a class="mobile-pro" href="#work" aria-label="${workName}"><span class="kicker">${zh?'职业篇章':'Professional'}</span><strong>${zh?'我的工作':'What I do'}</strong></a><a class="mobile-per" href="#life" aria-label="${lifeName}"><span class="kicker">${zh?'生活篇章':'Personal'}</span><strong>${zh?'我的生活':'Who I am'}</strong></a></nav><svg class="home-svg" viewBox="0 0 1200 840" role="group" aria-label="${zh?'左边是职业，右边是生活。选择一个篇章。':'Professional on the left, personal on the right. Choose a chapter.'}"><defs id="arc-clips"></defs>
+  <div class="arc-wrap"><nav class="mobile-corners" aria-label="${zh?'工作与生活':'Work and Life'}"><a class="mobile-pro" href="#work" aria-label="${workName}"><span class="kicker">${zh?'职业篇章':'Professional'}</span><strong>${zh?'我的工作':'What I do'}</strong></a><a class="mobile-per" href="#life" aria-label="${lifeName}"><span class="kicker">${zh?'生活篇章':'Personal'}</span><strong>${lifeTitle}</strong></a></nav><svg class="home-svg" viewBox="0 0 1200 840" role="group" aria-label="${zh?'左边是职业，右边是生活。选择一个篇章。':'Professional on the left, personal on the right. Choose a chapter.'}"><defs id="arc-clips"></defs>
   <g class="arc-label arc-label-pro" aria-hidden="true"><text class="arc-kicker" x="24" y="78">${zh?'职业篇章':'PROFESSIONAL'}</text><text class="arc-label-title" x="22" y="122">${zh?'← 我的工作':'← What I do'}</text></g>
-  <g class="arc-label arc-label-per" aria-hidden="true"><text class="arc-kicker" x="1176" y="78" text-anchor="end">${zh?'生活篇章':'PERSONAL'}</text><text class="arc-label-title" x="1178" y="122" text-anchor="end">${zh?'我的生活 →':'Who I am →'}</text></g>
+  <g class="arc-label arc-label-per" aria-hidden="true"><text class="arc-kicker" x="1176" y="78" text-anchor="end">${zh?'生活篇章':'PERSONAL'}</text><text class="arc-label-title" x="1178" y="122" text-anchor="end">${lifeTitle} →</text></g>
   <text class="home-greeting" x="600" y="262" text-anchor="middle" id="home-greeting"></text><g aria-hidden="true"><text class="home-name" x="600" y="392" text-anchor="middle">YING</text><text class="home-name" x="600" y="520" text-anchor="middle">JIN<tspan class="accent-period">.</tspan></text></g><g id="arc-tiles"></g><g id="arc-figures" aria-hidden="true" pointer-events="none"></g></svg><div class="arc-tooltip" role="tooltip" id="arc-tooltip" hidden></div></div>
   <p class="home-mobile-positioning">${positioning}</p><div class="home-chapters">${chapters(HOME_TILES.slice(0,4),zh?'职业主题':'Professional chapters')}${chapters(HOME_TILES.slice(4),zh?'生活主题':'Personal chapters')}</div></section>`;
 }

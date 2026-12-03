@@ -70,9 +70,21 @@ test('Work has a quiet overview and focused views preserving case, academic, car
   for(const word of ['Claude','Gemini','UIBE'])assert.ok(html.includes(word),word);
   for(const id of ['sunlight','real-estate','sales-marketing','data-analytics','kuaishou','deloitte','accenture','duke','uibe'])assert.ok(html.includes(`id="${id}"`),`Legacy/deep-link destination ${id} must exist`);
   for(const key of ['household','vision','horses','walmart'])assert.match(html,new RegExp(`data-experience="${key}"`));
-  assert.match(html,lang==='zh'?/预计提升 15%/:/estimated 15%/);
+  assert.match(html.replace(/<[^>]*>/g,''),lang==='zh'?/预计提升 15%/:/estimated 15%/);
   assert.match(html,lang==='zh'?/用 AI/:/Applied AI/);
   assert.doesNotMatch(html,/↗|←|→/);
+ }
+});
+
+test('the approved Work overview presents the original matched scene and four unnumbered destinations',async()=>{
+ global.window=contentWindow();const {renderWork}=await moduleAt('components/work.js');
+ for(const lang of ['en','zh']){
+  const html=renderWork(lang);
+  const pair=[...html.matchAll(/<img[^>]+src="([^"]*data-analytics_(?:full|cut)\.webp)"[^>]*>/g)];
+  assert.equal(pair.length,2,'Both original registered scene layers must be in the native overview');
+  for(const image of pair){assert.match(image[0],/width="1024"/);assert.match(image[0],/height="1536"/);}
+  for(const section of ['skills','experience','projects','education'])assert.match(html,new RegExp(`href="#work/${section}"`));
+  assert.match(html,/data-resume/);assert.doesNotMatch(html,/<span class="kicker">0[1-4]<\/span>|qa\//);
  }
 });
 
@@ -100,6 +112,39 @@ test('education displays the user-confirmed attendance ranges and actual school 
  }
  assert.match(en,/Jul 2023/);assert.match(en,/Sep 2019/);
  assert.match(zh,/2023年7月/);assert.match(zh,/2019年9月/);
+});
+
+test('the career timeline exposes chronological company headings and current context in both languages',async()=>{
+ global.window=contentWindow();const {renderWork}=await moduleAt('components/work.js');
+ for(const lang of ['en','zh']){
+  const html=renderWork(lang,'','experience');
+  assert.match(html,/<ol class="work-timeline"/);
+  const companies=[...html.matchAll(/<h2 class="role-company"[^>]*>(.*?)<\/h2>/g)].map(m=>m[1]);
+  assert.equal(companies.length,4);
+  assert.equal(companies[0],'Sunlight Development');
+  assert.ok(html.indexOf('id="real-estate"')<html.indexOf('id="kuaishou"'));
+  assert.ok(html.indexOf('id="kuaishou"')<html.indexOf('id="deloitte"'));
+  assert.ok(html.indexOf('id="deloitte"')<html.indexOf('id="accenture"'));
+  assert.equal((html.match(/class="role-current"/g)||[]).length,1);
+  assert.match(html,lang==='zh'?/class="role-current">当前/:/class="role-current">Current/);
+  const readable=html.replace(/<[^>]*>/g,'');
+  assert.match(readable,/10\+/);assert.match(readable,/6/);assert.match(readable,/1,000/);
+  assert.match(readable,lang==='zh'?/预计提升 15%/:/estimated 15%/);
+  assert.match(html,/data-experience="sunlight"/);
+ }
+});
+
+test('capability groups retain readable bilingual headings, keywords and evidence destinations',async()=>{
+ global.window=contentWindow();const {renderWork}=await moduleAt('components/work.js');
+ for(const lang of ['en','zh']){
+  const html=renderWork(lang,'','skills');
+  assert.equal((html.match(/<h2 class="capability-title"/g)||[]).length,3);
+  assert.doesNotMatch(html,/capability-number/);
+  assert.match(html,/href="#work\/projects\/sales-tracking"/);
+  assert.match(html,/href="#work\/projects"/);assert.match(html,/href="#work\/experience"/);
+  for(const word of ['Claude','Gemini','SQL','Python','Tableau'])assert.ok(html.includes(word));
+  assert.match(html,/<details class="work-toolset"/);
+ }
 });
 
 test('legacy Work links resolve to the section that owns their destination',async()=>{

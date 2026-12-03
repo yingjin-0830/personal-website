@@ -1,0 +1,13 @@
+# Approved portfolio refinement and release
+
+Ying selected the reviewed1120px frame with grouped title/lead, centered Experience reading group, retained Life people/objects, a wide chart exception and the revised dark scene. On2026-12-01 she explicitly authorized implementation and GitHub deployment of the latest optimizations. This is approval to integrate and publish after verification; no further permission step is needed.
+
+Use the existing buildless prototype and isolated worktree. Include the previously approved shared typography, Skills cards, Experience timeline, What I explore, object-led Life chapters and compact reversible details/Work feedback already present here. The local HEAD tree3271df3c76d76343cdeed44ca3a94f0692fa0103 matches published editorial-flat09a6c5a4bfd2e20f2ccc273d868aa6b018b6e622. Keep main and the frozen baseline/audit intact.
+
+Promote the selected study to native components: an1120px inner frame and1200px case workspace, original Cover frame, stacked Work headings, centered793px-ish timeline with its existing text measure, wide-desktop265px Life title column and remaining-space object column. Retain source phone/tablet gutters and original illustration/receipt/magnet dimensions. Align long Skills heading rows at the retained type scale. Work overview uses the exact registered analytics full/cut pair; dark background brightness/edge fades apply only to the scene, with the figure clear. All choices belong in tokens.css; no QA imports or preview controls ship.
+
+Retain shared chrome, mode/language persistence, all sourced facts/content, route aliases, real dashboard values, Travel wood/eleven destinations/exploring state, Music controls and Resume/contact access. Reduced motion uses final states. Investigate the recorded transparent-but-open Escape outlier and pin a concrete reproducible lifecycle failure before changing that controller.
+
+Approaches considered: preserve1200px everywhere (less cohesion); uniformly narrow every surface (crowds charts/phone); selected1120px default with reading/art/data exceptions (reviewed and approved). Dark radial fade was rejected as a lightbulb-like bright patch; use the reviewed tonal scene plus intersecting edge fades.
+
+Validate native pages at1440,1024,390 and relevant short/narrow windows, both languages/themes, keyboard/Close/Escape, route reuse, exact sample values, paired images and Cover. Run existing tests and meaningful new lifecycle/render regressions, syntax and diff checks; obtain one independent final review. Publish an atomic GitHub commit based on the verified deployment head, using a lease-checked fast-forward ref update. Wait for Pages success and inspect the public site/release assets before claiming deployment.

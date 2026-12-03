@@ -6,20 +6,12 @@
   font-weight: 300 900;
   font-display: swap;
 }
-/* Approved Clean Professional Projects reading scope, 2026-11-29. */
+/* Shared reading family, approved across the site on 2026-11-30. */
 @font-face {
   font-family: 'Source Sans 3';
   src: url('assets/fonts/SourceSans3VF-Upright.woff2') format('woff2');
   font-style: normal;
   font-weight: 200 900;
-  font-display: swap;
-}
-/* Approved playlist-only serif, 2026-11-26; all other UI retains Montserrat. */
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('assets/fonts/InstrumentSerif-Regular.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400;
   font-display: swap;
 }
 :root {
@@ -38,8 +30,9 @@
   --idle-filter: saturate(.8) brightness(.9);
   --inactive-filter: grayscale(1);
 
-  --font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;
-  --font-reading: 'Source Sans 3', var(--font-family);
+  --font-display: Montserrat, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-family: var(--font-display);
+  --font-reading: 'Source Sans 3', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
   --weight-display: 900;
   --weight-heading: 800;
   --weight-section: 700;
@@ -47,14 +40,19 @@
   --weight-label: 500;
   --weight-body: 400;
   --weight-accent: 300;
+  --weight-cjk-display: 700;
   --tracking-display: -.035em;
   --tracking-heading: -.01em;
   --tracking-kicker: .3em;
+  --tracking-label: .18em;
+  --tracking-cjk-display: -.015em;
+  --tracking-cjk-label: .08em;
   --text-xs: 12px;
-  --text-sm: 13px;
+  --text-sm: 14px;
   --text-ui: 14px;
-  --text-meta: 13px;
-  --text-md: 16px;
+  --text-meta: 14px;
+  --text-md: 17px;
+  --text-compact: 16px;
   --text-lg: 17px;
   --text-lead: clamp(20px, 2.2vw, 28px);
   --title-sm: var(--item-title);
@@ -68,7 +66,7 @@
   --home-entry-width: 27.5%;
   --home-entry-height: 15.5%;
   --home-entry-inset: 1%;
-  --leading-body: 1.6;
+  --leading-body: 1.65;
   --leading-title: .98;
   --measure: 65ch;
   --measure-intro: 40ch;
@@ -127,6 +125,7 @@
   --space-9: 96px;
   --space-10: 128px;
   --page-max: 1200px;
+  --inner-page-max: 1120px;
   --arc-max: 1400px;
   --gutter: clamp(16px, 5vw, 80px);
   --frame: min(var(--page-max), calc(100% - var(--gutter) * 2));
@@ -138,7 +137,51 @@
   --pill-radius: 999px;
   --life-image-mobile: 360px;
   --dialog-width: 960px;
+  --dialog-card-max: var(--dialog-width);
+  --dialog-object-width: 760px;
+  --dialog-work-width: 820px;
+  --dialog-radius: 16px;
+  --dialog-border-width: 1px;
+  --dialog-padding: var(--space-6);
+  --link-underline-width: 1px;
+  --link-underline-offset: .22em;
+  --link-idle-decoration: color-mix(in srgb,currentColor 35%,transparent);
+  --interactive-pressed-opacity: .72;
+  /* Isolated inner-page visual studies; production layouts do not use these. */
+  --overview-study-copy: 1.25fr;
+  --overview-study-art: .8fr;
+  --overview-study-gap: var(--space-9);
+  --overview-study-art-width: 360px;
+  --overview-study-art-mobile: 280px;
+  --overview-study-scene-top: 22%;
+  --overview-study-intro: var(--text-md);
+  --overview-study-entry-gap: var(--space-7);
+  --overview-study-soft-width: 320px;
+  --overview-study-soft-mobile: 260px;
+  --overview-study-soft-offset: 9%;
+  --overview-study-scene-opacity: .38;
+  --overview-study-scene-mask: radial-gradient(ellipse 50% 50% at 50% 52%, #000 26%, #0009 58%, transparent 100%);
+  --study-inner-max: 1120px;
+  --study-timeline-max: calc(var(--timeline-date-width) + var(--timeline-gap) + var(--timeline-inset) + var(--measure) + var(--space-1));
+  --study-life-copy-min: 265px;
+  --study-controls-height: calc(var(--text-ui) * var(--leading-body) + var(--space-3) * 3 + var(--touch-target));
+  --study-scene-opacity: .65;
+  --study-scene-filter: brightness(.35) saturate(.7);
+  --study-scene-edge-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 84%, transparent);
   --work-page-title: var(--overview-title);
+  --work-overview-copy: 1.25fr;
+  --work-overview-art: .8fr;
+  --work-overview-gap: var(--space-9);
+  --work-overview-art-width: 320px;
+  --work-overview-art-mobile: 260px;
+  --work-overview-art-offset: 9%;
+  --work-overview-scene-opacity: .65;
+  --work-overview-scene-filter: brightness(.35) saturate(.7);
+  --work-overview-scene-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 84%, transparent);
+  --work-timeline-max: calc(var(--timeline-date-width) + var(--timeline-gap) + var(--timeline-inset) + var(--measure) + var(--space-1));
+  --life-copy-desktop: 265px;
+  --life-copy-medium-min: 210px;
+  --life-copy-medium-share: 23%;
   --work-capability-title: clamp(23px, 2.1vw, 30px);
   --work-feature-title: clamp(30px, 3vw, 44px);
   --work-case-title: clamp(40px, 6vw, 76px);
@@ -151,6 +194,36 @@
   --work-metric-leading: 1.1;
   --work-action-leading: 1.4;
   --work-preview-scale: 1.015;
+  --skill-gap: 24px;
+  --skill-padding: 24px;
+  --skill-radius: 8px;
+  --skill-title: clamp(24px, 2.1vw, 28px);
+  --skill-heading-lines: 2;
+  --skill-heading-block: calc(var(--skill-title) * var(--work-heading-leading) * var(--skill-heading-lines));
+  --skill-ai-surface: #293d36;
+  --skill-ai-ink: #a4c9b0;
+  --skill-ai-line: #536f60;
+  --skill-data-surface: #293b4d;
+  --skill-data-ink: #a6bfdb;
+  --skill-data-line: #526d86;
+  --skill-business-surface: #43342e;
+  --skill-business-ink: #ddb298;
+  --skill-business-line: #87634f;
+  --timeline-date-width: 180px;
+  --timeline-gap: 32px;
+  --timeline-entry-gap: 48px;
+  --timeline-inset: 28px;
+  --timeline-node-size: 8px;
+  --timeline-node-offset: -4.5px;
+  --timeline-node-top: 13px;
+  --timeline-date-padding-y: 6px;
+  --timeline-date-padding-x: 10px;
+  --timeline-date-radius: 4px;
+  --timeline-date-surface: #293745;
+  --timeline-date-ink: #acbfd0;
+  --timeline-current-surface: #43342e;
+  --timeline-current-ink: #e8ac8c;
+  --role-title: clamp(18px, 1.6vw, 20px);
   --project-surface: color-mix(in srgb, var(--ink) 4%, var(--bg));
   --project-hover-edge: color-mix(in srgb, var(--accent) 40%, transparent);
   --project-radius: 8px;
@@ -178,16 +251,25 @@
   --film-muted: #b8b4ae;
   --object-shadow: 0 12px 25px -15px #0009;
   --paper-shadow: 0 8px 16px -10px #000a;
-  --life-section-title: var(--chapter-title);
-  --life-photo-title: var(--chapter-title);
-  --life-page-title: var(--overview-title);
+  --life-section-title: clamp(24px, 2.2vw, 32px);
+  --life-photo-title: var(--life-section-title);
+  --life-page-title: var(--chapter-title);
   --life-object-title: clamp(22px, 2.4vw, 32px);
   --life-receipt-width: 208px;
   --life-cutout-scale: 1.2;
   --life-menu-list-height: 132px;
   --life-row-gap: 48px;
+  --life-copy-column: .23fr;
+  --life-object-column: .77fr;
+  --life-copy-measure: 24ch;
+  --life-chapter-padding: var(--space-7);
+  --life-copy-gap: var(--space-3);
+  --life-coffee-inset: 130px;
+  --life-travel-inset: 125px;
+  --life-phone-coffee-clearance: var(--space-8);
+  --life-phone-coffee-top: calc(var(--space-6) * -1);
   --life-record-spin: 10s;
-  --playlist-font: 'Instrument Serif', Georgia, serif;
+  --playlist-font: var(--font-reading);
   --playlist-title-size: clamp(21px, 1.75vw, 25px);
   --playlist-inactive: .72;
   --playlist-secondary: .62;
@@ -211,6 +293,13 @@
   --duration-fast: 200ms;
   --duration-medium: 350ms;
   --duration-slow: 600ms;
+  --dialog-motion-duration: var(--duration-fast);
+  --dialog-motion-scale: .97;
+  --dialog-motion-x: var(--space-6);
+  --dialog-motion-y: var(--space-5);
+  --dialog-viewport-gap: var(--space-7);
+  --image-reveal-distance: var(--space-2);
+  --image-reveal-opacity: .5;
   /* The deliberately specified typewriter cadence is the only timing exception. */
   --typewriter-start: 700ms;
   --typewriter-letter: 150ms;
@@ -240,6 +329,24 @@
   --magnet-tooltip-max: 170px;
 }
 :root[data-mode='light'] {
+  --work-overview-scene-opacity: .62;
+  --work-overview-scene-filter: none;
+  --overview-study-scene-opacity: .62;
+  --study-scene-opacity: .62;
+  --study-scene-filter: none;
+  --skill-ai-surface: #e6eee7;
+  --skill-ai-ink: #476452;
+  --skill-ai-line: #bccdc1;
+  --skill-data-surface: #e5ecf2;
+  --skill-data-ink: #466782;
+  --skill-data-line: #bbcbd8;
+  --skill-business-surface: #f2e6dd;
+  --skill-business-ink: #925b43;
+  --skill-business-line: #d7bfae;
+  --timeline-date-surface: #e7edf1;
+  --timeline-date-ink: #466782;
+  --timeline-current-surface: #f2e5da;
+  --timeline-current-ink: #8d472e;
   --project-surface: color-mix(in srgb, var(--bg) 32%, #fff);
   color-scheme: light;
   --bg: #f3efe8;
@@ -262,14 +369,42 @@
   --chart-reserved: #9364b0;
   --chart-available: #b2aea7;
 }
+:root[data-page='work'],:root[data-page='life'] {--page-max:var(--inner-page-max);}
+:root[data-page='work'][data-workspace='wide'] {--page-max:var(--work-case-max);}
 @media (min-width: 701px) and (max-width: 1200px) {
   :root {
+    --life-coffee-inset: 110px;
+    --life-travel-inset: 100px;
+    --life-row-gap: var(--space-6);
     --playlist-cover-size: 320px;
     --playlist-disc-open: 55px;
   }
 }
+@media (max-width: 1100px) {
+  :root {
+    --work-overview-gap: var(--space-7);
+    --work-overview-art-width: 280px;
+    --overview-study-gap: var(--space-7);
+    --overview-study-art-width: 300px;
+    --overview-study-soft-width: 280px;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  :root {--skill-heading-lines:3;}
+}
 @media (max-width: 700px) {
   :root {
+    --life-row-gap: var(--space-4);
+    --life-section-title: var(--chapter-title);
+    --life-chapter-padding: var(--space-6);
+    --life-copy-gap: var(--space-2);
+    --life-coffee-inset: 0px;
+    --life-travel-inset: var(--space-7);
+    --dialog-viewport-gap: var(--space-6);
+    --dialog-padding: var(--space-5);
+    --dialog-motion-x: var(--space-4);
+    --dialog-motion-y: var(--space-3);
+    --text-md: 16px;
     --gutter: 20px;
     --header-height: 64px;
     --home-name-size: 188px;

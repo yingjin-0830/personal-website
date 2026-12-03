@@ -1,5 +1,5 @@
 import {renderWorkNavigation} from './work-navigation.mjs?v=16.5-visual-balance';
-import {renderDashboard} from './work-dashboard.mjs?v=16.5-visual-balance';
+import {renderDashboard} from './work-dashboard.mjs?v=20.1-refined-release';
 import {renderWorkPreview} from './work-preview.mjs?v=16.5-visual-balance';
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
 export const SAMPLE=Object.freeze({

@@ -9,6 +9,24 @@ for(const file of ['editorial-content.js','i18n.js']) vm.runInNewContext(fs.read
 global.window=window;
 const life=import(pathToFileURL(path.join(__dirname,'../components/life.js')).href);
 
+test('each compact Life chapter keeps its full bilingual story in a native disclosure',async()=>{
+ const {renderLife}=await life;
+ const {LIFE_CHAPTERS,local}=await import(pathToFileURL(path.join(__dirname,'../components/life-content.mjs')).href);
+ const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ for(const language of ['en','zh']){
+  const html=renderLife(language);
+  for(const chapter of LIFE_CHAPTERS){
+   const section=html.match(new RegExp(`<section[^>]*id="${chapter.id}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
+   assert.ok(section,chapter.id);
+   const story=section.match(/<details class="life-story">([\s\S]*?)<\/details>/)?.[1];
+   assert.ok(story,`${chapter.id} needs a keyboard/touch-operable story disclosure`);
+   assert.match(story,/<summary>/);
+   assert.ok(story.includes(escape(local(chapter.text,language))),`${chapter.id} lost its original story`);
+   assert.ok(section.includes(escape(local(chapter.lead,language))));
+  }
+ }
+});
+
 test('each receipt resolves its own detail and an unknown object cannot open unrelated content',async()=>{
  const {renderLifeDetail}=await life;
  const latte=renderLifeDetail('coffee','tiramisu-latte','en');

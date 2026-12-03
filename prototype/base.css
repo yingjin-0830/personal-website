@@ -3,7 +3,7 @@ html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; }
 body {
   margin: 0;
   min-width: 0;
-  font-family: var(--font-family);
+  font-family: var(--font-reading);
   font-size: var(--text-md);
   font-weight: var(--weight-body);
   line-height: var(--leading-body);
@@ -11,7 +11,7 @@ body {
   color: var(--ink);
   transition: background-color var(--duration-medium) var(--ease), color var(--duration-medium) var(--ease);
 }
-button, input { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button, a { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button { border: 0; background: none; cursor: pointer; padding: 0; }
 a { text-underline-offset: .22em; }
@@ -23,7 +23,8 @@ img { max-width: 100%; }
 h1, h2, h3, p, figure { margin-top: 0; }
 h1, h2, h3 { overflow-wrap: break-word; }
 h1 { font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: var(--leading-title); }
-h2, h3 { font-weight: var(--weight-section); letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); }
+h2, h3 { font-weight: var(--weight-item); letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); }
+h1, .page-title, .work-view-title, .case-title, .collection-title, .life-copy .section-title { font-family: var(--font-display); }
 h2 { font-size: var(--title-md); }
 h3 { font-size: var(--title-sm); }
 p { max-width: var(--measure); }
@@ -35,23 +36,26 @@ section[id], article[id], header[id], .section-anchor { scroll-margin-top: var(-
 .kicker {
   font-size: var(--text-meta);
   font-weight: var(--weight-label);
-  letter-spacing: var(--tracking-kicker);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--muted);
   line-height: var(--leading-body);
 }
 .section-title { text-transform: uppercase; }
+html:lang(zh) h1 { font-weight:var(--weight-cjk-display);letter-spacing:var(--tracking-cjk-display); }
+html:lang(zh) .kicker { letter-spacing:var(--tracking-cjk-label); }
 .accent-period { color: var(--accent); }
 .accent-line { position: relative; color: var(--accent); font-size: var(--text-lead); font-weight: var(--weight-accent); min-height: 1.6em; margin: 0; }
 .typing-reserve { visibility: hidden; }
 .typing-run { position: absolute; inset: 0; }
 .muted { color: var(--muted); }
-.text-link { display: inline-flex; align-items: center; min-height: var(--touch-target); text-decoration: none; color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-label); }
+.text-link { display: inline-flex; align-items: center; min-height: var(--touch-target); text-decoration: none; color: var(--ink); font-size: var(--text-ui); font-weight: var(--weight-label); }
 .text-link:hover { color: var(--accent); text-decoration: underline; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; margin: -1px; border: 0; }
 .skip-link { position: fixed; top: var(--space-4); left: var(--gutter); padding: var(--space-3) var(--space-4); color: var(--bg); background: var(--ink); z-index: 100; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 .page-enter { animation: page-enter var(--duration-medium) var(--ease) both; }
+body[data-page='work'] main.page-enter {animation-duration:var(--duration-fast);}
 @keyframes page-enter { from { opacity: 0; transform: translateY(var(--space-3)); } to { opacity: 1; transform: none; } }
 .focus-item { transition: opacity var(--duration-medium) var(--ease), filter var(--duration-medium) var(--ease); }
 @media (hover: hover) {
