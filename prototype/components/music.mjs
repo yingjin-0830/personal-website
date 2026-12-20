@@ -1,6 +1,7 @@
-import {createSpotifyApiLoader,requestSpotifyPlayback} from './spotify-api.mjs?v=16.5-visual-balance';
-import {SPOTIFY_PLAYLIST} from './life-content.mjs';
-import {createMusicPlaybackState} from './life-model.mjs?v=16.5-visual-balance';
+import {deckHTML,mountDeck} from './turntable.mjs?v=21.2-field-notes';
+import {createSpotifyApiLoader,requestSpotifyPlayback} from './spotify-api.mjs?v=21.2-field-notes';
+import {SPOTIFY_PLAYLIST} from './life-content.mjs?v=21.2-field-notes';
+import {createMusicPlaybackState} from './life-model.mjs?v=21.2-field-notes';
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Public collection metadata read from Ying's supplied Spotify playlist on 2026-11-26.
@@ -17,8 +18,7 @@ const icon=name=>`<span class="life-icon music-icon-${name}" aria-hidden="true">
 export function renderMusic(lang,figure) {
  return `<div class="life-object music-object" data-expanded="false" data-playing="false">
   <div class="record-object" role="group" aria-label="${choose(lang,'On repeat record sleeve','常听的唱片封套')}">
-   <div class="vinyl-pocket"><img class="vinyl-disc" src="assets/life-objects/vinyl-record.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async"></div>
-   <button type="button" class="record-sleeve" data-playlist-toggle aria-expanded="false" aria-controls="ying-playlist" aria-label="${choose(lang,'Explore playlist','展开歌单')}"><img src="assets/life-objects/record-sleeve.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async"></button>
+   ${deckHTML(lang)}
    ${figure}
   </div>
   <div class="playlist-drawer" id="ying-playlist" aria-hidden="true" inert>
@@ -39,9 +39,33 @@ export function mountMusic(root,lang='en'){
  const state=createMusicPlaybackState(TRACKS),cleanup=[];
  let disposed=false,pinned=false,controller=null,controllerPromise=null,loadedId=TRACKS[0].id,request=0,closeTimer=0,feedbackTimer=0,initialization=0,cancelInitialization=null;
  const on=(el,type,handler,options)=>{el.addEventListener(type,handler,options);cleanup.push(()=>el.removeEventListener(type,handler,options));};
- const openDrawer=open=>{music.dataset.expanded=String(open);drawer.inert=!open;drawer.setAttribute('aria-hidden',String(!open));trigger.setAttribute('aria-expanded',String(open));if(open)ensureController();};
+ const disc=music.querySelector('[data-disc-toggle]');
+ const openDrawer=open=>{
+  music.dataset.expanded=String(open);drawer.inert=!open;
+  drawer.setAttribute('aria-hidden',String(!open));trigger.setAttribute('aria-expanded',String(open));
+  trigger.setAttribute('aria-label',open&&pinned?choose(lang,'Close playlist','收起歌单'):choose(lang,'Explore playlist','展开歌单'));
+  disc.disabled=!open&&!state.snapshot().playing;
+  if(open)ensureController();
+ };
+ const updateDeck=mountDeck(record,TRACKS,lang,on,index=>{
+  play(TRACKS[index].id,!state.snapshot().playing);
+ },()=>{
+  const view=state.snapshot();
+  if(view.playing||view.pending)pause();else play(view.selectedId);
+ });
+ let lastView=null;
  const sync=()=>{
   const view=state.snapshot(),index=TRACKS.findIndex(t=>t.id===view.selectedId);
+  record.style.setProperty('--groove-progress',view.progress);
+  if(lastView&&lastView.selectedId===view.selectedId&&lastView.playing===view.playing&&lastView.ended===view.ended)return;
+  if(lastView&&view.selectedId!==lastView.selectedId){
+   const list=music.querySelector('.track-scroll'),row=list.querySelectorAll('[data-track]')[index];
+   const outer=list.getBoundingClientRect(),inner=row.getBoundingClientRect();
+   if(inner.top<outer.top||inner.bottom>outer.bottom)list.scrollTo({top:list.scrollTop+inner.top-outer.top-(outer.height-inner.height)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  updateDeck(view,index);
+  lastView=view;
+  disc.disabled=music.dataset.expanded!=='true'&&!view.playing;
   music.dataset.playing=String(view.playing);record.dataset.playing=String(view.playing);
   music.querySelectorAll('[data-track]').forEach(button=>{const current=button.dataset.track===view.selectedId,playing=current&&view.playing;button.dataset.selected=String(current);button.setAttribute('aria-pressed',String(playing));button.querySelector('.track-action').innerHTML=icon(playing?'pause':'play');button.setAttribute('aria-label',choose(lang,`${playing?'Pause':'Play'} ${TRACKS.find(t=>t.id===button.dataset.track).title}`,`${playing?'暂停':'播放'} ${TRACKS.find(t=>t.id===button.dataset.track).title}`));});
   const toggle=music.querySelector('[data-music-action="toggle"]');toggle.innerHTML=icon(view.playing?'pause':'play');toggle.setAttribute('aria-label',choose(lang,view.playing?'Pause song':'Play selected song',view.playing?'暂停歌曲':'播放选中歌曲'));
@@ -97,29 +121,32 @@ export function mountMusic(root,lang='en'){
   status.textContent=choose(lang,'Paused · choose a song to continue.','已暂停 · 选择歌曲继续收听。');
   try{controller?.pause();}catch{}
  }
- async function play(id){
+ async function play(id,cueOnly=false){
   const track=TRACKS.find(t=>t.id===id);if(!track)return;
   const replay=state.snapshot().ended&&state.snapshot().selectedId===id;
-  const ticket=++request;clearTimeout(feedbackTimer);state.select(id);sync();pinned=true;openDrawer(true);details.open=true;
-  status.textContent=choose(lang,`Loading · ${track.title}`,`正在加载 · ${track.title}`);
+  const ticket=++request;clearTimeout(feedbackTimer);state.select(id);
+  if(cueOnly)state.pause();else details.open=true;
+  pinned=true;openDrawer(true);sync();
+  status.textContent=cueOnly?choose(lang,`Selected · ${track.title}`,`已选中 · ${track.title}`):choose(lang,`Loading · ${track.title}`,`正在加载 · ${track.title}`);
   const current=await ensureController();if(disposed||ticket!==request)return;
   if(!current){
    status.textContent=choose(lang,'Open the playlist in Spotify to listen.','可前往 Spotify 收听。');return;
   }
-  const result=requestSpotifyPlayback(current,{loadedId,id,replay});
+  const result=requestSpotifyPlayback(current,{loadedId,id,replay,cueOnly});
   if(!result.ok){
    ++request;++initialization;cancelInitialization?.();
    try{current.destroy();}catch{}controller=null;controllerPromise=null;
    showUnavailable(choose(lang,'Playback could not start. Retry Spotify or open the playlist.','播放暂时无法开始，可重试 Spotify 或打开歌单。'));return;
   }
   loadedId=result.loadedId;
+  if(cueOnly)return;
   clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>{if(!disposed&&!state.snapshot().playing)status.textContent=choose(lang,'Press Play in the Spotify controls below to start listening.','点击下方 Spotify 控件的播放按钮开始收听。');},5000);
  }
  on(trigger,'click',()=>{pinned=!pinned;openDrawer(pinned);});
  on(record,'pointerenter',event=>{if(event.pointerType==='mouse'){clearTimeout(closeTimer);openDrawer(true);}});
  on(music,'pointerenter',()=>clearTimeout(closeTimer));
- on(music,'pointerleave',()=>{if(!pinned&&!state.snapshot().playing)closeTimer=setTimeout(()=>openDrawer(false),350);});
- on(trigger,'focus',()=>openDrawer(true));
+ on(music,'pointerleave',()=>{if(!pinned&&!state.snapshot().playing&&!music.contains(document.activeElement))closeTimer=setTimeout(()=>openDrawer(false),350);});
+ on(trigger,'focus',()=>{if(trigger.matches(':focus-visible'))openDrawer(true);});
  on(music,'focusout',event=>{if(!pinned&&!music.contains(event.relatedTarget)&&!state.snapshot().playing)openDrawer(false);});
  on(music,'keydown',event=>{if(event.key==='Escape'){event.preventDefault();trigger.focus({preventScroll:true});pinned=false;openDrawer(false);}});
  on(music,'click',event=>{

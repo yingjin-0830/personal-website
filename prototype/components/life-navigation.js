@@ -1,5 +1,5 @@
 import {mountSectionNavigation} from './section-navigation.js?v=16.5-visual-balance';
-import {activeLifeChapter} from './life-navigation.mjs?v=18.2-strawberry-bar';
+import {activeLifeChapter} from './life-navigation.mjs?v=21.2-field-notes';
 export function mountLifeNavigation(root){
  const navigation=mountSectionNavigation(root),sections=[...root.querySelectorAll('.life-block')],nav=root.querySelector('.life-index');
  if(!sections.length||!nav)return navigation;

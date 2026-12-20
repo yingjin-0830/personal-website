@@ -47,13 +47,14 @@ export function createReceiptDrag() {
 
 export function createMusicPlaybackState(tracks) {
  const ids=new Set(tracks.map(track=>track.id));
- let selectedId=tracks[0]?.id??null,playing=false,pending=false,ended=false,stopRequested=false,pauseAcknowledged=false;
+ let selectedId=tracks[0]?.id??null,progress=0,playing=false,pending=false,ended=false,stopRequested=false,pauseAcknowledged=false;
  return {
-  select(id){if(!ids.has(id))return false;selectedId=id;playing=false;pending=true;ended=false;stopRequested=false;pauseAcknowledged=false;return true;},
+  select(id){if(!ids.has(id))return false;if(selectedId!==id||ended)progress=0;selectedId=id;playing=false;pending=true;ended=false;stopRequested=false;pauseAcknowledged=false;return true;},
   pause(){playing=false;pending=false;stopRequested=true;pauseAcknowledged=false;},
   fail(){playing=false;pending=false;ended=false;stopRequested=true;pauseAcknowledged=false;},
   started(event){
    if(spotifyTrackId(event?.data?.playingURI)!==selectedId)return false;
+   if(ended)progress=0;
    playing=false;pending=true;ended=false;stopRequested=false;pauseAcknowledged=false;return true;
   },
   update(event){
@@ -66,7 +67,7 @@ export function createMusicPlaybackState(tracks) {
    // The single-track embed can only change tracks through select(). Late
    // events from a replaced entity must never overwrite the user's choice.
    if(id&&id!==selectedId)return;
-   if(spotifyPlaybackEnded(data)){ended=true;playing=false;pending=false;return;}
+   if(spotifyPlaybackEnded(data)){progress=1;ended=true;playing=false;pending=false;return;}
    // End is terminal until a user selection or a provider playback_started event.
    if(ended)return;
    if(stopRequested){
@@ -74,8 +75,8 @@ export function createMusicPlaybackState(tracks) {
     if(!pauseAcknowledged)return;
     stopRequested=false;pauseAcknowledged=false;
    }
-   playing=isSpotifyPlaying(event);if(playing)pending=false;
+   playing=isSpotifyPlaying(event);if(playing){pending=false;if(data.duration>0)progress=data.position/data.duration;}
   },
-  snapshot(){return {selectedId,playing,pending,ended};}
+  snapshot(){return {selectedId,playing,pending,ended,progress};}
  };
 }

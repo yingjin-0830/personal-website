@@ -1,0 +1,70 @@
+.muse-insert {align-items:flex-start;}
+.muse-insert .book-title {color:var(--muse-green);margin-bottom:var(--space-2);}
+.muse-illustration {width:100%;max-width:calc(var(--muse-ring-width)*2.5);margin-block:var(--space-2);transition:transform var(--duration-medium) var(--ease);}
+.muse-insert:has(.muse-launch:hover) .muse-illustration {transform:translateY(calc(var(--space-1)*-1));}
+.muse-question {font-size:var(--text-md);line-height:var(--leading-lead);max-width:var(--muse-question-measure);text-wrap:balance;}
+.muse-launch {display:inline-flex;gap:var(--space-2);align-items:center;min-height:var(--touch-target);font-weight:var(--weight-item);color:var(--paper-accent);font-size:var(--text-ui);}
+.muse-launch:hover {text-decoration:underline;text-underline-offset:var(--space-1);}
+#detail[data-kind='life']:has(.muse-project) {--dialog-card-max:var(--muse-dialog);}
+.muse-project {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--muse-panel));gap:var(--space-4) var(--space-7);align-items:start;}
+.muse-project header strong {font-size:var(--muse-reading);line-height:var(--leading-lead);display:block;}
+.muse-notes {grid-column:1;font-size:var(--text-ui);}
+.muse-notes summary {cursor:pointer;min-height:var(--touch-target);color:var(--accent);padding-block:var(--space-2);border-top:1px solid var(--line);}
+.muse-demo {grid-column:2;grid-row:1 / span 2;padding:var(--space-3);background:var(--muse-pale);color:var(--muse-ink);border-radius:var(--space-5);font-size:var(--text-ui);line-height:var(--leading-lead);font-variant-numeric:tabular-nums;align-self:start;}
+.muse-demo button {min-height:var(--touch-target);min-width:var(--touch-target);border-radius:var(--dialog-radius);transition:background var(--duration-fast),color var(--duration-fast);}
+.muse-demo button:focus-visible {outline-color:var(--paper-accent);}
+.muse-nav {display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-1);background:var(--muse-cream);padding:var(--space-1);border-radius:var(--dialog-radius);}
+.muse-demo button[aria-pressed='true'],.muse-today {background:var(--muse-green);color:var(--muse-cream);}
+.muse-panel {margin-block:var(--space-3);padding:var(--space-4);border-radius:var(--dialog-radius);min-height:var(--muse-demo-height);display:flex;flex-direction:column;gap:var(--space-3);background:var(--muse-cream);}
+.muse-panel > strong,.muse-today strong {display:block;font-size:var(--muse-reading);line-height:var(--leading-heading);font-weight:var(--weight-item);}
+.muse-today,.muse-focus {padding:var(--space-4);border-radius:var(--dialog-radius);margin:calc(var(--space-2)*-1) calc(var(--space-2)*-1) var(--space-2);}
+.muse-focus {background:var(--muse-focus);margin-bottom:0;}
+.muse-demo small {display:block;font-size:var(--text-xs);color:var(--muse-muted);}
+.muse-today small,.muse-focus small {margin-bottom:var(--space-2);letter-spacing:var(--tracking-heading);color:inherit;}
+.muse-demo > small {text-align:center;}
+.muse-numbers {display:flex;justify-content:space-between;gap:var(--space-1);border-top:1px solid var(--muse-muted);padding-top:var(--space-3);margin-top:var(--space-5);font-size:var(--text-xs);}
+.muse-numbers b {display:block;font-size:var(--text-md);}
+.muse-row,.muse-legend {display:flex;align-items:center;justify-content:space-between;gap:var(--space-1);padding-bottom:var(--space-2);border-bottom:1px solid var(--muse-line);flex-wrap:wrap;}
+.muse-chart {width:100%;fill:var(--muse-muted);font-size:var(--text-xs);}
+.muse-legend span::before {content:'';display:inline-block;border-radius:50%;width:var(--space-2);height:var(--space-2);margin-right:var(--space-1);background:var(--muse-score);}
+.muse-legend span+span::before {background:var(--muse-sleep);}
+.muse-next {color:var(--muse-green);align-self:flex-start;font-weight:var(--weight-item);text-align:left;margin-top:auto;}
+.muse-demo .muse-gap {text-align:left;text-decoration:underline;text-underline-offset:var(--space-1);color:var(--muse-green);font-size:var(--text-xs);}
+.muse-next span {display:inline-block;margin-left:var(--space-1);transition:transform var(--duration-fast) var(--ease);}
+.muse-next:hover span {transform:translateX(var(--space-1));}
+.muse-choices {display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);}
+.muse-choices button {background:var(--muse-pale);}
+.muse-demo button[aria-pressed='false']:hover {background:var(--muse-focus);}
+@media(prefers-reduced-motion:no-preference){
+ .muse-panel > :first-child,.muse-chart {animation:muse-in var(--duration-medium) var(--ease);}
+ @keyframes muse-in {from {opacity:0;transform:translateY(var(--space-1));}}
+}
+
+.muse-day-marker {display:none;}
+[data-ink] .muse-demo .muse-day-marker {display:inline;}
+.muse-day-marker rect {fill:var(--muse-focus);}
+.muse-day-marker text {fill:var(--muse-green);font-weight:var(--weight-label);}
+@media(prefers-reduced-motion:no-preference){
+ [data-ink] .muse-panel[data-gap-change] :is(.muse-row,.muse-chart) {animation:none;}
+ [data-ink] .muse-panel[data-gap-change] .muse-day-marker rect {transform-box:fill-box;transform-origin:center;animation:mark-day var(--duration-medium) var(--ease);}
+ [data-ink] .muse-panel[data-gap-change] .muse-legend span {animation:mark-averages var(--duration-slow) var(--ease);}
+ @keyframes mark-day {from {transform:scaleX(0);}}
+ @keyframes mark-averages {from {background-color:var(--muse-focus);} to {background-color:transparent;}}
+}
+@media(max-width:900px) {
+ .muse-project {grid-template-columns:1fr;max-width:var(--measure);margin:auto;}
+ .muse-demo {grid-column:1;grid-row:2;width:min(100%,var(--muse-panel));margin:auto;}
+}
+@media(max-width:700px) {
+ .muse-insert {order:-1;}
+ .wellness-book .notebook-page:not(.muse-insert) .notebook-entry:last-child {padding-right:var(--space-7);}
+ .wellness-book .notebook-page:not(.muse-insert) {padding-bottom:var(--space-9);}
+ .muse-question {text-wrap:pretty;}
+ .muse-project header p:not(.kicker) {font-size:var(--text-ui);}
+ .muse-demo {padding:var(--space-2);}
+ #detail:has(.muse-project) .dialog-content {padding:var(--space-4);padding-top:0;}
+}
+@media(max-width:360px) {
+ .muse-nav,.muse-panel {font-size:var(--text-xs);}
+ .muse-today,.muse-focus {padding:var(--space-3);}
+}

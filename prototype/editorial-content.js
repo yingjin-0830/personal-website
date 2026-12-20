@@ -216,25 +216,24 @@ const experiences = {
     "story_title": "Behind the household",
     "organization": "Econometric modeling",
     "kicker": "ACADEMIC PROJECT / R",
-    "lead": "Exploring household roles and income through econometric modeling.",
+    "lead": "We compared 753 households in the Mroz data for 1975. Average family income was $2,432 higher in households where the wife reported paid work than in those where she reported zero hours.",
     "chips": [
       "R",
-      "Econometrics"
+      "Matching",
+      "Regression"
     ],
     "sections": [
       {
-        "title": "The question",
-        "text": "How do household roles relate to income?"
+        "title": "How we matched households",
+        "text": "We grouped households by the wife’s age, metro area status and county unemployment rate. We kept groups with both work patterns, leaving 550 households, and compared the unweighted averages."
       },
       {
-        "title": "The methods",
-        "items": [
-          "EDA, matching, OLS and regression adjustment.",
-          "Instrumental variables and simultaneous systems."
-        ]
+        "title": "Reading the gap",
+        "text": "A separate regression adjusting for metro area status and local unemployment put the gap at $2,483. Other family income can influence the decision to work, so the gap alone cannot establish causation."
       }
     ],
-    "source": "linkedin"
+    "source": "course-materials",
+    "summary": "How did a $2,432 income gap change when we compared similar households?"
   },
   "vision": {
     "kind": "project",
@@ -242,22 +241,24 @@ const experiences = {
     "story_title": "A fresh perspective",
     "organization": "Vegetable recognition",
     "kicker": "ACADEMIC PROJECT / PYTHON",
-    "lead": "Comparing approaches to vegetable image classification.",
+    "lead": "Our team tested five models on 15 vegetable categories. VGG16 identified 2,998 images correctly, just two more than ResNet-18.",
     "chips": [
       "Python",
+      "PyTorch",
       "Computer vision"
     ],
     "sections": [
       {
-        "title": "The models",
-        "text": "MLP, CNN, VGG16 and ResNet."
+        "title": "How we tested",
+        "text": "We resized each image to 224 × 224 pixels and normalized its color channels. We trained on 15,000 images, used 3,000 for validation and reserved another 3,000 for testing."
       },
       {
-        "title": "The perspective",
-        "text": "Model evaluation alongside business applications and risks."
+        "title": "At the checkout",
+        "text": "A wrong label could change the price a shopper pays. We also considered how a checkout system might collect purchase histories and why stores should explain how they use that data and ask for consent."
       }
     ],
-    "source": "linkedin"
+    "source": "course-materials",
+    "summary": "VGG16 misclassified 2 of 3,000 test images. What if that happened at checkout?"
   },
   "horses": {
     "kind": "project",
@@ -265,46 +266,49 @@ const experiences = {
     "story_title": "Better data. Better care.",
     "organization": "Horse health analysis",
     "kicker": "ACADEMIC PROJECT / R + TABLEAU",
-    "lead": "Using horse-health data to inform treatment decisions.",
+    "lead": "We used 1,235 horse health records to predict survival. In the abdominal distension field, a single capital letter distinguished a missing observation from a symptom recorded as absent.",
     "chips": [
       "R",
-      "Tableau"
+      "Tableau",
+      "Random forest"
     ],
     "sections": [
       {
-        "title": "The work",
-        "text": "EDA, dashboards and classification model comparison."
+        "title": "Preserving the distinction",
+        "text": "We recoded “None” as “Unknown” and kept “none” as a valid observation. This preserved the distinction between a missing entry and an exam that found no distension."
       },
       {
-        "title": "The decisions",
-        "text": "Cost-benefit and risk analysis for treatment strategies."
+        "title": "Interpreting the prediction",
+        "text": "Our random forest averaged 78.23% accuracy in 10-fold cross-validation. We also explored a limited treatment budget. Survival predictions alone cannot tell us which horses would benefit from treatment."
       }
     ],
-    "source": "linkedin"
+    "source": "course-materials",
+    "summary": "What would we lose by changing “None” to “none” in 1,235 horse health records?"
   },
   "walmart": {
     "kind": "project",
-    "title": "Retail Financial Risk",
+    "title": "Walmart Credit Card Risk",
     "story_title": "Retail risk, in view.",
     "organization": "Walmart risk analysis",
     "kicker": "ACADEMIC PROJECT / RISK MANAGEMENT",
-    "lead": "Examining risks in retail financial services.",
+    "lead": "In 2023, we built a dashboard for a mock board review of Walmart’s credit card partnership with Capital One. In November 2022, 99.83% of transactions posted on time against a 99.90% target.",
     "chips": [
-      "PESTEL",
       "ERM",
-      "KRIs"
+      "PESTEL",
+      "Key risk indicators"
     ],
     "sections": [
       {
-        "title": "The scope",
-        "text": "Walmart’s store credit card partnership with Capital One."
+        "title": "What to watch",
+        "text": "We compared Walmart’s rewards with Amazon’s. To spot a possible loss of loyalty, we proposed tracking cardholder churn, acquisition costs and satisfaction alongside competitors’ market share."
       },
       {
-        "title": "The approach",
-        "text": "PESTEL and ERM frameworks, risk indicators and recommendations."
+        "title": "Our recommendation",
+        "text": "We recommended working with Capital One to resolve delays and monitoring service targets. If problems persisted, Walmart could weigh changing issuers against the cost and disruption for cardholders."
       }
     ],
-    "source": "linkedin"
+    "source": "course-materials",
+    "summary": "Why did a 99.83% on-time posting rate fall short for Walmart’s credit card?"
   },
   "duke": {
     "kind": "education",
@@ -488,7 +492,7 @@ const topics={
       },
       {
         "title": "Notes to keep",
-        "text": "A place for the songs, thoughts, and small moments I want to keep. More of my listening world will find its way here."
+        "text": "A place for the songs, thoughts, and small moments I want to keep."
       }
     ]
   },

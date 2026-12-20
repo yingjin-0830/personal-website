@@ -21,6 +21,15 @@ test('Personal renders six accessible interactive objects including music',()=>{
   assert.equal((html.match(/aria-label=/g)||[]).length,6);
  }
 });
+test('Life and destination details have no empty albums or promises to add missing material',()=>{
+ assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../editorial.js'),'utf8'),/topicContentNote/);
+ for(const lang of ['en','zh']){
+  const topics=Object.keys(window.YingContent.topics).map(id=>window.YingPersonalView.topicBody(id,lang));
+  const places=Object.keys(window.YingContent.places).map(id=>window.YingPersonalView.placeBody(id,lang));
+  assert.doesNotMatch([...topics,...places].join(''),/album-space|will be added|coming soon|补上|补齐/i);
+ }
+});
+
 test('personal stories escape supplied text while keeping controls usable',()=>{
  const topic=window.YingContent.topics.coffee,old=topic.title;
  try{

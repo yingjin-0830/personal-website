@@ -1,12 +1,16 @@
 /* One token source, small presentation components, no framework. */
-@import url('tokens.css?v=20.2-refined-release');
+@import url('tokens.css?v=23.2');
 @import url('base.css?v=20.2-refined-release');
-@import url('components/chrome.css?v=20.2-refined-release');
-@import url('components/home.css?v=16.5-visual-balance');
-@import url('components/section-navigation.css?v=16.5-visual-balance');
-@import url('components/work.css?v=20.2-refined-release');
+@import url('components/chrome.css?v=22.3-input');
+@import url('components/home.css?v=22.0-portfolio');
+@import url('components/page-journey.css?v=23.2');
+@import url('components/section-navigation.css?v=22.3-detail');
+@import url('components/work.css?v=22.3-detail');
 @import url('components/work-dashboard.css?v=20.2-refined-release');
-@import url('components/life.css?v=20.2-refined-release');
-@import url('components/music.css?v=20.2-refined-release');
-@import url('components/magnets.css?v=16.5-visual-balance');
+@import url('components/life.css?v=23.2');
+@import url('components/music.css?v=21.2-field-notes');
+@import url('components/magnets.css?v=22.4-postmarks');
 @import url('components/dialog.css?v=20.2-refined-release');
+@import url('components/course-study.css?v=22.1-studies');
+@import url('components/muse.css?v=22.3-detail');
+@import url('components/film.css?v=22.4-postmarks');

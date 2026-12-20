@@ -8,7 +8,8 @@ Reviewed 2026-11-08. The user supplied an updated résumé and asked to combine 
 ## Source mapping
 
 - Résumé: Sunlight Development, Kuaishou Technology, Deloitte and Accenture roles, dates, locations, responsibilities and metrics; both degree titles and graduation dates; skills.
-- LinkedIn: household income, vegetable recognition, horse-health analysis and Walmart financial-services risk projects. These are labeled academic projects, not employment. No project performance metrics were added to the cards.
+- The user’s Google AI Professional Certificate lists seven courses and an issue date of May 10, 2026. Education uses a small rendered preview and the Coursera verification URL embedded in the certificate. The user’s accompanying LinkedIn post informed the Applied AI examples.
+- LinkedIn identified the four academic projects. Their current bilingual case studies use team reports, case slides and aggregate checks against the supplied data and code. The Walmart project is a 2023 course simulation. All four describe team work. Source files and student identifiers remain outside the website.
 - The updated résumé takes precedence over the older generic “Data Analyst” LinkedIn summary: the Sunlight title is Marketing Analyst.
 - Kuaishou retains the 20% GMV result and separate 50%+ “618” result as separate contexts. Deloitte’s 15% retention result remains explicitly estimated. No revenue, accuracy, or efficiency claims were invented.
 
@@ -65,3 +66,9 @@ Ying’s supplied redesign references guide the checked-blazer cover outfit, tra
 New generated artwork: `assets/living-edition/README.md` and `assets.json`. Open font upstream sources, licenses, processing and hashes: `assets/fonts/sources.json`. Chinese body requests Microsoft YaHei when installed and otherwise uses a system Chinese sans fallback. The user’s outfit reference photograph is not published as a website asset.
 
 Sunlight Development’s website (`https://www.sunlightgroupny.com/`) was supplied by Ying and verified on 2026-11-09. It is linked from the corresponding experience identity. LinkedIn links use a local SVG in mark with localized accessible labels.
+
+## Life additions, December 19, 2026
+
+Ying supplied 11 HEIC files and five JPEGs. Each numbered WebP in `assets/personal-photos/field-notes` matches the number in its source IMG filename. Originals remain outside the site. Long edges are 520 pixels for thumbnails and 1800 for detail. The exports omit EXIF, XMP and GPS metadata. Captions describe the visible subjects. Only the New York street and two Seattle Space Needle views are linked to named magnets.
+
+The Oura Ring and Muse story comes from Ying’s description and six reference screens. The public-facing prototype uses fictional readings and prewritten examples. Its seven-night comparison demonstrates the interface and does not claim to reproduce the private app’s implementation.

@@ -9,16 +9,18 @@ export const STATUSES=Object.freeze([
 const signed=new Set(STATUSES.filter(s=>s.signed).map(s=>s.name));
 export function summarizeUnits(projects,{project='all',status='all',measure='units',view='portfolio',month='all'}={}){
  const selected=projects.filter(p=>project==='all'||p.id===project);
+ // Keep the inventory denominator independent of status and signing month.
+ const inventoryUnits=selected.reduce((count,p)=>count+p.units.length,0);
  const rows=selected.flatMap(p=>p.units.filter(u=>(status==='all'||u.status===status)&&(month==='all'||u.contractSigned?.slice(0,7)===month)).map(u=>({...u,project:p.id,projectName:p.name})));
  const signedRows=rows.filter(u=>signed.has(u.status));
  const entries=view==='project'&&selected.length===1
   ? [...new Set(selected[0].units.map(u=>u.floor))].sort((a,b)=>a-b).map(f=>({id:String(f),name:String(f),units:rows.filter(u=>u.floor===f)}))
-  : selected.map(p=>({id:p.id,name:p.name,units:rows.filter(u=>u.project===p.id)}));
+  : selected.map(p=>({id:p.id,name:p.name,inventory:p.units.length,units:rows.filter(u=>u.project===p.id)}));
  const groups=entries.map(p=>{
   const slices=STATUSES.map(s=>{const units=p.units.filter(u=>u.status===s.name);return {status:s.name,key:s.key,units:units.length,value:units.reduce((sum,u)=>sum+u.price,0)};});
-  return {id:p.id,name:p.name,slices,total:slices.reduce((sum,s)=>sum+(measure==='value'?s.value:s.units),0)};
+  return {id:p.id,name:p.name,inventory:p.inventory,slices,total:slices.reduce((sum,s)=>sum+(measure==='value'?s.value:s.units),0)};
  });
- return {rows,groups,totalUnits:rows.length,totalValue:rows.reduce((s,u)=>s+u.price,0),signedUnits:signedRows.length,signedValue:signedRows.reduce((s,u)=>s+u.price,0)};
+ return {rows,groups,inventoryUnits,totalUnits:rows.length,totalValue:rows.reduce((s,u)=>s+u.price,0),signedUnits:signedRows.length,signedValue:signedRows.reduce((s,u)=>s+u.price,0)};
 }
 export function transitionDashboard(state,action,projects){
  const next={...state};
@@ -30,9 +32,18 @@ export function transitionDashboard(state,action,projects){
   next.project=projects.some(p=>p.id===action.value)?action.value:'all';
   next.view=next.project==='all'?'portfolio':'project';
   next.month='all';
- }else if(action.type==='status')next.status=state.status===action.value?'all':STATUSES.some(s=>s.name===action.value)?action.value:'all';
- else if(action.type==='measure')next.measure=action.value==='value'?'value':'units';
+ }else if(action.type==='availability'){
+  next.status='Available';
+  next.month='all';
+  next.measure='units';
+ }else if(action.type==='status'){
+  const status=STATUSES.find(s=>s.name===action.value);
+  next.status=status&&status.name!==state.status?status.name:'all';
+  if(next.status!=='all'&&!status.signed)next.month='all';
+ }
+ else if(action.type==='measure')next.measure=['value','share'].includes(action.value)?action.value:'units';
  else if(action.type==='month')next.month=state.month===action.value||!/^\d{4}-(0[1-9]|1[0-2])$/.test(action.value)?'all':action.value;
+ if(next.measure==='share'&&(next.status==='all'||next.view!=='portfolio'))next.measure='units';
  return next;
 }
 export function projectProgress(projects,{project='all',status='all',measure='units'}={}){

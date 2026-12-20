@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" fill="none">
+ <defs>
+  <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#f8eacc" stop-opacity="0"/><stop offset=".52" stop-color="#f2cb98"/><stop offset="1" stop-color="#e09b6f"/></linearGradient>
+  <pattern id="arches" width="77" height="135" patternUnits="userSpaceOnUse" y="245">
+   <path fill="#754d39" fill-rule="evenodd" d="M0 0H77V135H0ZM8 135V48a30.5 31 0 1 1 61 0V135Z"/>
+   <path d="M2 135V48a36.5 37 0 0 1 73 0V135M0 50h8m61 0h8" stroke="#ad7352" stroke-width="4"/>
+  </pattern>
+  <g id="pine"><path d="M0 0-8 27-4 25-14 47-8 45-20 68-13 65-26 94-3 89-2 105H2L3 89 26 94 13 65 20 68 8 45 14 47 4 25 8 27Z"/></g>
+  <g id="car">
+   <path fill="#492e25" d="M0 0h65v24H0Z"/><path fill="#ac5036" d="M2 2h61v19H2Z"/>
+   <path stroke="#f6ce87" stroke-width="8" stroke-dasharray="6 4" d="M5 10h56"/>
+   <path stroke="#432e25" stroke-width="5" stroke-dasharray="11 31" d="M6 24h55"/>
+  </g>
+ </defs>
+ <path fill="url(#haze)" d="M0 0h900v420H0z"/>
+ <circle cx="690" cy="127" r="83" fill="#df794d"/>
+ <path d="M544 105h84l-56 6h-88zm169 26h124l-29 4H692zM180 120h101l-40 6H112z" fill="#f9eaca"/>
+ <path fill="#cdac86" d="m0 148 72-32 64 42 69-24 55 23 75-32 83 45 66-49 36 20 37-12 46 16 58-9 66 58L900 91v298H0Z"/>
+ <path fill="#8ba295" d="m0 186 103-72 54 31 29-12 34 26 124 34 57-20 85 12 90-48 55 29 34-10 47 14 85-55 103-73v331H0Z"/>
+ <path fill="#f5dfba" d="m61 143 42-29 54 31-36-10-14 4-12-10zm469 19 46-25 55 29-35-9-16-8-14 7-6-5zm256-39L900 42v27l-19 1-14 14-18 1-20 24-9-3Z"/>
+ <path fill="#547872" d="m0 149 95 36 80-33 38 29 99 32 79-13 58 15 99-14 67-26 57 8 73-36 46 5 109-62v215H0Z"/>
+ <path fill="#a8bdb0" d="M0 227h900v193H0z"/>
+ <path fill="#f5d2a2" d="M456 237h287l-89 7H513zm71 20h115l-92 7H403zm-30 21h101l-56 7H392zm-48 30h76l-60 10H323zm-55 26h80l-79 13H283z"/>
+ <path fill="#305b56" d="m0 129 81 41 105 27 74 31 115 21H0zm900 1-117 40-67 33-78 12-52 23h314z"/>
+ <path fill="url(#arches)" d="M0 245h900v135H0Z"/>
+ <path fill="#48372e" d="M0 239h900v10H0z"/><path stroke="#d79161" stroke-width="3" d="M0 251h900"/>
+ <g transform="translate(257 212)">
+  <use href="#car"/><use href="#car" x="67"/><use href="#car" x="134"/>
+  <path fill="#362f28" d="M201-4h29v9h28V0h-2v-6h12v6h-2v12l9 10h-74Z"/>
+  <path fill="#f1cd90" d="M206 1h7v8h-7zm11 0h7v8h-7z"/>
+  <circle cx="212" cy="21" r="6" fill="#352e27"/><circle cx="252" cy="20" r="7" fill="#352e27"/>
+  <path fill="#fff0cf" d="M263-9c-10-22-54 2-90-16-32-17-66-21-114-20 48-18 90-6 113-3 41 5 84 10 91 39Z" opacity=".82"/>
+ </g>
+ <path fill="#274944" d="M0 170q167 97 345 187l253 12L900 178v242H0Z"/>
+ <path fill="#163c3a" d="M0 263q158 17 394 157H0Zm900-29q-181 30-275 92L380 420h520Z"/>
+ <g fill="#20413e">
+  <use href="#pine" transform="translate(20 35) scale(2.5)"/><use href="#pine" transform="translate(74 98) scale(1.9)"/>
+  <use href="#pine" transform="translate(124 159) scale(1.6)"/><use href="#pine" transform="translate(162 139) scale(1.7)"/>
+  <use href="#pine" transform="translate(212 219) scale(1.1)"/><use href="#pine" transform="translate(251 242) scale(1.15)"/>
+  <use href="#pine" transform="translate(697 193) scale(1.4)"/><use href="#pine" transform="translate(742 171) scale(1.55)"/>
+  <use href="#pine" transform="translate(807 122) scale(1.75)"/><use href="#pine" transform="translate(859 64) scale(2.25)"/>
+ </g>
+ <g fill="#143432">
+  <use href="#pine" transform="translate(50 142) scale(2.2)"/><use href="#pine" transform="translate(115 153) scale(2.4)"/>
+  <use href="#pine" transform="translate(233 248) scale(1.6)"/><use href="#pine" transform="translate(310 269) scale(1.7)"/>
+  <use href="#pine" transform="translate(608 268) scale(1.5)"/><use href="#pine" transform="translate(773 164) scale(2.3)"/>
+  <use href="#pine" transform="translate(888 32) scale(3.6)"/>
+ </g>
+ <path transform="translate(0 24)" d="M445 84q12-1 19 9 6-14 17-16m6-18q9-1 15 6 4-10 13-12m13 33q8-1 12 5 4-8 10-10" stroke="#315953" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,12 +1,40 @@
 /* The album and its liner-note list share the page surface. */
-.music-object {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,1fr);gap:var(--space-6);align-items:center;}
+.music-object {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,1fr);gap:var(--space-6);align-items:start;}
 .record-object {position:relative;min-width:0;height:var(--playlist-stage-height);isolation:isolate;}
-.record-sleeve {position:absolute;top:var(--space-6);left:calc((100% - var(--playlist-cover-size))/2);width:var(--playlist-cover-size);height:var(--playlist-cover-size);padding:0;z-index:1;}
-.record-sleeve img {display:block;width:100%;height:100%;object-fit:contain;}
-.vinyl-pocket {position:absolute;top:var(--space-6);left:calc((100% - var(--playlist-cover-size))/2 + var(--playlist-disc-rest));width:var(--playlist-cover-size);height:var(--playlist-cover-size);overflow:clip;transition:left var(--duration-medium) var(--ease);z-index:0;}
-.vinyl-disc {display:block;width:100%;height:100%;max-width:none;animation:vinyl-spin var(--life-record-spin) linear infinite;animation-play-state:paused;}
-.music-object[data-expanded='true'] .vinyl-pocket,.music-object[data-playing='true'] .vinyl-pocket {left:calc((100% - var(--playlist-cover-size))/2 + var(--playlist-disc-open));}
+.record-deck {position:relative;top:var(--space-6);margin:auto;width:min(var(--disc-diameter),var(--playlist-cover-size));aspect-ratio:1;container-type:inline-size;}
+.record-sleeve,.disc-tray,.vinyl-pocket,.tonearm {position:absolute;inset:0;width:100%;height:100%;}
+.record-sleeve,.disc-tray {transform-origin:top left;transition:transform var(--duration-slow) var(--disc-ease);filter:var(--disc-lift);}
+.record-sleeve {z-index:1;user-select:none;}
+.record-sleeve img {transition:opacity var(--duration-medium) var(--ease);}
+.record-sleeve:has(.record-edition) img {opacity:0;}
+.record-sleeve img,.vinyl-disc img,.disc-grip,.vinyl-disc {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.record-edition {position:absolute;inset:3%;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:8%;background:var(--paper);color:var(--vinyl-ink);font-size:var(--record-type);font-weight:var(--weight-item);line-height:1.1;text-align:left;box-shadow:var(--paper-shadow);}
+.record-edition svg {width:100%;max-height:68%;fill:var(--press-color);}
+.record-edition b {font-size:var(--record-artist-type);letter-spacing:var(--tracking-heading);}
+.disc-tray {transform:translateX(var(--playlist-disc-rest));}
+.vinyl-pocket {display:block;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;border-radius:50%;-webkit-user-select:none;}
+.vinyl-pocket[data-dragging] {cursor:grabbing;}
+.disc-grip {transform:rotate(calc(var(--drag-distance,0)*var(--disc-grab)));transition:transform var(--duration-medium) var(--disc-ease);}
+.vinyl-pocket[data-dragging] .disc-grip {transition:none;}
+.vinyl-disc {position:relative;animation:vinyl-spin var(--life-record-spin) linear infinite;animation-play-state:paused;}
+.vinyl-label {display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;position:absolute;top:50%;left:50%;width:var(--label-size);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--press-color);color:var(--vinyl-ink);border-radius:50%;font-weight:var(--weight-heading);font-size:var(--label-type);line-height:1;letter-spacing:var(--tracking-meta);transition:background var(--duration-medium) var(--ease);}
+.vinyl-label::before,.vinyl-label::after {content:'';position:absolute;border-radius:50%;border:1px solid currentColor;inset:6%;opacity:var(--dim);}
+.vinyl-label::after {inset:46%;background:var(--vinyl-ink);border-color:var(--metal-light);opacity:1;}
+.vinyl-label b {font-size:var(--record-type);}
+.tonearm {overflow:visible;pointer-events:none;filter:var(--metal-shadow);z-index:2;}
+.arm-shaft {transform-origin:96% 16%;transition:transform var(--duration-slow) var(--ease);}
+.record-caption {position:absolute;top:calc(100% + var(--space-4));left:var(--caption-inset);right:0;font-size:var(--text-xs);color:var(--text-secondary);text-align:center;line-height:var(--leading-lead);text-wrap:balance;}
+.record-caption strong {color:var(--ink);display:block;font-size:var(--text-ui);margin-bottom:var(--space-1);}
+.tonearm,.record-caption {opacity:0;transition:opacity var(--duration-fast) var(--ease);}
+.music-object:is([data-expanded='true'],[data-playing='true']) .record-sleeve {transform:var(--open-sleeve);}
+.music-object:is([data-expanded='true'],[data-playing='true']) .disc-tray {transform:var(--open-record);}
+.music-object:is([data-expanded='true'],[data-playing='true']) :is(.tonearm,.record-caption) {opacity:1;transition-delay:var(--duration-fast);}
 .music-object[data-playing='true'] .vinyl-disc {animation-play-state:running;}
+.music-object[data-playing='true'] .arm-shaft {transform:rotate(calc(var(--needle-start) + var(--groove-progress,0)*var(--needle-sweep)));}
+@media(prefers-reduced-motion:no-preference) {
+ .record-edition {animation:change-print var(--duration-medium) var(--ease);}
+ @keyframes change-print {from {opacity:0;transform:translateX(var(--space-3)) rotate(var(--film-tilt));}}
+}
 .life-actor--music {left:var(--music-actor-left);bottom:var(--music-actor-bottom);width:var(--music-actor-width);height:var(--music-actor-height);z-index:3;}
 .playlist-drawer {position:relative;z-index:4;min-width:0;opacity:0;visibility:hidden;transform:translateX(calc(var(--space-5)*-1));transition:opacity var(--duration-medium) var(--ease),transform var(--duration-medium) var(--ease),visibility var(--duration-medium);}
 .music-object[data-expanded='true'] .playlist-drawer {opacity:1;visibility:visible;transform:none;}
@@ -57,6 +85,7 @@
  .life-chapter--music {grid-template-columns:minmax(0,1fr);}
  .music-object {display:block;width:100%;}
  .record-object {height:var(--playlist-mobile-stage);width:100%;}
+ .record-deck {top:var(--space-4);}
  .playlist-drawer {max-height:0;overflow:hidden;transform:translateY(calc(var(--space-3)*-1));}
  .music-object[data-expanded='true'] .playlist-drawer {max-height:1000px;overflow:visible;transform:none;}
  .playlist-header {margin-top:var(--space-5);}
@@ -72,5 +101,6 @@
 }
 @media(prefers-reduced-motion:reduce) {
  .vinyl-disc {animation:none;}
+ .disc-grip,.music-object[data-playing='true'] .arm-shaft {transform:none;}
  .playlist-drawer {transform:none;transition:none;}
 }

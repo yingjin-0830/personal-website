@@ -15,9 +15,6 @@
 "personalTravelIntro":["A place. A moment. A little souvenir.<br>Every magnet holds a story.", "一个地点，一个瞬间，一枚小小的纪念。<br>每一枚冰箱贴，都藏着一个故事。"],
 "travelTitle":["Places, <em>kept.</em>", "把走过的地方，<em>留下。</em>"],
 "viewTravel":["Explore the magnet collection", "打开冰箱贴收藏"],
-"topicContentNote":["Personal photographs, work and links will be added here.", "这里会慢慢补上我的照片、作品与链接。"],
-"chapterBeginning":["This chapter is just beginning.", "这个篇章，刚刚开始。"],
-"topicPhotos":["PHOTOS & NOTES", "照片与笔记"],
 "personalDetailsBack":["Back to my personal chapters", "返回生活篇章"],
 "topicKicker":["PERSONAL CHAPTER", "生活篇章"],
 "personalOverview":["BACK TO ALL MY SIDES", "返回我的不同面"],
@@ -240,18 +237,6 @@
     "THE LITTLE KEEPSAKE",
     "这枚小小的纪念"
   ],
-  "travelPhotos": [
-    "THE TRAVEL ALBUM",
-    "旅途相册"
-  ],
-  "travelPhotosSoon": [
-    "Photos, to be added.",
-    "旅行照片，待慢慢补齐。"
-  ],
-  "travelNote": [
-    "This space is reserved for my own travel photographs and stories.",
-    "这里留给我的旅行照片与亲身故事，之后慢慢补齐。"
-  ],
   "photoCreditIllustrative": [
     "Illustrative cover photo",
     "示意封面照片"
@@ -314,7 +299,7 @@
   ]
 };
  const words={
-"Household Income Analysis":"家庭收入分析","Vegetable Image Classification":"蔬菜图像分类","Horse Health Analysis":"马匹健康分析","Retail Financial Risk":"零售金融风险分析",
+"Household Income Analysis":"家庭收入分析","Vegetable Image Classification":"蔬菜图像分类","Horse Health Analysis":"马匹健康分析","Walmart Credit Card Risk":"沃尔玛联名卡风险",
 "Social media":"社交媒体",
 "Beijing":"北京","A little piece of Beijing, kept close.":"把北京的一小片记忆，留在身边。","Beijing, China":"北京，中国","A blue-roofed temple, warm red columns and a little gold border.":"蓝色殿顶、温暖的红柱，与一圈小小的金边。","North Carolina":"北卡罗来纳州","Another chapter, in Carolina blue.":"用一抹卡罗来纳蓝，收藏另一段篇章。","North Carolina, USA":"北卡罗来纳州，美国","A blue-and-cream keepsake, with hills, pines and a little open sky.":"蓝白色的纪念章，收下山丘、松树与一片开阔的天空。","San Diego":"圣地亚哥","A little sea air to take along.":"带上一点海风，再继续出发。","California, USA":"加利福尼亚州，美国","A harbor-blue badge, with a sailboat, sea and a warm setting sun.":"港湾蓝的徽章里，有帆船、海浪与温暖的落日。","San Francisco":"旧金山","A city, framed in red and blue.":"用红与蓝，框起一座城市。","A postcard-shaped keepsake with a red bridge and soft blue water.":"一张明信片形状的纪念，留下红色大桥与浅蓝色的海面。","Los Angeles":"洛杉矶","A little West Coast light.":"收藏一点西海岸的光。","A sunset-colored souvenir, with palms and a little golden star.":"落日色的纪念章，点缀棕榈与一颗小小的金星。","Still exploring":"仍在探索","The next chapter has not been written yet.":"下一段故事，还没有写下。","Somewhere, someday.":"某个地方，某一天。","Some places are still waiting to become memories.":"还有一些地方，正等待成为我的记忆。","Coffee":"咖啡","SMALL RITUALS":"日常的小仪式","Making a good cup, one detail at a time.":"一杯好咖啡，藏在每个小细节里。","Making coffee is one of the little things I enjoy.":"做咖啡，是我喜欢的日常小事之一。","The little ritual":"一杯的小仪式","A space for coffee-making, experiments and small discoveries.":"这里留给做咖啡的过程、尝试与小小发现。","What belongs here":"这个篇章会有什么","Coffee photographs, favorite tools and notes from the process.":"咖啡照片、喜欢的器具，以及制作过程中的笔记。","Cooking":"做饭","EVERYDAY CREATIVITY":"日常的创造力","Something good, made by hand.":"亲手做一点好吃的。","Cooking is another way I like to create.":"做饭，是我表达创造力的另一种方式。","In the kitchen":"在厨房里","A space for recipes, cooking experiments and everyday meals.":"这里留给食谱、做饭的尝试与日常餐食。","Dishes, ingredients and the little stories around the table.":"菜肴、食材，以及餐桌旁的小故事。","Movement":"运动","BODY & MIND":"身体与心情","Room to move, and a reason to begin.":"给身体一点空间，也给开始一个理由。","Fitness and movement are another part of my life.":"健身与运动，也是我生活的一部分。","In motion":"让身体动起来","A space for workouts, progress and the process of building a routine.":"这里留给训练、进步，以及慢慢建立习惯的过程。","Training notes, movement photographs and small milestones.":"训练笔记、运动照片，以及小小的里程碑。","Photography":"摄影","A WAY OF SEEING":"观看的方式","Paying attention to the ordinary.":"把目光，留给日常。","I like photography, and the different ways it lets me see.":"我喜欢摄影，也喜欢它带来的不同观看方式。","Through the lens":"透过镜头","A space for photographs, observations and visual stories.":"这里留给照片、观察与视觉故事。","Selected images, photo essays and the ideas behind the frame.":"精选影像、摄影小集，以及画面背后的想法。","Travel":"旅行","OUT IN THE WORLD":"去世界看看","Places, souvenirs and an unwritten chapter.":"地点、纪念，以及还没写下的下一站。","A collection of places, held in little keepsakes.":"把去过的地方，收进一枚枚小小的纪念。","Creating & sharing":"创作与分享","BEHIND THE POSTS":"内容的背后","Ideas, made and put into the world.":"把想法做好，再分享出去。","Creating content and running social media are also part of who I am.":"内容创作与社交媒体运营，也是我的一面。","From idea to post":"从想法到发布","A space for content ideas, images, edits and the choices behind what I share.":"这里留给内容想法、图像、剪辑，以及分享背后的选择。","Social accounts, selected posts and notes from making them.":"社交账号、精选内容，以及创作过程中的笔记。",
 "Sales, seen<br>clearly.":"让销售表现<br>一目了然。","Commerce,<br>in motion.":"让商业<br>向前。","From insight<br>to rollout.":"从洞察<br>到落地。","Data that<br>moves work.":"让数据<br>推动工作。","Behind the<br>household.":"家庭背后的<br>经济学。","MACHINE LEARNING / PYTHON":"机器学习 / PYTHON","A fresh<br>perspective.":"看见<br>新的可能。","COMPUTER VISION · CLASSIFICATION":"计算机视觉 · 图像分类","Teaching machines to see":"让机器学会看见","Better data.<br>Better care.":"更好的数据，<br>更好的照护。","RISK MANAGEMENT / PESTEL + ERM":"风险管理 / PESTEL + ERM","Retail risk,<br>in view.":"看清<br>零售风险。","FINANCIAL SERVICES · RISK INDICATORS":"金融服务 · 风险指标","A framework for better decisions":"为更好的决策建立框架","Connecting<br>the dots.":"连接知识，<br>拓展视野。","UIBE / JUN 2023":"对外经济贸易大学 / 2023年6月","A foundation<br>in economics.":"从经济学<br>打好基础。",
@@ -403,6 +388,33 @@
   "Built an ETL pipeline in SQL Server that processed more than 1.5 million records, eliminating approximately 10 hours of manual work per week.": "使用 SQL Server 搭建 ETL 流程，处理超过 1.5 百万条数据记录，每周减少约 10 小时的手工工作。",
   "Built more than 4 Tableau dashboards and led a team of 6 in presenting findings to project leadership.": "搭建 4 个以上 Tableau 看板，并带领 6 人团队向项目管理层汇报分析结果。",
   "Connected a repeatable data pipeline with dashboards and clear communication for decision-makers.": "将可复用的数据流程、可视化看板与清晰沟通结合，为决策者提供支持。",
+  "Matching": "匹配分析",
+  "Regression": "回归分析",
+  "Random forest": "随机森林",
+  "VGG16 misclassified 2 of 3,000 test images. What if that happened at checkout?": "3,000 张测试图片里，VGG16 认错了 2 张。如果错在自助收银台上呢？",
+  "Our team tested five models on 15 vegetable categories. VGG16 identified 2,998 images correctly, just two more than ResNet-18.": "我们比较了五个模型对 15 类蔬菜的识别表现。VGG16 正确识别了 2,998 张图片，只比 ResNet-18 多两张。",
+  "How we tested": "怎样测试",
+  "We resized each image to 224 × 224 pixels and normalized its color channels. We trained on 15,000 images, used 3,000 for validation and reserved another 3,000 for testing.": "我们把图片统一为 224 × 224 像素，对各颜色通道做归一化处理。15,000 张用于训练，3,000 张用于验证，另留 3,000 张做最终测试。",
+  "At the checkout": "如果用在自助收银台",
+  "A wrong label could change the price a shopper pays. We also considered how a checkout system might collect purchase histories and why stores should explain how they use that data and ask for consent.": "认错蔬菜可能让顾客多付钱。我们还讨论了自助结账系统可能收集哪些购买记录，以及门店该如何向顾客说明数据用途并征得同意。",
+  "How did a $2,432 income gap change when we compared similar households?": "两组家庭年收入相差 2,432 美元。只比较条件相近的家庭，差距会怎样变化？",
+  "We compared 753 households in the Mroz data for 1975. Average family income was $2,432 higher in households where the wife reported paid work than in those where she reported zero hours.": "我们比较了 Mroz 数据中 753 户家庭在 1975 年的收入。按妻子的带薪工时分组，有带薪工作的一组家庭年收入平均高出 2,432 美元。",
+  "How we matched households": "怎样匹配家庭",
+  "We grouped households by the wife’s age, metro area status and county unemployment rate. We kept groups with both work patterns, leaving 550 households, and compared the unweighted averages.": "我们按妻子年龄、是否居住在大都市区和所在县的失业率分组。只保留两种就业情况都出现的组，共 550 户，再比较两组的未加权平均收入。",
+  "Reading the gap": "如何理解收入差距",
+  "A separate regression adjusting for metro area status and local unemployment put the gap at $2,483. Other family income can influence the decision to work, so the gap alone cannot establish causation.": "另一项回归分析控制了是否居住在大都市区和当地失业率，估计差距为 2,483 美元。家庭其他收入也可能影响就业选择，仅凭收入差距无法确定因果关系。",
+  "What would we lose by changing “None” to “none” in 1,235 horse health records?": "清洗 1,235 条马匹健康记录时，把「None」改成「none」会丢失什么信息？",
+  "We used 1,235 horse health records to predict survival. In the abdominal distension field, a single capital letter distinguished a missing observation from a symptom recorded as absent.": "我们用 1,235 条马匹健康记录预测存活情况。在腹胀这一栏里，首字母的大小写区分了「没有记录」和「未发现症状」。",
+  "Preserving the distinction": "保留两种含义",
+  "We recoded “None” as “Unknown” and kept “none” as a valid observation. This preserved the distinction between a missing entry and an exam that found no distension.": "我们把「None」编码为「Unknown」，将小写的「none」保留为有效观察值。这样就能区分缺失的记录和检查后确认无腹胀的记录。",
+  "Interpreting the prediction": "怎样理解预测结果",
+  "Our random forest averaged 78.23% accuracy in 10-fold cross-validation. We also explored a limited treatment budget. Survival predictions alone cannot tell us which horses would benefit from treatment.": "随机森林在十折交叉验证中的平均准确率为 78.23%。我们也模拟了治疗预算有限的情景。仅凭存活预测，无法判断哪些马匹会从治疗中获益。",
+  "Why did a 99.83% on-time posting rate fall short for Walmart’s credit card?": "沃尔玛联名信用卡的交易按时入账率达到 99.83%，为什么仍未达标？",
+  "In 2023, we built a dashboard for a mock board review of Walmart’s credit card partnership with Capital One. In November 2022, 99.83% of transactions posted on time against a 99.90% target.": "在 2023 年的模拟董事会汇报中，我们用看板评估沃尔玛与 Capital One 的联名卡合作。2022 年 11 月，交易按时入账率为 99.83%，低于合同目标 99.90%。",
+  "What to watch": "关注哪些信号",
+  "We compared Walmart’s rewards with Amazon’s. To spot a possible loss of loyalty, we proposed tracking cardholder churn, acquisition costs and satisfaction alongside competitors’ market share.": "我们比较了沃尔玛与亚马逊的信用卡奖励方案。为了及早发现客户转向其他信用卡的迹象，我们建议同时跟踪持卡人流失率、获客成本、客户满意度和竞争对手的市场份额。",
+  "Our recommendation": "团队建议",
+  "We recommended working with Capital One to resolve delays and monitoring service targets. If problems persisted, Walmart could weigh changing issuers against the cost and disruption for cardholders.": "我们建议先与 Capital One 解决延迟问题，持续跟踪服务指标。若仍未改善，再评估更换发卡行的成本和对持卡人的影响。",
   "Behind the household": "家庭背后的经济学",
   "Econometric modeling": "计量经济建模",
   "ACADEMIC PROJECT / R": "学术项目 / R",
@@ -437,7 +449,7 @@
   "Examining risks in retail financial services.": "研究零售金融服务中的风险。",
   "PESTEL": "PESTEL",
   "ERM": "ERM",
-  "KRIs": "KRIs",
+  "Key risk indicators": "关键风险指标",
   "The scope": "研究范围",
   "Walmart’s store credit card partnership with Capital One.": "沃尔玛与 Capital One 的商店信用卡合作。",
   "The approach": "研究方法",
@@ -563,7 +575,7 @@
   "Press play": "按下播放键",
   "A melody can change the feeling of an ordinary moment. Sometimes, listening is enough.": "一段旋律，可以改变一个普通瞬间的心情。有时候，静静听着就很好。",
   "Notes to keep": "想留下的音符",
-  "A place for the songs, thoughts, and small moments I want to keep. More of my listening world will find its way here.": "这里留给喜欢的歌曲、想法，以及想收藏的小小瞬间。我的音乐世界，会慢慢补上。",
+  "A place for the songs, thoughts, and small moments I want to keep.": "这里留给喜欢的歌曲、想法，以及想收藏的小小瞬间。",
   "Travel": "旅行",
   "OUT IN THE WORLD": "去世界看看",
   "One more corner of the map.": "再解锁地图上的一个角落。",
@@ -610,10 +622,6 @@
     "Ying, in her {topic} world",
     "在{topic}世界里的 Ying"
   ],
-  "photoSoon": [
-    "A few moments, coming soon.",
-    "一些生活片段，慢慢补上。"
-  ],
   "personalTitle": [
     "A little world, <em>unfolding.</em>",
     "把我的小世界，<em>打开。</em>"
@@ -629,10 +637,6 @@
   "keepScrolling": [
     "KEEP SCROLLING",
     "继续向下滚动"
-  ],
-  "topicContentNote": [
-    "Personal photographs and notes will be added here.",
-    "这里会慢慢补上我的真实照片与生活笔记。"
   ]
 });
  const normalizeLocale=value=>value==='zh'?'zh':'en';

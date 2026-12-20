@@ -6,7 +6,7 @@
 .dialog-toolbar { position:sticky;top:0;z-index:2;background:var(--bg);display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); padding: var(--space-4) var(--space-6); }
 .dialog-toolbar .kicker { margin: 0; }
 .dialog-actions { display: flex; align-items: center; gap: var(--space-5); }
-.dialog-actions a, .dialog-actions button { display: inline-flex; align-items: center; min-height: var(--touch-target); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
+.dialog-actions a, .dialog-actions button { display: inline-flex; align-items: center; justify-content: center; min-width: var(--touch-target); min-height: var(--touch-target); font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
 .dialog-actions a:hover, .dialog-actions button:hover { color: var(--accent); }
 .dialog-content { padding: var(--dialog-padding); }
 .dialog-content h2 { font-size:var(--dialog-title);font-weight:var(--weight-item);max-width:var(--measure-compact);margin-bottom:var(--space-5); }

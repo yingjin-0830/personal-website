@@ -1,9 +1,8 @@
 import {PERSONAL_PHOTOS} from '../assets/personal-photos/foods-drinks/catalog.mjs?v=18.2-strawberry-bar';
-// Personal statements come from Ying; image studies and recipe cards are labelled samples.
+// Photography and the Oura project are based on materials supplied by Ying.
 export const words = (en, zh) => ({ en, zh });
 export const local = (value, language = 'en') => value && typeof value === 'object' && 'en' in value ? value[language === 'zh' ? 'zh' : 'en'] : value;
 export const SPOTIFY_PLAYLIST = 'https://open.spotify.com/playlist/2CTFMXgaDFbYEtfuEjBd1k';
-const asset = name => `assets/life-objects/${name}.webp`;
 function photoItem(id,photoId,overrides={}) {
  const photo=PERSONAL_PHOTOS[photoId];
  return {id,sourceId:photoId,title:photo.title,caption:photo.caption,image:photo.image,
@@ -20,13 +19,28 @@ export const COFFEE_ITEMS = [
  photoItem('pomelo-garden','P13',{ticketBrand:"Ying's Bar"}),
  photoItem('pineapple-breeze','P14',{ticketBrand:"Ying's Bar"})
 ];
+export const ROLLS=[words('Mountain & sea','山海'),words('City streets','街巷'),words('Light studies','光影')];
+const frame=(id,width,height,title,caption,place='')=>{
+ const src=`assets/personal-photos/field-notes/${id}`;
+ return {id,title,caption,width,height,place,image:src+'.webp',thumb:src+'-thumb.webp',sample:false};
+};
 export const PHOTO_ITEMS = [
- {id:'city-light',title:words('Afternoon light','午后的光'),image:asset('city-light'),caption:words('Light across a quiet street.','光落在安静的街道上。'),sample:true},
- {id:'coffee-light',title:words('A small ritual','一个小仪式'),image:asset('coffee-latte'),caption:words('Texture, light and the everyday.','质地、光线与日常。'),sample:true},
- {id:'slow-pour',title:words('A moment, held','留住一个瞬间'),image:asset('coffee-pourover'),caption:words('A study of glass and warm light.','玻璃与暖光的影像习作。'),sample:true},
- {id:'table',title:words('At the table','餐桌旁'),image:asset('beef-noodles'),caption:words('The details that make a meal.','一餐饭里的细节。'),sample:true},
- {id:'over-ice',title:words('Through the glass','透过玻璃'),image:asset('coffee-iced'),caption:words('Small shapes, a different perspective.','小小的形状，换一种视角。'),sample:true},
- {id:'collection',title:words('Places, collected','收集走过的地方'),image:'assets/magnet-board.jpeg',caption:words('My original magnet-board photograph.','我的原始冰箱贴收藏照片。'),sample:false}
+ frame('5296',1800,1200,words('Facing the sea','面朝大海'),words('Palm trees and two empty benches above the breaking waves.','棕榈树下，两排空长椅对着翻白的海浪。')),
+ frame('7182',1800,1350,words('At the waterline','湖畔花开'),words('Wildflowers, a still lake and a hillside disappearing into mist.','野花贴着湖面，山坡慢慢隐入雾里。')),
+ frame('8224',1350,1800,words('Across the blue','水天之间'),words('A white wall curves along the shore below a band of blue.','远岸把蓝色分成两半，白色矮墙绕过水边。')),
+ frame('7180',1350,1800,words('A silver edge','一弯碎银'),words('Sunlight catches the curve of a small beach. Sailboats wait offshore.','光沿着沙滩拐了个弯，帆船停在不远处。')),
+ frame('7094',1800,1350,words('Above the pines','松林之上'),words('Yellow flowers scatter across a meadow below the cloud line.','云压低了山脊，草甸上散落着黄色的花。')),
+ frame('0187',1800,1200,words('The other shore','水的那一边'),words('A small boat passes the houses under a canopy of evergreens.','常青树枝垂下来，一艘小船驶过对岸的房子。')),
+ frame('4908',1200,1800,words('One way','单行道'),words('New York · A row of traffic lights and one golden tree between the towers.','纽约 · 楼宇间，一排信号灯和一棵金黄的树。'),'newyork'),
+ frame('6272',1350,1800,words('Under the eaves','飞檐之下'),words('Birds cross the sky above a tower as traffic circles its base.','车流绕过城楼，几只鸟掠过檐角。')),
+ frame('0180',1200,1800,words('Seattle in daylight','日光里的西雅图'),words('Seattle · The Space Needle framed by soft green leaves.','西雅图 · 从虚焦的绿叶间望向太空针塔。'),'seattle'),
+ frame('3525',1269,1800,words('A street opens up','街的尽头'),words('Hanging lights lead the eye to a strip of mountains between two buildings.','沿着一串悬灯望过去，两栋楼之间露出一段山。')),
+ frame('8295',1350,1800,words('The last sun','余晖'),words('The path falls into shade while the building still holds the light.','路已经暗了，远处的楼还留着最后一点阳光。')),
+ frame('0041',1800,1200,words('Seattle after dusk','西雅图入夜'),words('Seattle · One red light above the Space Needle in a blue sky.','西雅图 · 蓝调时刻，太空针塔顶端亮起一盏红灯。'),'seattle'),
+ frame('4851',1350,1800,words('An extra bouquet','另一束花'),words('A bottle, a handful of flowers and their shadow on the wall.','一只玻璃瓶，一小束花，墙上又多了一束。')),
+ frame('1049',1800,1350,words('Long shadows','长影'),words('Afternoon shadows stretch across a path lined with autumn trees.','秋树夹道，影子横过小路。')),
+ frame('0839',1350,1800,words('Window seat','靠窗的位置'),words('The wing of a plane meets a thin line of light above the clouds.','舷窗外，机翼伸向云层上的一线微光。')),
+ frame('3805',1800,1350,words('A sliver of sky','暮色一线'),words('The last ribbon of sunset is framed by a dark roof.','屋顶下，天边只剩一线晚霞。'))
 ];
 export const DISHES = [
  photoItem('beef-noodles','P06'),
@@ -47,10 +61,10 @@ export const NOTEBOOK = [
 export const LIFE_CHAPTERS = [
  {id:'coffee',title:words('Coffee & Drinks','咖啡与饮品'),label:words('Small experiments','日常里的小实验'),lead:words('A little curiosity, in a glass.','把一点好奇，装进杯子里。'),text:words('Coffee, matcha, homemade cocktails, and a little café dream.','咖啡、抹茶、手作鸡尾酒，也保留着未来开一家小咖啡馆的愿望。')},
  {id:'photography',title:words('Photography','摄影'),label:words('A way of seeing','观看的方式'),lead:words('A little more attention to the ordinary.','多看一眼平凡的日常。'),text:words('Light, details, and the small things that catch my eye.','光、细节，以及那些让我停下目光的小事。')},
- {id:'travel',title:words('Travel','旅行'),label:words('Places, kept','留下走过的地方'),lead:words('Every place leaves a little something.','每个地方，都留下一点什么。'),text:words('Read ten thousand books, travel ten thousand miles. A small map of memories, one magnet at a time.','读万卷书，行万里路。用一枚枚冰箱贴，慢慢收集一张记忆地图。')},
+ {id:'travel',title:words('Travel','旅行'),label:words('Places, kept','留下走过的地方'),lead:words('Every place leaves a little something.','每一站，留一枚。'),text:words('Read ten thousand books, travel ten thousand miles. A small map of memories, one magnet at a time.','读万卷书，行万里路。用一枚枚冰箱贴，慢慢收集一张记忆地图。')},
  {id:'cooking',title:words('Cooking','料理'),label:words('Everyday creativity','日常创造力'),lead:words('A little creativity, served at home.','把一点创造力，端上餐桌。'),text:words('Working with ingredients and making something by hand is one way I unwind.','接触食材、亲手做一道料理，也是我放松的一种方式。')},
  {id:'music',title:words('Music','音乐'),label:words('A different rhythm','换一种节奏'),lead:words('A soundtrack for ordinary days.','给日常一点旋律。'),text:words('Some songs change the feeling of a moment. Here is a little of my listening world.','有些歌，能改变一个瞬间的感觉。这是我的一小片音乐世界。')},
- {id:'wellness',title:words('Wellness','身心健康'),label:words('Body, mind & curiosity','身心与好奇'),lead:words('Curious about nutrition. Guided by data.','关注营养，用数据探索健康。'),text:words('I analyse health data and am exploring the possibility of becoming a nutritionist.','我会做健康数据分析，也在探索未来成为营养师的可能。')}
+ {id:'wellness',title:words('Wellness','身心健康'),label:words('Body, mind & curiosity','身心与好奇'),lead:words('I built a private dashboard with Oura Ring and Muse to make sense of my mornings.','我把 Oura Ring 连上 AI 助手 Muse，做了一个读懂自己每天状态的私人看板。'),text:words('I’m curious about nutrition, and I’m still learning how to read my own data. Some mornings I want to ask how I feel before I look at a number.','我对营养感兴趣，也在慢慢学着读懂自己的数据。有些早晨，我想先问问自己的感受，再看分数。毕竟，健康不是一场每天都要考高分的考试。')}
 ];
 export function getLifeItem(kind,id,language='en') {
  const groups={coffee:COFFEE_ITEMS,photography:PHOTO_ITEMS,cooking:DISHES,wellness:NOTEBOOK};

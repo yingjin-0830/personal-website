@@ -2,6 +2,7 @@ import {renderWorkNavigation} from './work-navigation.mjs?v=16.5-visual-balance'
 import {renderDashboard} from './work-dashboard.mjs?v=20.2-refined-release';
 import {renderWorkPreview} from './work-preview.mjs?v=16.5-visual-balance';
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
+export const salesTitle=lang=>choose(lang,'Sales tracking dashboard','销售追踪看板');
 export const SAMPLE=Object.freeze({
  route:'#work/projects/sales-tracking',
  demo:'https://yingjin-0830.github.io/sales-tracking-dashboard-sample/',
@@ -16,11 +17,32 @@ function screenshot(lang,kind){
 export function renderWorkCase(lang='en'){
  const c=(en,zh)=>choose(lang,en,zh);
  return `<article class="work-case">${renderWorkNavigation(lang,'projects')}
- <header class="case-introduction"><div><p class="kicker">SUNLIGHT · ${c('MARKETING ANALYST','市场分析师')}</p><h1 class="case-title" tabindex="-1">${c('Sales tracking','销售追踪系统')}<span class="accent-period">.</span></h1></div><div class="case-intro-aside"><p class="case-lead">${c('I rebuilt shared sales tracking for 6 projects and nearly 1,000 units.','我重建了覆盖 6 个项目、近 1,000 套房源的共享销售追踪系统。')}</p><p class="case-methods">${c('Shared statuses · Formula-driven rollups · Claude & Gemini','统一状态 · 公式汇总 · Claude 与 Gemini')}</p><p class="case-demo-label">${c('Interactive sample · Illustrative data','可交互示例 · 演示数据')}</p><a class="text-link case-repository" href="${SAMPLE.repository}" target="_blank" rel="noopener noreferrer" aria-label="${c('Read the full sales-tracking project on GitHub','在 GitHub 查看销售追踪项目完整详情')}">GitHub</a></div></header>
+ <header class="case-introduction">
+  <div>
+   <p class="kicker">SUNLIGHT · ${c('MARKETING ANALYST','市场分析师')}</p>
+   <h1 class="case-title" tabindex="-1">${salesTitle(lang)}<span aria-hidden="true" class="accent-period">.</span></h1>
+  </div>
+  <div class="case-intro-aside">
+   <p class="case-lead">${c('I standardized sales tracking for six developments and nearly 1,000 units. I kept sent contracts separate from signed deals so teams could compare projects using the same definition.','我统一了 6 个楼盘、近 1,000 套房源的销售统计口径。合同发出后单独列示，签署后才计入已签约，这样各项目能按同一标准比较。')}</p>
+   <p class="case-methods">${c('Claude and Gemini helped standardize the data and build the dashboard. Google Sheets formulas roll up unit counts and sales values.','Claude 和 Gemini 协助整理数据、统一格式并搭建看板。Google Sheets 公式负责汇总房源套数和销售金额。')}</p>
+   <div class="case-meta"><p class="case-demo-label">${c('Interactive sample · Illustrative data','可交互示例 · 演示数据')}</p><a class="text-link case-repository" href="${SAMPLE.repository}" target="_blank" rel="noopener noreferrer" aria-label="${c('Read the full sales-tracking project on GitHub','在 GitHub 查看销售追踪项目完整详情')}">GitHub</a></div>
+  </div>
+ </header>
  ${renderDashboard(lang)}
  <div class="case-supporting">
- <details class="case-more"><summary>${c('My contribution','我的工作')}</summary><div class="case-detail-body"><div><p class="kicker">${c('ORIGINAL WORK','实际工作')}</p><h2>${c('One structure across six projects.','六个项目，一套数据结构。')}</h2><p>${c('Rebuilt Google Sheets sales tracking across 6 projects and nearly 1,000 units, with shared statuses and formula-driven rollups.','重建覆盖 6 个项目、近 1,000 套房源的 Google Sheets 销售追踪系统，统一销售状态，并用公式驱动汇总。')}</p></div><div><p class="kicker">${c('AI IN THE WORKFLOW','AI 如何参与')}</p><h2>${c('From definitions to a working tool.','从业务定义，到可用工具。')}</h2><p>${c('Claude and Gemini assisted with standardization and dashboard implementation. Business definitions, source data and validation remained part of the work.','Claude 和 Gemini 辅助数据标准化与仪表盘实施，同时明确业务口径、整理源数据并检查汇总结果。')}</p></div></div></details>
- <details class="case-more"><summary>${c('How the numbers work','数字如何计算')}</summary><div class="case-detail-body"><div><h2>${c('One row per unit.','每套房源，一条记录。')}</h2><p>${c('Unit records feed project and portfolio totals. The original Sheets workflow uses COUNTIF and SUMIFS; this native sample recomputes from the same illustrative CSV rows.','房源明细汇总为单项目与项目组合视图。原始 Sheets 流程使用 COUNTIF 和 SUMIFS；此页面直接从同一组演示 CSV 明细重新计算。')}</p></div><div><h2>${c('Signed has a clear definition.','已签约，有明确口径。')}</h2><p>${c('Signed includes Executed Contract, Confirmed to Close and Closed. Contract Out remains separate because sending a contract is not the same as signing it.','已签约包括合同已签署、已确认交割和已交割。合同已发出单独列示，因为发出合同还不等于完成签署。')}</p><p class="sample-disclosure">${c('Illustrative data: project names, unit records, prices and dates are generated for demonstration. These sample totals are not résumé outcomes.','演示数据：项目名、房源明细、价格和日期均为演示生成；示例数字并非简历业绩。')}</p></div></div></details>
+ <details class="case-more"><summary>${c('My contribution','我的工作')}</summary><div class="case-detail-body">
+  <div><p class="kicker">${c('ORIGINAL WORK','实际工作')}</p><h2>${c('One structure across six projects.','六个项目，一套数据结构。')}</h2>
+   <p>${c('I defined the deal stages each team would use in Google Sheets. A unit with a contract out for signature stays in the pipeline until the contract is signed.','我在 Google Sheets 里统一了各团队使用的销售阶段。合同发出后，房源仍列在跟进中，签署后才转入已签约。')}</p></div>
+  <div><p class="kicker">${c('WEB DEMO','网页演示')}</p><h2>${c('The same rules with sample data.','用演示数据复现计算规则。')}</h2>
+   <p>${c('The original spreadsheet uses COUNTIF and SUMIFS to count units and add up sales values. This page runs those calculations in the browser using fictional unit records.','实际工作表用 COUNTIF 统计套数，用 SUMIFS 汇总销售金额。这个网页使用虚构的房源明细，在浏览器中按相同口径计算。')}</p></div>
+ </div></details>
+ <details class="case-more"><summary>${c('How the numbers work','数字如何计算')}</summary><div class="case-detail-body">
+  <div><h2>${c('One row per unit.','每套房源，一条记录。')}</h2>
+   <p>${c('Each unit contributes to one status in its project. Signed units include Executed Contract, Confirmed to Close and Closed. Contract Out stays separate.','每套房源在所属项目中只对应一个状态。已签约包括合同已签署、已确认交割和已交割。合同已发出单独列示。')}</p></div>
+  <div><h2>${c('Check the sample total.','核对演示数据。')}</h2>
+   <p>${c('In the sample, The Alder has 56 closed units, 2 confirmed to close and 7 with executed contracts. That adds up to 65 signed units. The 3 contracts still out for signature stay separate.','以演示项目 The Alder 为例，56 套已交割、2 套已确认交割、7 套已签署合同，合计 65 套已签约。另有 3 套合同已发出，单独列示。')}</p>
+   <p class="sample-disclosure">${c('Project names, units, prices and dates are fictional. All figures here are for demonstration only.','项目名、房源、价格和日期均为虚构，数字仅供演示。')}</p></div>
+ </div></details>
  <details class="case-more"><summary>${c('Original sample views','原始演示视图')}</summary><div class="case-original-views">${screenshot(lang,'portfolio')}${screenshot(lang,'project')}</div></details>
  </div>
  <footer class="case-end"><a class="text-link" href="#work/projects">${c('All projects','返回项目')}</a><a class="text-link" href="${SAMPLE.repository}" target="_blank" rel="noopener noreferrer">GitHub</a></footer>

@@ -27,10 +27,35 @@ test('eight touching sectors cover the complete 186° to −6° bowl, meeting at
   assert.ok(ARC.outer > ARC.inner && ARC.inner > 0);
 });
 
+test('the phone arc keeps eight upright portraits along the left, Work above Life', async () => {
+  const { PHONE_ARC: arc, tileGeometry } = await model;
+  const tiles=Array.from({length:8},(_,i)=>tileGeometry(i,arc));
+  assert.equal(tiles[0].start,276);
+  assert.equal(tiles[3].end,180);
+  assert.equal(tiles[7].end,84);
+  for (const [i,tile] of tiles.entries()) {
+    const [x,y]=tile.center;
+    const [left,top,width,height]=arc.portraits[i];
+    assert.ok(x<arc.cx);
+    assert.ok(left>=0 && left+width<=700 && top>=0 && top+height<=1360);
+    const dx=left+width/2-arc.cx, dy=top+height/2-arc.cy;
+    const angle=(Math.atan2(dy,dx)*180/Math.PI+360)%360;
+    assert.ok(angle>tile.end && angle<tile.start,'Each portrait tap area is centered in its own sector');
+    assert.ok(Math.hypot(dx,dy)>arc.inner && Math.hypot(dx,dy)<arc.outer);
+    assert.equal(tile.side,y<arc.cy?'pro':'per');
+    assert.ok(tile.box.x>=0 && tile.box.x+tile.box.width<=700);
+    assert.ok(tile.box.y>=0 && tile.box.y+tile.box.height<=1360);
+    if(i){
+      assert.equal(tiles[i-1].end,tile.start);
+      assert.ok(tiles[i-1].center[1]<y);
+    }
+  }
+});
+
 test('sector bounds contain their curved edges and every background canvas covers its clip', async () => {
-  const { ARC, tileGeometry } = await model;
-  for (let i = 0; i < 8; i++) {
-    const { start, end, box, image, center } = tileGeometry(i);
+  const { ARC: desktop, PHONE_ARC, tileGeometry } = await model;
+  for (const ARC of [desktop,PHONE_ARC]) for (let i = 0; i < 8; i++) {
+    const { start, end, box, image, center } = tileGeometry(i,ARC);
     near(image.width / image.height, 2 / 3, `Tile ${i} approved scene and cutout canvas ratio`);
     assert.ok(Number.isFinite(image.x) && Number.isFinite(image.y));
     near(center[0], ARC.cx + (ARC.outer + ARC.inner) / 2 * Math.cos((start + end) / 2 * Math.PI / 180), 'Dock center x');
@@ -169,7 +194,21 @@ test('Home side headings are real overview links and phone navigation exposes al
   const nav=html.match(/<div class="home-chapters">([\s\S]*?)<\/div>/)?.[1];assert.ok(nav);
   assert.equal((nav.match(/data-home-chapter=/g)||[]).length,8);
   for(const tile of HOME_TILES){assert.ok(nav.includes(`href="${tile.href}"`));assert.ok(nav.includes(lang==='zh'?tile.zh:tile.title));}
-  assert.match(html,lang==='zh'?/AI 应用 · 数据分析 · 商业思考/:/Applied AI · Analytics · Business/);
+  assert.match(html.replace(/<[^>]+>/g,''),lang==='zh'?/我把销售数据做成团队用得上的工具。/:/I turn sales data into tools teams use\./);
+  const education=HOME_TILES.find(tile=>tile.name==='education');
+  assert.equal(lang==='zh'?education.subtitleZh:education.subtitle,'Duke Fuqua · MQM');
+ }
+});
+
+test('the cover identifies Ying and reuses the resume dialog without adding a second inner-page header link',async()=>{
+ const {renderHome}=await moduleAt('home.js');
+ const {renderHeader}=await moduleAt('components/site-chrome.js');
+ for(const lang of ['en','zh']){
+  assert.match(renderHome(lang),lang==='zh'?/市场分析师 · 纽约/:/Marketing Analyst · New York/);
+  const header=renderHeader(lang,true);
+  assert.match(header,/href="assets\/docs\/Ying-Jin-Resume.pdf" data-resume/);
+  assert.match(header,lang==='zh'?/>简历</:/>Resume</);
+  assert.doesNotMatch(renderHeader(lang,false),/data-resume/);
  }
 });
 

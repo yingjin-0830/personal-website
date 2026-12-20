@@ -19,6 +19,21 @@ test('Projects result preview is static, readable without loading and links to t
  }
 });
 
+test('the credential is separate from degrees, dated from the certificate and verifiable in both languages',async()=>{
+ global.window=contentWindow();
+ const {renderWork}=await moduleAt('components/work.js');
+ for(const lang of ['en','zh']){
+  const view=renderWork(lang,'','education');
+  assert.ok(view.indexOf('id="google-ai"')>view.indexOf('id="uibe"'));
+  assert.match(view,/Google AI Professional Certificate/);
+  assert.match(view,/datetime="2026-05-10"/);
+  assert.ok(view.includes('https://coursera.org/verify/professional-cert/YYZTL5URW1IU'));
+  assert.match(view,lang==='en'?/7 courses/:/7 门课程/);
+  assert.doesNotMatch(view,/<p class="school-description">University of International Business and Economics<\/p>/);
+  assert.ok(fs.existsSync(path.join(__dirname,'../assets/docs/google-ai-certificate.png')));
+ }
+});
+
 test('the sales-tracking case has its own route and malformed case paths stay on the Work overview',async()=>{
  const {parseRoute,routeKey}=await routes;
  const expected={page:'work',anchor:'',collection:false,project:'sales-tracking'};
@@ -85,6 +100,20 @@ test('the approved Work overview presents the original matched scene and four un
   for(const image of pair){assert.match(image[0],/width="1024"/);assert.match(image[0],/height="1536"/);}
   for(const section of ['skills','experience','projects','education'])assert.match(html,new RegExp(`href="#work/${section}"`));
   assert.match(html,/data-resume/);assert.doesNotMatch(html,/<span class="kicker">0[1-4]<\/span>|qa\//);
+ }
+});
+
+test('the overview features real scope and direct demo and resume actions before the chapter links',async()=>{
+ global.window=contentWindow();
+ const {renderWork}=await moduleAt('components/work.js');
+ for(const lang of ['en','zh']){
+  const html=renderWork(lang).split('</nav>').at(-1);
+  assert.match(html,lang==='zh'?/纽约.*市场分析师/:/marketing analyst in New York/i);
+  assert.match(html,/Sunlight Development/);
+  assert.match(html,/6[\s\S]+1,000/);
+  assert.match(html,lang==='zh'?/查看销售看板/:/Explore the dashboard/);
+  assert.match(html,/href="#work\/projects\/sales-tracking"[\s\S]+data-resume[\s\S]+class="work-entry-grid"/);
+  assert.doesNotMatch(html,/983|678\.4M|data-dashboard|<iframe/);
  }
 });
 
@@ -169,9 +198,49 @@ test('sample context precedes the illustrative totals and personal contribution 
   const preview=renderWorkPreview(lang);
   assert.match(preview.split('<dl')[0],lang==='zh'?/演示数据/:/DEMO/);
   const intro=renderWorkCase(lang).split('</header>')[0];
-  assert.match(intro,lang==='zh'?/我重建了/:/I rebuilt/);
-  assert.match(intro,/6/);assert.match(intro,/1,000/);
+  assert.match(intro,lang==='zh'?/我统一了 6 个楼盘/:/I standardized sales tracking for six developments/);
+  assert.match(intro,/1,000/);
+  assert.match(intro,lang==='zh'?/合同发出后单独列示，签署后才计入已签约/:/I kept sent contracts separate from signed deals/);
+  assert.match(intro,lang==='zh'?/Google Sheets 公式负责汇总/:/Google Sheets formulas roll up unit counts and sales values/);
   assert.match(intro,lang==='zh'?/演示数据/:/Illustrative data/);
   assert.match(intro,/Claude/);assert.match(intro,/Gemini/);
+ }
+});
+
+test('Projects follows the sales case with the shared Muse prototype before the academic studies', async()=>{
+ global.window=contentWindow();
+ const {renderWork}=await moduleAt('components/work.js');
+ const {renderWorkCase}=await moduleAt('components/work-case.mjs');
+ const {renderLifeDetail}=await moduleAt('components/life.js');
+ for(const lang of ['en','zh']){
+  const title=lang==='zh'?'销售追踪看板':'Sales tracking dashboard';
+  const projects=renderWork(lang,'','projects');
+  for(const page of [renderWork(lang),projects,renderWorkCase(lang)])assert.ok(page.includes(title));
+  const muse=projects.indexOf('data-life-object="wellness:muse"');
+  assert.ok(projects.indexOf(title)<muse && muse<projects.indexOf('data-project="vision"'));
+  assert.match(projects,lang==='zh'?/个人原型 · 演示数据/:/Personal prototype · Sample data/);
+  assert.match(projects,lang==='zh'?/如果缺了一天记录呢/:/What happens when a day is missing/);
+  assert.match(projects,/class="muse-chart"[^>]+(missing|缺失)/);
+  assert.match(renderWork(lang,'','education'),/Duke Fuqua · MQM/);
+  const work=renderLifeDetail('wellness','muse',lang,'work');
+  const life=renderLifeDetail('wellness','muse',lang);
+  assert.match(work,/data-muse-tab="2" aria-pressed="true"/);
+  assert.match(work,/data-range="14" aria-pressed="true"/);
+  assert.match(work,/data-gap/);
+  assert.match(life,/data-muse-tab="0" aria-pressed="true"/);
+  assert.match(life,lang==='zh'?/戴了半年/:/Six months into wearing/);
+ }
+});
+
+test('The Alder example agrees with the dashboard sample records',async()=>{
+ const {summarizeUnits}=await moduleAt('components/work-dashboard-model.mjs');
+ const {renderWorkCase}=await moduleAt('components/work-case.mjs');
+ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/work-sample/sample-data.json'),'utf8'));
+ const summary=summarizeUnits(data,{project:'the_alder'});
+ const counts=Object.fromEntries(summary.groups[0].slices.map(s=>[s.key,s.units]));
+ const expected=[counts.closed,counts.confirmed,counts.executed,summary.signedUnits,counts.out];
+ for(const lang of ['en','zh']){
+  const paragraph=renderWorkCase(lang).split('The Alder ').at(-1).split('</p>')[0];
+  assert.deepEqual(paragraph.match(/\d+/g).map(Number),expected);
  }
 });

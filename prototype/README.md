@@ -28,11 +28,21 @@ Pointer/focus interactions activate a half, dim the opposite half and show a com
 
 ## Work and Life
 
-`components/work.js` presents four sourced roles with concise result-focused bullets, four academic projects, three skill groups and both degrees. Dates/metrics come from the existing résumé/LinkedIn content. Keep Deloitte’s retention result qualified as estimated and distinguish Kuaishou’s two GMV-growth contexts.
+A cover transition carries the selected illustration into the page. Each chapter has its own line drawing, movement and particle path in the active palette. Photography loads five existing local thumbnails on entry. The chart marks are decorative and separate from dashboard data. Section changes use a shorter version and keep the section navigation available. The timing tokens live in `tokens.css`, the geometry in `components/particle-fields.mjs`, and the ink drawings in `components/chapter-print.mjs`. Direct links, scrolling and open dialogs stay immediate. Keyboard, pointer and wheel input can interrupt the motion. Reduced motion skips the particle and film animations. Use `?pace=study#home` for a slower preview.
 
-`components/life.js` presents six blocks: Wellness, Cooking, Travel, Coffee, Music and Photography. Reading has been removed from navigation, content and allowed anchors; old Reading links open Life without an anchor. The existing six narratives are retained. Scene/cut pairs preserve a consistent fashion-illustration identity. No personal photographs, listening records, recipes, fitness results or credentials should be invented.
+Projects opens with the sales dashboard and Oura × Muse. Walmart leads the four academic team projects in both languages.
 
-Travel still opens the approved walnut frame with eleven individual destination magnets and one exploring state. `magnet-art.js` retains the original artwork; the surrounding collection UI and destination dialogs adopt the global typography/palette. The footer preserves `ying.jin0830@gmail.com`, Resume, GitHub and LinkedIn. Resume opens the rendered preview of the exact supplied PDF, with a top-right download; regenerate the preview if the source PDF changes.
+`components/work.js` presents four sourced roles with concise result-focused bullets, four academic projects, three skill groups and both degrees. Employment details come from the résumé and LinkedIn. The four interactive academic projects use the team materials and aggregate checks documented in [the course project notes](../docs/implementation/academic-studies.md). Keep Deloitte’s retention result qualified as estimated and distinguish Kuaishou’s two GMV-growth contexts.
+
+Life presents Coffee, Photography, Travel, Cooking, Music and Wellness. The 16 photographs supplied by Ying on December 19 are grouped in three rolls. The travel album references 14 of them, including a Seattle daylight and evening pairing. Swipe the contact sheet or use its arrows to change rolls. Opening a frame shows the entire photograph at its original aspect ratio. Left and right keys also work within the sheet and viewer.
+
+The original Health through data note sits alongside an interactive Oura × Muse case study. The case uses fictional readings and locally scripted summaries. It has no Oura credentials, personal screenshots, live Muse request or persistent journal. The 14-day view demonstrates a missing night as a gap omitted from the averages.
+
+In Music, open the sleeve, drag the disc horizontally or use the arrow keys. Track selection is quiet while paused. The rotating record and moving needle respond to Spotify playback events. The alternate prints are original playlist artwork. The theme control uses a circular view transition and preserves the current page. Reduced motion skips the animation.
+
+Travel opens the walnut frame with eleven individual destination magnets. The stamp book uses the same visit order stored on this browser under `ying-travel-magnets-v1`. Reopening a destination keeps its number. All eleven stamps unlock a postcard with the first and last stops on its reverse. With storage blocked, the collection lasts until the page reloads.
+
+`magnet-art.js` retains the original artwork. The footer preserves `ying.jin0830@gmail.com`, Resume, GitHub and LinkedIn. Resume opens the rendered preview of the exact supplied PDF, with a top-right download; regenerate the preview if the source PDF changes.
 
 ## Fonts and illustrations
 

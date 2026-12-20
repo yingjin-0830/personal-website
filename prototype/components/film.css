@@ -1,0 +1,78 @@
+.film-toolbar,.film-footer {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--space-2);}
+.film-toolbar {margin-bottom:var(--space-3);}
+.film-toolbar .film-label {padding-bottom:0;letter-spacing:var(--tracking-meta);}
+.film-toolbar .object-arrow {border-color:var(--film-muted);color:var(--film-ink);}
+.film-toolbar .object-arrow:hover {color:var(--film-ink);border-color:currentColor;}
+.film-gate, .contact-grid, .film-print {touch-action:pan-y pinch-zoom;user-select:none;}
+.contact-frame {touch-action:pan-y pinch-zoom;}
+.contact-frame img,.frame-number {pointer-events:none;}
+.contact-frame:focus-visible {outline-offset:calc(-1*var(--space-1));}
+.contact-frame[data-life-object='photography:8295'] img {object-position:center bottom;}
+/* The last roll has four frames. Keep the gate still when its layout changes. */
+.film-gate .contact-grid {aspect-ratio:3/2;grid-template-rows:repeat(2,minmax(0,1fr));}
+.film-gate .contact-frame {aspect-ratio:auto;min-height:0;}
+.contact-grid:has(> :last-child:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr));}
+#detail[data-kind='life']:has(.film-viewer) {--dialog-card-max:var(--film-viewer);}
+#detail:has(.film-viewer) .dialog-content {padding-top:0;}
+.film-print {height:var(--film-preview);margin:0;display:grid;place-items:center;}
+.film-print img {display:block;min-height:0;width:100%;height:var(--film-preview);object-fit:contain;}
+.film-footer {margin-top:var(--space-4);}
+.film-footer small,.souvenir-photos figcaption {font-size:var(--text-xs);color:var(--muted);font-variant-numeric:tabular-nums;}
+.film-viewer h2 {font-size:var(--item-title);margin:0;}
+.film-viewer p {margin:var(--space-2) 0 0;font-size:var(--text-ui);}
+.life-copy .travel-album {display:flex;gap:var(--space-4);min-height:var(--space-8);align-items:center;margin-block:var(--space-2);}
+.travel-album > span {display:flex;padding-left:var(--space-3);}
+.travel-album img {display:block;width:var(--film-thumb);height:var(--touch-target);object-fit:cover;border:2px solid var(--paper);margin-left:calc(var(--space-3)*-1);box-shadow:var(--paper-shadow);transition:transform var(--duration-medium) var(--ease);}
+.travel-album img:first-child {transform:rotate(calc(-1*var(--film-tilt)));}
+.travel-album img:last-child {transform:rotate(var(--film-tilt));}
+.travel-album:is(:hover,:focus-visible) img:first-child {transform:translateX(calc(-1*var(--space-1))) rotate(calc(-2*var(--film-tilt)));}
+.travel-album:is(:hover,:focus-visible) img:last-child {transform:translateX(var(--space-1)) rotate(calc(2*var(--film-tilt)));}
+.souvenir-photos {display:flex;gap:var(--space-3);grid-column:1/-1;align-items:flex-end;justify-content:center;}
+.souvenir-photos figure {margin:0;min-width:0;}
+.souvenir-photos img {display:block;max-width:100%;max-height:var(--film-photo-height);width:auto;height:auto;}
+.souvenir-photos figcaption {margin-top:var(--space-1);}
+/* The dark margins travel with the contact sheet. The sprockets keep pace. */
+.film-gate {position:relative;isolation:isolate;overflow:hidden;padding-block:var(--film-edge);}
+.film-gate::before,.film-gate::after {
+ content:"";position:absolute;left:0;right:0;height:var(--film-hole);z-index:1;
+ background:repeating-linear-gradient(90deg,var(--film-muted) 0 var(--space-2),transparent var(--space-2) var(--film-pitch));
+ opacity:var(--film-perforation-opacity);pointer-events:none;
+}
+.film-gate::before {top:0;}
+.film-gate::after {bottom:0;}
+.film-gate .contact-grid[inert] {position:absolute;inset:var(--film-edge) 0;pointer-events:none;}
+.film-gate[data-turn='next'] {--film-direction:1;}
+.film-gate[data-turn='previous'] {--film-direction:-1;}
+.film-gate [inert] .contact-frame {pointer-events:none;}
+.film-print {isolation:isolate;position:relative;overflow:hidden;}
+.film-print img[aria-hidden] {position:absolute;inset:0;pointer-events:none;}
+/* Swap the image axes while keeping the frame and its overlays in place. */
+.place-photo {display:block;}
+.place-photo:has([data-turn-left]) {width:calc(var(--film-photo-height) * 2 / 3);max-width:100%;aspect-ratio:2/3;}
+:is(.film-print,.contact-frame,.place-photo):has(> [data-turn-left]) {position:relative;container-type:size;overflow:hidden;}
+:is(.film-print,.contact-frame,.place-photo) > img[data-turn-left] {
+ position:absolute;inset:50% auto auto 50%;translate:-50% -50%;rotate:-90deg;
+ width:100cqh;height:100cqw;max-width:none;max-height:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+ .film-gate[data-turn] .contact-grid {animation:feed-in var(--film-time) var(--film-ease) both;}
+ .film-gate[data-turn] .contact-grid[inert] {animation-name:feed-out;}
+ .film-gate[data-turn]::before,.film-gate[data-turn]::after {animation:feed-track var(--film-time) var(--film-ease);}
+ .film-print img:not([aria-hidden]) {animation:develop-print var(--duration-medium) var(--ease) both;}
+ .film-print img[aria-hidden] {animation:lift-print var(--duration-fast) var(--ease) both;}
+ @keyframes feed-in {from {transform:translateX(calc((100% + var(--space-2)) * var(--film-direction)));}}
+ @keyframes feed-out {to {transform:translateX(calc((-100% - var(--space-2)) * var(--film-direction)));}}
+ @keyframes feed-track {to {background-position:calc(-5 * var(--film-pitch) * var(--film-direction)) 0;}}
+ @keyframes develop-print {from {opacity:0;filter:var(--film-exposure);} to {opacity:1;filter:none;}}
+ @keyframes lift-print {to {opacity:0;}}
+}
+@media(max-width:700px) {
+ .film-toolbar {gap:var(--space-1);}
+ .film-gate .contact-grid {aspect-ratio:2/3;grid-template-rows:repeat(3,minmax(0,1fr));}
+ .film-gate .contact-grid:has(> :last-child:nth-child(4)) {grid-template-rows:repeat(2,minmax(0,1fr));}
+ .film-toolbar .film-label {letter-spacing:var(--tracking-heading);}
+ .film-label-bottom {max-width:calc(100% - var(--space-8));}
+ .souvenir-photos {flex-direction:column;align-items:center;}
+ .film-viewer h2 {font-size:var(--text-md);}
+ #detail:has(.film-viewer) .dialog-content {padding-inline:var(--space-3);}
+}

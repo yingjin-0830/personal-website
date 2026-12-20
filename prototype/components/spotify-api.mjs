@@ -21,10 +21,12 @@ export function createSpotifyApiLoader(host,schedule=setTimeout,cancel=clearTime
 }
 // Commit the entity only after the whole command succeeds; never play an old
 // entity after a failed load. The caller owns the recovery UI and controller.
-export function requestSpotifyPlayback(controller,{loadedId,id,replay=false}){
+export function requestSpotifyPlayback(controller,{loadedId,id,replay=false,cueOnly=false}){
  try{
   if(loadedId!==id){controller.pause();controller.loadEntity(`https://open.spotify.com/track/${id}?theme=0`);}
-  if(replay&&typeof controller.restart==='function')controller.restart();else controller.play();
+  if(!cueOnly){
+    if(replay&&typeof controller.restart==='function')controller.restart();else controller.play();
+  }
   return {ok:true,loadedId:id};
  }catch{return {ok:false,loadedId};}
 }

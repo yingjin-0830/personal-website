@@ -14,6 +14,19 @@ test('the glass navigation keeps five real links and exactly one current destina
   assert.match(html,/class="section-nav-indicator" aria-hidden="true"/);
  }
 });
+test('both chapter bars provide localized overflow controls without extra links',async()=>{
+ const {renderWorkNavigation}=await nav();
+ const {renderLifeNavigation}=await import(pathToFileURL(path.join(__dirname,'../components/life-navigation.mjs')).href);
+ for(const render of [renderWorkNavigation,renderLifeNavigation]){
+  for(const lang of ['en','zh']){
+   const html=render(lang);
+   assert.equal((html.match(/class="section-step"/g)||[]).length,2);
+   assert.match(html,lang==='zh'?/向右浏览章节/:/Show more sections/);
+   assert.match(html,lang==='zh'?/向左浏览章节/:/Show earlier sections/);
+  }
+ }
+});
+
 test('indicator geometry remains correct when the track moves or scrolls',async()=>{
  const {indicatorGeometry}=await nav();
  assert.deepEqual(indicatorGeometry({left:120},{left:350,width:97}),{left:230,width:97});

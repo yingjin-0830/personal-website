@@ -1,6 +1,7 @@
-import {DISHES,local} from './life-content.mjs?v=18.2-strawberry-bar';
-import {carouselState,createReceiptDrag} from './life-model.mjs?v=16.5-visual-balance';
-import {mountMusic} from './music.mjs?v=16.5-visual-balance';
+import {mountFilm} from './film.mjs?v=22.4-postmarks';
+import {DISHES,local} from './life-content.mjs?v=21.2-field-notes';
+import {carouselState,createReceiptDrag} from './life-model.mjs?v=21.2-field-notes';
+import {mountMusic} from './music.mjs?v=21.2-field-notes';
 import {createImageReveal} from './image-reveal.js?v=20.2-refined-release';
 const remembered={coffee:0,dish:'beef-noodles'};
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
@@ -10,6 +11,31 @@ export function mountLife(root,lang='en') {
  const rail=root.querySelector('[data-receipt-rail]');
  let resize=null,frame=0;
  if(rail){
+  if(document.documentElement.hasAttribute('data-ink')){
+   const hover=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+   for(const ticket of rail.querySelectorAll('.coffee-ticket')){
+    let pending=0;
+    const reset=()=>{
+     cancelAnimationFrame(pending);
+     ticket.style.removeProperty('--tilt-x');
+     ticket.style.removeProperty('--tilt-y');
+    };
+    listen(ticket,'pointermove',event=>{
+     if(!hover.matches||event.pointerType==='touch'||event.buttons)return;
+     cancelAnimationFrame(pending);
+     pending=requestAnimationFrame(()=>{
+      const box=ticket.getBoundingClientRect();
+      const fraction=p=>Math.max(-1,Math.min(1,2*p-1));
+      ticket.style.setProperty('--tilt-x',fraction((event.clientY-box.top)/box.height));
+      ticket.style.setProperty('--tilt-y',-fraction((event.clientX-box.left)/box.width));
+     });
+    });
+    listen(ticket,'pointerdown',reset);
+    listen(ticket,'pointerleave',reset);
+    listen(hover,'change',reset);
+    removals.push(reset);
+   }
+  }
   const previous=root.querySelector('[data-receipt-step="-1"]'),next=root.querySelector('[data-receipt-step="1"]'),counter=root.querySelector('[data-receipt-count]');
   const metrics=()=>({scrollLeft:rail.scrollLeft,itemWidth:rail.firstElementChild?.offsetWidth||1,gap:parseFloat(getComputedStyle(rail).columnGap)||0,viewportWidth:rail.clientWidth,itemCount:rail.children.length,scrollWidth:rail.scrollWidth});
   const update=()=>{
@@ -56,6 +82,7 @@ export function mountLife(root,lang='en') {
  };
  listen(root,'click',event=>{const button=event.target.closest('[data-menu-select]');if(button&&root.contains(button))setDish(button.dataset.menuSelect);});
  if(root.querySelector('.menu-book'))setDish(remembered.dish,false);
+ const disposeFilm=mountFilm(root,lang);
  const disposeSpotify=mountMusic(root,lang);
- return()=>{cancelAnimationFrame(frame);resize?.disconnect();imageReveal?.destroy();removals.forEach(remove=>remove());disposeSpotify();};
+ return()=>{cancelAnimationFrame(frame);resize?.disconnect();imageReveal?.destroy();removals.forEach(remove=>remove());disposeFilm();disposeSpotify();};
 }

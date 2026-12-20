@@ -18,5 +18,15 @@ export function mountToolsetMotion(root){
 }
 export function mountWork(root,language='en',snapshot=[],previousNavigation=null){
  const dashboard=mountDashboard(root,language,snapshot),navigation=mountWorkNavigation(root,previousNavigation),tools=mountToolsetMotion(root);
- const dispose=()=>{dashboard();navigation();tools();};dispose.snapshot=dashboard.snapshot;return dispose;
+ // Filters can be re-rendered and refocused with preventScroll.
+ const uncover=({target})=>{
+  if(!target.closest('[data-dashboard]')||!target.matches(':focus-visible'))return;
+  const nav=root.querySelector('.work-index');
+  if(!nav)return;
+  const floor=nav.getBoundingClientRect().bottom+parseFloat(getComputedStyle(nav).paddingBottom);
+  const top=target.getBoundingClientRect().top;
+  if(top<floor)window.scrollBy({top:top-floor,behavior:'instant'});
+ };
+ root.addEventListener('focusin',uncover);
+ const dispose=()=>{root.removeEventListener('focusin',uncover);dashboard();navigation();tools();};dispose.snapshot=dashboard.snapshot;return dispose;
 }

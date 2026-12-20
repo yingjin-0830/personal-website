@@ -114,5 +114,150 @@
   .magnet-frame { aspect-ratio: .74; border-width: var(--wood-frame-width-phone); outline-offset: var(--wood-outline-offset-phone); }
   .magnet-frame::before { inset: calc(var(--wood-frame-width-phone) * -1); }
   .magnet-surface { grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(4,minmax(0,1fr)); padding: var(--space-3); gap: var(--space-2); }
-  .magnet-tooltip { white-space: normal; max-width: var(--magnet-tooltip-max); text-align: center; }
+  .magnet-tooltip { width: max-content; white-space: normal; max-width: var(--magnet-tooltip-max); text-align: center; }
+}
+
+/* The pin is on the edge of the souvenir, leaving the original artwork intact. */
+.magnet[data-collected]::after {
+ content:"✓";display:grid;place-items:center;position:absolute;right:0;bottom:0;
+ width:var(--souvenir-pin);height:var(--souvenir-pin);border-radius:50%;
+ font-weight:var(--weight-section);font-size:var(--text-xs);line-height:1;
+ background:var(--souvenir-foil);color:var(--souvenir-ink);border:1px solid var(--souvenir-ink);
+}
+.magnet[data-unlocked] {opacity:1;filter:var(--magnet-filter) var(--souvenir-halo);}
+.magnet-index button:is([data-collected],[data-unlocked]) > :last-child {color:var(--accent);font-weight:var(--weight-item);}
+.magnet-index [data-unlocked] .place-name {color:var(--accent);}
+.souvenir-progress {
+ display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-5);
+ font-size:var(--text-ui);color:var(--muted);line-height:var(--leading-lead);
+}
+.souvenir-progress > :first-child {color:var(--ink);font-variant-numeric:tabular-nums;font-weight:var(--weight-item);}
+.souvenir-track {display:flex;gap:var(--space-1);flex:1;min-width:var(--space-8);max-width:var(--souvenir-track);}
+.souvenir-track i {height:var(--space-1);flex:1;border-radius:var(--pill-radius);background:var(--line);}
+.souvenir-track [data-filled] {background:var(--accent);}
+.souvenir-progress:has(.souvenir-track i:last-child[data-filled]) > :last-child {color:var(--accent);}
+.life-magnet-board .souvenir-progress {padding-left:var(--space-7);}
+.souvenir-note {margin-top:var(--space-5);font-weight:var(--weight-item);font-size:var(--text-ui);color:var(--accent);}
+.souvenir-note > span,.postcard-open {display:flex;align-items:center;gap:var(--space-2);}
+.souvenir-seal {width:var(--souvenir-seal);height:var(--souvenir-seal);}
+.postcard-open {margin-top:var(--space-2);text-decoration:underline;text-underline-offset:var(--space-1);}
+@media (prefers-reduced-motion:no-preference) {
+ .magnet:active img {transform:scale(var(--press-scale));}
+}
+@media (max-width:700px) {
+ .souvenir-progress {gap:var(--space-2) var(--space-3);font-size:var(--text-sm);}
+ .souvenir-progress > :last-child {flex-basis:100%;}
+ .life-magnet-board .souvenir-progress {padding-left:var(--space-8);}
+ .magnet[data-collected]::after {right:calc(-1 * var(--space-1));}
+}
+@media (hover:none) {.magnet:hover:not(:focus-visible) .magnet-tooltip {opacity:0;}}
+@media (prefers-reduced-motion:reduce) {.magnet:is(:hover,:focus-visible) {transform:none;}}
+
+/* The two faces share a grid cell, so turning the paper never changes dialog height. */
+#detail[data-kind='postcard'] {--dialog-card-max:var(--dialog-object-width);}
+#detail[data-kind='postcard'] .dialog-content {padding-top:0;padding-bottom:var(--space-3);}
+.postcard-stage {perspective:var(--souvenir-perspective);}
+.postcard-sheet {display:grid;transform-style:preserve-3d;transition:transform var(--duration-slow) var(--souvenir-turn);}
+[data-reverse] .postcard-sheet {transform:rotateY(-180deg);}
+.postcard-face {
+ display:flex;position:relative;grid-area:1/1;min-height:var(--souvenir-height);padding:var(--souvenir-inset);
+ background:var(--souvenir-paper);color:var(--souvenir-ink);isolation:isolate;overflow:hidden;
+ border-radius:var(--space-1);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.postcard-front {flex-direction:column;align-items:start;gap:var(--space-2);padding-top:var(--space-5);}
+.postcard-front::after {content:"";position:absolute;inset:var(--space-2);border:1px solid var(--souvenir-rule);pointer-events:none;}
+.postcard-edition {font-weight:var(--weight-section);font-size:var(--text-xs);letter-spacing:var(--tracking-meta);color:var(--souvenir-rust);}
+.postcard-front strong {
+ font:var(--weight-display) var(--souvenir-heading)/var(--leading-title) var(--font-display);
+ letter-spacing:var(--tracking-display);max-width:82%;text-wrap:balance;
+}
+.postcard-landscape {position:absolute;inset:auto 0 0;z-index:-1;width:100%;height:auto;display:block;}
+.postcard-back {
+ transform:rotateY(180deg);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+ gap:var(--space-6);background:linear-gradient(var(--souvenir-paper),var(--souvenir-paper)) padding-box,var(--souvenir-stripes) border-box;
+ border:var(--space-2) solid transparent;
+}
+.postcard-message {align-self:center;}
+.postcard-message strong {display:block;line-height:var(--leading-heading);margin-block:var(--space-5) var(--space-3);font-size:var(--item-title);}
+.postcard-message p {font-size:var(--text-md);line-height:var(--leading-lead);margin-bottom:var(--space-5);}
+.postcard-back .postcard-message p {color:var(--souvenir-ink);}
+.postcard-signature {font-family:var(--font-display);letter-spacing:var(--tracking-display);font-size:var(--item-title);font-weight:var(--weight-display);}
+.postcard-signature span {color:var(--souvenir-rust);}
+.postcard-address {position:relative;border-left:1px solid var(--souvenir-rule);}
+.postcard-address::after {content:"";position:absolute;inset:55% 0 0 var(--space-6);background:repeating-linear-gradient(transparent 0 calc(var(--space-6) - 1px),var(--souvenir-rule) calc(var(--space-6) - 1px) var(--space-6));}
+.postcard-address img {position:absolute;right:0;top:0;width:var(--souvenir-stamp);height:auto;transform:rotate(6deg);}
+.postcard-address svg {position:absolute;right:20%;width:75%;top:18%;transform:rotate(-10deg);opacity:var(--interactive-pressed-opacity);}
+.souvenir-letter [data-turn-card] {display:flex;gap:var(--space-2);margin:var(--space-3) auto 0;}
+[data-turn-card] svg {width:var(--icon-size);height:var(--icon-size);}
+@media(max-width:700px) {
+ .postcard-back {grid-template-columns:1fr;gap:var(--space-2);}
+ .postcard-address {grid-row:1;min-height:var(--souvenir-stamp);border:none;}
+ .postcard-address svg {width:var(--space-9);right:var(--space-6);top:var(--space-5);}
+ .postcard-address::after {display:none;}
+ .postcard-message strong {margin-block:var(--space-2);}
+ .postcard-message p {margin-bottom:var(--space-3);font-size:var(--text-sm);}
+ .postcard-front strong {font-size:var(--title-sm);max-width:90%;margin-top:var(--space-4);}
+ .postcard-front {justify-content:center;padding-bottom:50%;}
+ .postcard-landscape {height:48%;object-fit:cover;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .postcard-sheet,[data-reverse] .postcard-sheet,.postcard-back {transform:none;}
+ .postcard-face[aria-hidden='true'] {visibility:hidden;}
+}
+
+/* The board keeps its original artwork. A visitor's ink lives on the page. */
+.souvenir-tools {display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap;margin-top:var(--space-4);}
+.souvenir-tools .souvenir-progress {margin-top:0;flex:1;min-width:min(100%,var(--stamp-progress-min));}
+.souvenir-tools .stamp-link,.souvenir-note .stamp-link {display:inline-flex;gap:var(--space-2);color:var(--accent);font-weight:var(--weight-label);}
+.stamp-link svg {width:var(--icon-size);height:var(--icon-size);}
+.stamp-link:hover,.stamp-link:focus-visible {text-decoration:underline;text-underline-offset:var(--space-1);}
+.souvenir-note .stamp-link {margin-right:var(--space-4);}
+.souvenir-note .postcard-open {display:inline-flex;}
+.place-detail-art {position:relative;}
+.place-detail-art .visit-mark {display:block;width:var(--stamp-size);margin:var(--space-2) 0 0 auto;color:var(--accent);}
+.city-mark {width:100%;height:auto;display:block;transform:rotate(var(--impression,var(--stamp-angle)));}
+.seal-name,.seal-no {font-family:var(--font-display);font-weight:var(--weight-section);letter-spacing:var(--tracking-heading);}
+.seal-name {font-size:var(--stamp-label);}
+.seal-no {font-size:var(--stamp-number);letter-spacing:var(--tracking-meta);}
+[data-stamp]:is([data-stamp='newyork'],[data-stamp='northcarolina'],[data-stamp='chicago'],[data-stamp='sandiego']) {--impression:calc(var(--stamp-angle)*-.65);}
+[data-stamp]:is([data-stamp='seattle'],[data-stamp='florida'],[data-stamp='shenzhen']) {--impression:calc(var(--stamp-angle)*.45);}
+#detail[data-kind='book'] {--dialog-card-max:var(--dialog-object-width);}
+#detail[data-kind='book'] .dialog-content {padding-top:0;}
+.stamp-book {
+ padding:var(--stamp-space);background:var(--stamp-paper);color:var(--souvenir-ink);
+ border-top:var(--space-1) solid var(--souvenir-rust);border-radius:var(--space-1);
+ box-shadow:var(--paper-shadow);
+}
+.stamp-book header {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--stamp-rule);padding-bottom:var(--space-2);font-weight:var(--weight-section);font-variant-numeric:tabular-nums;font-size:var(--text-sm);}
+.stamp-book header .kicker {margin:0;color:inherit;}
+.stamp-book h2 {margin:var(--space-3) 0 var(--space-1);letter-spacing:var(--tracking-display);font-size:var(--title-sm);font-weight:var(--weight-section);}
+.stamp-book h2 span {color:var(--souvenir-rust);}
+.stamp-book p {color:var(--souvenir-ink);font-size:var(--text-sm);margin-bottom:var(--space-3);}
+.stamp-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3) var(--space-2);}
+.stamp-grid > * {display:flex;align-items:center;flex-direction:column;justify-content:flex-start;min-width:0;padding:0;gap:var(--space-1);font-size:var(--text-sm);line-height:var(--leading-lead);text-align:center;font-weight:var(--weight-label);}
+.stamp-grid .city-mark,.letter-slot img {width:min(100%,var(--stamp-book-size));aspect-ratio:1;object-fit:contain;}
+.stamp-grid button:focus-visible {outline-color:var(--souvenir-rust);outline-offset:0;}
+.stamp-grid [data-stamp]:not([data-printed]) .city-mark,.stamp-grid div.letter-slot img {opacity:var(--stamp-empty);}
+.stamp-grid [data-stamp]:not([data-printed]) .city-mark circle:first-child {stroke-dasharray:4 4;}
+.stamp-grid [data-printed] .city-mark {color:var(--souvenir-rust);}
+.stamp-grid :nth-child(3n+2)[data-printed] .city-mark {color:var(--stamp-blue);}
+.stamp-grid :nth-child(3n)[data-printed] .city-mark {color:var(--souvenir-ink);}
+.stamp-grid button:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:var(--space-1);}
+.stamp-grid button:not([data-printed]):is(:hover,:focus-visible) .city-mark {opacity:var(--stamp-hover);}
+.stamp-grid button.letter-slot {color:var(--souvenir-rust);}
+@media(prefers-reduced-motion:no-preference) {
+ .visit-mark[data-stamped] {animation:ink-stamp var(--stamp-arrival) var(--ease) var(--duration-fast) both;}
+ @keyframes ink-stamp {from {opacity:0;transform:var(--stamp-start);} 52% {opacity:1;transform:var(--stamp-press);} to {opacity:1;transform:none;}}
+ .stamp-grid button .city-mark {transition:transform var(--duration-fast) var(--ease),opacity var(--duration-fast);}
+ .stamp-grid button:is(:hover,:focus-visible) .city-mark {transform:translateY(calc(-1 * var(--space-1)));}
+}
+@media(max-width:700px){
+ .place-detail-art:has(.visit-mark) {display:grid;grid-template-columns:minmax(0,var(--stamp-magnet-max)) minmax(0,1fr);align-items:center;gap:var(--space-3);max-width:none;}
+ .place-detail-art .visit-mark {width:min(100%,var(--space-9));margin:0 0 0 auto;}
+ .souvenir-tools {gap:0 var(--space-3);}
+ .life-magnet-board .stamp-link {margin-left:var(--space-8);}
+ #detail[data-kind='book'] .dialog-content {padding-inline:var(--space-3);padding-bottom:var(--space-3);}
+ .stamp-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+ .stamp-grid > * {font-size:var(--text-xs);}
+ .stamp-book h2 {font-size:var(--item-title);}
 }

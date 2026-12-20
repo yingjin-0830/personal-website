@@ -59,6 +59,12 @@
   --title-md: var(--chapter-title);
   --title-page: clamp(64px, 8.8vw, 128px);
   --home-name-size: 148px;
+  --home-title-shift: -78px;
+  --home-role-top: 55%;
+  --home-role-size: clamp(12px, 1.65cqw, 20px);
+  --home-line-size: clamp(12px, 1.55cqw, 19px);
+  --home-phone-width: 430px;
+  --home-arc-min: 640px;
   --home-greeting-size: 30px;
   --home-label-size: 34px;
   --home-kicker-size: 13px;
@@ -102,6 +108,7 @@
   --progress-stroke: 2.5px;
   --dashboard-aside: 220px;
   --dashboard-name: 150px;
+  --dashboard-total-width: 8ch;
   --dashboard-name-mobile: 112px;
   --dashboard-bar: 18px;
   --dashboard-bar-small: 12px;
@@ -147,6 +154,7 @@
   --link-underline-offset: .22em;
   --link-idle-decoration: color-mix(in srgb,currentColor 35%,transparent);
   --interactive-pressed-opacity: .72;
+  --press-scale: .98;
   /* Isolated inner-page visual studies; production layouts do not use these. */
   --overview-study-copy: 1.25fr;
   --overview-study-art: .8fr;
@@ -173,8 +181,9 @@
   --work-overview-art: .8fr;
   --work-overview-gap: var(--space-9);
   --work-overview-art-width: 320px;
-  --work-overview-art-mobile: 260px;
-  --work-overview-art-offset: 9%;
+  --work-actor-width: clamp(140px, 14vw, 172px);
+  --work-summary-measure: 60ch;
+  --mobile-links-max: 432px;
   --work-overview-scene-opacity: .65;
   --work-overview-scene-filter: brightness(.35) saturate(.7);
   --work-overview-scene-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 84%, transparent);
@@ -184,7 +193,7 @@
   --life-copy-medium-share: 23%;
   --work-capability-title: clamp(23px, 2.1vw, 30px);
   --work-feature-title: clamp(30px, 3vw, 44px);
-  --work-case-title: clamp(40px, 6vw, 76px);
+  --work-case-title: clamp(36px, 5.25vw, 68px);
   --work-metric-size: 48px;
   --work-preview-ratio: 16 / 10;
   --work-case-max: 1200px;
@@ -236,6 +245,9 @@
   --project-image-height: 224px;
   --project-preview-metric: clamp(24px, 2.4vw, 32px);
   --project-preview-row: 24px;
+  --study-label-width: 15ch;
+  --study-value-width: 8ch;
+  --study-bar-min: 2px;
   --project-preview-bar: 14px;
   --duke-mark-filter: none;
   --school-logo-width: 140px;
@@ -247,6 +259,19 @@
   --paper-line: #c9b58f;
   --paper-accent: #a14d2c;
   --film: #121619;
+  --film-hole: 5px;
+  --film-edge: 15px;
+  --film-pitch: 19px;
+  --film-perforation-opacity: .55;
+  --film-time: 470ms;
+  --film-ease: cubic-bezier(.32,.04,.18,1);
+  --film-exposure: brightness(.79) saturate(.58);
+  --film-preview: min(58svh,640px);
+  --film-viewer: 980px;
+  --muse-question-measure: 68%;
+  --film-tilt: 10deg;
+  --film-thumb: 34px;
+  --film-photo-height: min(36svh,350px);
   --film-ink: #f2eee7;
   --film-muted: #b8b4ae;
   --object-shadow: 0 12px 25px -15px #0009;
@@ -269,6 +294,46 @@
   --life-phone-coffee-clearance: var(--space-8);
   --life-phone-coffee-top: calc(var(--space-6) * -1);
   --life-record-spin: 10s;
+  --theme-ease: cubic-bezier(.38,0,.16,1);
+  --disc-ease: cubic-bezier(.24,.75,.18,1.04);
+  --disc-grab: 95deg;
+  --record-type: 6cqi;
+  --record-artist-type: 8cqi;
+  --caption-inset: 35%;
+  --open-sleeve: translate(-3%,-3%) rotate(-7deg) scale(.49);
+  --open-record: translate(17%,20%) scale(.82);
+  --needle-start: 14deg;
+  --needle-sweep: 14deg;
+  --disc-diameter: 90%;
+  --label-size: 34%;
+  --label-type: clamp(9px,3.5cqi,12px);
+  --disc-lift: drop-shadow(0 7px 6px #140f1029);
+  --metal-shadow: drop-shadow(1px 3px 1px #12141c60);
+  --metal-ink: #393630;
+  --metal-light: #f8e8c4;
+  --metal-mid: #a3927c;
+  --vinyl-ink: #1e1d1a;
+  --vinyl-press-1: #de734e;
+  --vinyl-press-2: #83ac9e;
+  --vinyl-press-3: #f3b45e;
+  --vinyl-press-4: #d48984;
+  --vinyl-press-5: #8aaec9;
+  --vinyl-press-6: #b5a5c9;
+  --vinyl-press-7: #cd995e;
+  --muse-green: #163f36;
+  --muse-cream: #fffaf0;
+  --muse-pale: #f6f0e3;
+  --muse-focus: #f8e4c4;
+  --muse-ink: #252f29;
+  --muse-muted: #616858;
+  --muse-sleep: #8072b8;
+  --muse-score: #237966;
+  --muse-line: #dfd6bf;
+  --muse-dialog: 940px;
+  --muse-panel: 400px;
+  --muse-demo-height: 370px;
+  --muse-ring-width: 88px;
+  --muse-reading: clamp(19px,2.3vw,25px);
   --playlist-font: var(--font-reading);
   --playlist-title-size: clamp(21px, 1.75vw, 25px);
   --playlist-inactive: .72;
@@ -278,7 +343,6 @@
   --playlist-cover-size: 360px;
   --playlist-stage-height: 520px;
   --playlist-disc-rest: 28px;
-  --playlist-disc-open: 75px;
   --playlist-mobile-stage: 390px;
   --music-actor-width: 220px;
   --music-actor-height: 330px;
@@ -286,6 +350,8 @@
   --music-actor-bottom: -16px;
   --life-book-ratio: 2;
   --life-ticket-rotate: -1deg;
+  --ticket-perspective: 950px;
+  --ticket-angle: 3deg;
   --arc-separator: 2.5px;
   --arc-focus: 4px;
 
@@ -293,6 +359,17 @@
   --duration-fast: 200ms;
   --duration-medium: 350ms;
   --duration-slow: 600ms;
+  --journey-time: 540ms;
+  --ink-passage-time: 760ms;
+  /* The passage borrows the active page's paper, ink and accent. */
+  --scene-time: 940ms;
+  --scene-home-time: 720ms;
+  --scene-tab-time: 540ms;
+  --scene-portrait-span: .49;
+  --scene-portrait-mobile: .74;
+  --scene-density: 1.55;
+  --journey-ease: cubic-bezier(.3,.05,.14,1);
+  --journey-decode-budget: 100ms;
   --dialog-motion-duration: var(--duration-fast);
   --dialog-motion-scale: .97;
   --dialog-motion-x: var(--space-6);
@@ -327,6 +404,39 @@
   --magnet-hover-filter: drop-shadow(4px 13px 5px #111a1b77);
   --magnet-locked-opacity: .7;
   --magnet-tooltip-max: 170px;
+  --stamp-progress-min: 240px;
+  --stamp-empty: .24;
+  --stamp-hover: .52;
+  --stamp-book-size: clamp(86px,14svh,126px);
+  --stamp-magnet-max: 160px;
+  --stamp-size: clamp(92px,10vw,128px);
+  --stamp-space: clamp(12px,2.2vw,26px);
+  --stamp-label: 12px;
+  --stamp-number: 10px;
+  --stamp-blue: #355575;
+  --stamp-angle: -9deg;
+  --stamp-arrival: 430ms;
+  --stamp-start: scale(1.45) rotate(-14deg);
+  --stamp-press: scale(.94) rotate(2deg);
+  --stamp-paper: #fcf4df;
+  --stamp-rule: #33463f42;
+  --souvenir-pin: clamp(15px, 1.6vw, 21px);
+  --souvenir-ink: #20413e;
+  --souvenir-foil: #f2d391;
+  --souvenir-paper: #fbefd4;
+  --souvenir-rust: #ac5036;
+  --souvenir-stripes: repeating-linear-gradient(120deg, #b8523b 0 13px, #fff5da 13px 26px, #396660 26px 39px, #fff5da 39px 52px);
+  --souvenir-rule: #31595355;
+  --souvenir-heading: clamp(28px, 4.8vw, 38px);
+  --souvenir-perspective: 1600px;
+  --souvenir-turn: cubic-bezier(.34,.08,.16,1);
+  --souvenir-track: 128px;
+  --souvenir-stamp: 96px;
+  --souvenir-seal: 30px;
+  --souvenir-height: 360px;
+  --souvenir-inset: clamp(20px, 4.5vw, 42px);
+  --souvenir-halo: drop-shadow(0 0 10px #f2d39166);
+  --souvenir-punch: scale(1.3) rotate(-14deg);
 }
 :root[data-mode='light'] {
   --work-overview-scene-opacity: .62;
@@ -377,7 +487,6 @@
     --life-travel-inset: 100px;
     --life-row-gap: var(--space-6);
     --playlist-cover-size: 320px;
-    --playlist-disc-open: 55px;
   }
 }
 @media (max-width: 1100px) {
@@ -405,17 +514,31 @@
     --dialog-motion-x: var(--space-4);
     --dialog-motion-y: var(--space-3);
     --text-md: 16px;
+    --dashboard-mobile-metric: clamp(22px, 7vw, 28px);
+    --souvenir-stamp: 64px;
+    --souvenir-height: 320px;
+    --work-overview-art-mobile: clamp(92px, 33vw, 158px);
+    --work-actor-width: clamp(72px, 23vw, 116px);
+    --work-case-title: clamp(32px, 9.7vw, 52px);
+    --work-chapter-title: clamp(29px, 9vw, 48px);
+    --work-page-title: clamp(36px, calc(17vw - 12px), 72px);
+    --work-spotlight-title: clamp(23px, 7.3vw, 28px);
+    --work-nav-inset: clamp(4px, calc(10vw - 32px), var(--space-4));
     --gutter: 20px;
     --header-height: 64px;
-    --home-name-size: 188px;
-    --home-greeting-size: 48px;
+    --home-name-size: 124px;
+    --home-greeting-size: 42px;
+    --home-role-size: clamp(13px, 4cqw, 17px);
+    --home-line-size: clamp(14px, 4.3cqw, 18px);
+    --home-role-top: 55.8%;
     --title-page: clamp(64px, 17vw, 100px);
     --text-lead: 20px;
     --project-padding: 16px;
     --project-gap: 20px;
     --project-image-height: 208px;
     --playlist-cover-size: 240px;
-    --playlist-disc-open: 45px;
+    --caption-inset: 38%;
+    --muse-question-measure: 100%;
     --music-actor-width: 170px;
     --music-actor-height: 255px;
     --music-actor-left: -24px;
@@ -425,7 +548,9 @@
 @media (max-width: 360px) {
   :root {
     --playlist-cover-size: 210px;
-    --playlist-disc-open: 30px;
+    --caption-inset: 47%;
+    --music-actor-width: 148px;
+    --music-actor-height: 222px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -433,6 +558,13 @@
     --duration-fast: 0ms;
     --duration-medium: 0ms;
     --duration-slow: 0ms;
+    --journey-time: 0ms;
+    --stamp-arrival: 0ms;
+    --film-time: 0ms;
+    --ink-passage-time: 0ms;
+    --scene-time: 0ms;
+    --scene-tab-time: 0ms;
+    --scene-home-time: 0ms;
     --typewriter-start: 0ms;
     --typewriter-letter: 0ms;
     --typewriter-fade: 0ms;

@@ -53,6 +53,64 @@ test('the local sample preserves the published 983 units and 633 signed units',a
  assert.equal(source.find(p=>p.id==='sycamore_yards').units.length,313);
 });
 
+test('status summaries use the unfiltered inventory and clearly label illustrative availability',async()=>{
+ const {renderDashboardContent}=await import(pathToFileURL(path.join(__dirname,'../components/work-dashboard.mjs')).href);
+ const source=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/work-sample/sample-data.json'),'utf8'));
+ const state={view:'portfolio',project:'all',status:'Available',measure:'units',month:'all'};
+ for(const lang of ['en','zh']){
+  const html=renderDashboardContent(source,state,lang);
+  assert.match(html,/304<span> \/ 983/);
+  assert.match(html,/30\.9%/);
+  assert.match(html,/\$413\.95M/);
+  assert.match(html,/Sycamore Yards[^<]*122/);
+  assert.match(html,/The Wren[^<]*58\.2%/);
+  assert.doesNotMatch(html,/Signed value|已签约金额/);
+  const one=renderDashboardContent(source,{...state,view:'project',project:'the_wren'},lang);
+  assert.match(one,/57<span> \/ 98/);
+  assert.match(one,/58\.2%/);
+  assert.doesNotMatch(one,/class="progress-month"/);
+  const reset=renderDashboardContent(source,{...state,status:'all'},lang);
+  assert.match(reset,/633<span> \/ 983/);
+  assert.match(reset,/\$678\.4M/);
+ }
+});
+
+test('portfolio shares use the inventory for each project and clear when leaving the comparison',async()=>{
+ const {transitionDashboard}=await model();
+ const {renderDashboardContent}=await import(pathToFileURL(path.join(__dirname,'../components/work-dashboard.mjs')).href);
+ const source=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/work-sample/sample-data.json'),'utf8'));
+ const start={view:'portfolio',project:'all',status:'all',month:'all',measure:'units'};
+ const available=transitionDashboard(start,{type:'availability'},source);
+ assert.equal(available.status,'Available');
+ const share={type:'measure',value:'share'};
+ const compared=transitionDashboard(available,share,source);
+ assert.equal(compared.measure,'share');
+ const html=renderDashboardContent(source,compared);
+ assert.match(html,/The Wren: Available: 58\.2%/);
+ assert.match(html,/Sycamore Yards: Available: 39\.0%/);
+ assert.match(html,/--segment-width:58\.16327%/);
+ assert.match(html,/data-value="share" aria-pressed="true"/);
+ assert.match(renderDashboardContent(source,compared,'zh'),/The Wren: 可售: 58\.2%/);
+ assert.equal(transitionDashboard(start,share,source).measure,'units');
+ assert.equal(transitionDashboard(compared,{type:'project',value:'the_wren'},source).measure,'units');
+ assert.equal(transitionDashboard(compared,{type:'status',value:'all'},source).measure,'units');
+ assert.equal(transitionDashboard(compared,{type:'status',value:'Closed'},source).measure,'share');
+ const empty=renderDashboardContent(projects,compared);
+ assert.match(empty,/A: Available: 0\.0%/);
+ assert.doesNotMatch(empty,/NaN|Infinity/);
+});
+
+test('choosing an unsigned status clears a stale signing month and reports zero matches safely',async()=>{
+ const {transitionDashboard}=await model();
+ const {renderDashboardContent}=await import(pathToFileURL(path.join(__dirname,'../components/work-dashboard.mjs')).href);
+ const state=transitionDashboard({view:'project',project:'a',month:'2025-02',status:'all',measure:'units'},{type:'status',value:'Available'},projects);
+ assert.equal(state.month,'all');
+ const html=renderDashboardContent(projects,state);
+ assert.match(html,/0<span> \/ 3/);
+ assert.match(html,/No units match/);
+ assert.doesNotMatch(html,/NaN|Infinity/);
+});
+
 test('floor breakdowns have an operable disclosure and an accurately named chart in both languages',async()=>{
  const {renderDashboardContent}=await import(pathToFileURL(path.join(__dirname,'../components/work-dashboard.mjs')).href);
  const state={view:'project',project:'a',status:'all',measure:'units'};

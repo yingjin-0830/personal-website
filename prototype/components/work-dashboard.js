@@ -41,7 +41,9 @@ export function mountDashboard(root,language='en',initialSnapshots=[]){
   const onClick=event=>{
    const target=event.target.closest('[data-dashboard-action]');if(!target||!host.contains(target)||!projects.length)return;
    const action={type:target.dataset.dashboardAction,value:target.dataset.value};
-   const focus=action.type==='status'&&action.value==='all'?{type:'status',value:state.status}:action;
+   let focus=action;
+   if(action.type==='availability')focus={type:'status',value:'all'};
+   if(action.type==='status'&&action.value==='all')focus=state.view==='portfolio'?{type:'availability',value:'Available'}:{type:'status',value:state.status};
    state=transitionDashboard(state,action,projects);render(action.type==='project'?'project':focus);
   };
   const onChange=event=>{if(event.target.matches('[data-dashboard-project]')){state=transitionDashboard(state,{type:'project',value:event.target.value},projects);render('project');}};

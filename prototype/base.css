@@ -64,7 +64,7 @@ body[data-page='work'] main.page-enter {animation-duration:var(--duration-fast);
 .focus-group:has(.focus-item :focus-visible) .focus-item:not(:focus-within) { opacity: var(--group-dim); }
 @media (max-width: 700px) {
   .page-header { padding-block: var(--space-7) var(--space-6); }
-  .page { padding-bottom: var(--space-8); }
+  .page { padding-bottom: var(--space-5); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
