@@ -363,6 +363,8 @@ const experiences = {
 const skills = {
   "analytics": [
     "Sales & pipeline analysis",
+    "A/B testing",
+    "Uplift modeling",
     "Competitive research",
     "Market positioning",
     "Recurring reporting"

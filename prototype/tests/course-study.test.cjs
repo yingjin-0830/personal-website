@@ -16,7 +16,7 @@ const ids = ['vision','household','horses','walmart'];
 const studyModule = moduleAt('course-study.mjs');
 const record = (id,lang) => window.YingI18n.localize(experiences[id],lang);
 
-test('four academic entries use the team voice and localized summaries after the two featured cases',async()=>{
+test('four academic entries use the team voice and localized summaries after the featured cases',async()=>{
   const {renderWorkProjects} = await moduleAt('work-projects.mjs');
   const {renderStudy} = await studyModule;
   for (const lang of ['en','zh']) {

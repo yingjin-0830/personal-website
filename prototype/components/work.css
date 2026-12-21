@@ -123,6 +123,11 @@
 .preview-segment {display:block;width:var(--preview-share);height:100%;}
 .preview-data-note {font-size:var(--text-meta);color:var(--muted);margin:var(--space-4) 0 0;}
 .sample-preview figcaption,.case-screenshot figcaption {color:var(--muted);font-size:var(--text-meta);margin-top:var(--space-4);}
+.work-featured[id] {scroll-margin-top:var(--space-9);}
+.hillstrom-chart {display:grid;gap:var(--space-4);margin:0;}
+.hillstrom-arm {display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:var(--space-2);font-size:var(--text-ui);}
+.hillstrom-arm dd {margin:0;font-weight:var(--weight-item);font-variant-numeric:tabular-nums;}
+.hillstrom-arm .preview-project-track {grid-column:1/-1;background:var(--chart-track);}
 .muse-preview {--muse-muted:var(--muted);--muse-line:var(--line);--muse-score:var(--chart-closed);--muse-sleep:var(--chart-reserved);margin:0;font-size:var(--text-ui);min-width:0;}
 .muse-preview .muse-legend {margin-top:var(--space-3);border:0;padding:0;}
 .work-projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--project-gap);}

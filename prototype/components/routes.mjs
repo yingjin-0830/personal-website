@@ -7,6 +7,7 @@ export function parseRoute(hash = '') {
   const page = parts[0] === 'professional' ? 'work' : parts[0] === 'personal' ? 'life' : parts[0];
   if (page === 'work') {
     if(parts.length===3 && parts[1]==='projects' && parts[2]==='sales-tracking') return {page,anchor:'',collection:false,project:'sales-tracking'};
+    if(parts.length===3 && parts[1]==='projects' && parts[2]==='hillstrom') return {page,anchor:'hillstrom',collection:false,section:'projects'};
     const anchor = parts[1] === 'work' ? 'experience' : parts.length <= 2 && workAnchors.has(parts[1]) ? parts[1] : '';
     return { page, anchor, collection: false, ...(anchor ? {section:owningSection(anchor)} : {}) };
   }

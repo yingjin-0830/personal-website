@@ -244,3 +244,38 @@ test('The Alder example agrees with the dashboard sample records',async()=>{
   assert.deepEqual(paragraph.match(/\d+/g).map(Number),expected);
  }
 });
+
+test('Hillstrom shows two-week revenue by arm and links to the report and repository in both languages',async()=>{
+ global.window=contentWindow();
+ const {renderWork}=await moduleAt('components/work.js');
+ for(const lang of ['en','zh']){
+  const html=renderWork(lang,'','projects');
+  const card=html.match(/<article[^>]*id="hillstrom"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card);
+  assert.ok(card.includes(lang==='zh'?'两周人均收入':'Revenue per customer over two weeks'));
+  for(const value of ['$0.65','$1.42','$1.08',lang==='zh'?'0.77 美元':'$0.77','64,000'])assert.ok(card.includes(value),value);
+  assert.match(card,/href="https:\/\/github.com\/yingjin-0830\/Hillstrom-AB-Test-Uplift"/);
+  const report='assets/docs/Hillstrom-Results.pdf';
+  assert.ok(card.includes('href="'+report+'"'));
+  assert.equal(fs.readFileSync(path.join(__dirname,'..',report)).subarray(0,5).toString(),'%PDF-');
+ }
+});
+
+test('experimentation skills link to the Hillstrom card on the Projects page',async()=>{
+ global.window=contentWindow();
+ const {renderWork}=await moduleAt('components/work.js');
+ const {parseRoute,routeKey}=await routes;
+ const route=parseRoute('#work/projects/hillstrom');
+ assert.equal(routeKey(route),'work/projects');
+ assert.equal(route.anchor,'hillstrom');
+ for(const lang of ['en','zh']){
+  const html=renderWork(lang,'','skills');
+  const card=html.match(/<article[^>]*data-capability="data"[^>]*>[\s\S]*?<\/article>/)[0];
+  const tools=html.split('<details class="work-toolset">')[1];
+  for(const label of lang==='en'?['A/B testing','Uplift modeling']:['A/B 测试','增量建模']){
+   assert.ok(card.includes(label));assert.ok(tools.includes(label));
+  }
+  assert.ok(card.includes('href="#work/projects/hillstrom"'));
+  assert.match(renderWork(lang,'',route.section),/id="hillstrom"[\s\S]*?<h2 id="hillstrom-title" tabindex="-1"/);
+ }
+});

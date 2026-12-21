@@ -4,12 +4,12 @@ import {createThemeMotion} from './components/theme-motion.mjs?v=22.3-controls';
 import {createPageJourney} from './components/page-journey.mjs?v=23.2';
 import {createCollection,syncCollection,collectionNote,postcard,turnPostcard,stampBook,visitStamp} from './components/travel-keepsakes.mjs?v=22.4-postmarks';
 import {mountLifeNavigation} from './components/life-navigation.js?v=21.2-field-notes';
-import './editorial-content.js?v=22.1-studies';
-import './i18n.js?v=22.1-studies';
+import './editorial-content.js?v=23.4';
+import './i18n.js?v=23.4';
 import './magnet-art.js';
 import { renderHome, mountHome } from './home.js?v=22.3-detail';
 import {renderStudy,mountStudy} from './components/course-study.mjs?v=22.2-education';
-import { renderWork } from './components/work.js?v=22.4-postmarks';
+import { renderWork } from './components/work.js?v=23.4';
 import { renderWorkCase, salesTitle } from './components/work-case.mjs?v=22.0-portfolio';
 import { mountWork } from './components/work-interactions.js?v=22.3-detail';
 import {captureWorkNavigation} from './components/work-navigation.js?v=16.5-visual-balance';
@@ -19,7 +19,7 @@ import {createDetailMotion} from './components/detail-motion.js?v=20.2-refined-r
 import { renderHeader, renderFooter, syncModeLabel } from './components/site-chrome.js?v=21.2-field-notes';
 import { reducedMotion } from './components/typewriter.js?v=16.5-visual-balance';
 import {createReadingMemory} from './components/reading-state.mjs?v=16.5-visual-balance';
-import { parseRoute, routeKey } from './components/routes.mjs?v=16.5-visual-balance';
+import { parseRoute, routeKey } from './components/routes.mjs?v=23.4';
 
 const $ = selector => document.querySelector(selector);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

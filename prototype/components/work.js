@@ -1,6 +1,6 @@
 import {SAMPLE,salesTitle} from './work-case.mjs?v=22.0-portfolio';
 import {renderWorkNavigation} from './work-navigation.mjs?v=16.5-visual-balance';
-import {renderWorkProjects} from './work-projects.mjs?v=22.4-postmarks';
+import {renderWorkProjects} from './work-projects.mjs?v=23.4';
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
@@ -82,7 +82,7 @@ export function renderWork(language='en',heading='',section=''){
  }).join('');
  const capabilities=[
   {title:c('Applied AI','用 AI 改进工作'),description:c('I use NotebookLM to organize research. Claude and Gemini help me standardize sales data.','我用 NotebookLM 整理研究资料，用 Claude 和 Gemini 统一销售数据的统计口径。'),tags:['NotebookLM','Claude','Gemini'],href:SAMPLE.route,link:c('See it in the sales-tracking case','在销售追踪案例中查看')},
-  {title:c('Data & analytics','数据与分析'),description:c('I build dashboards that help teams compare projects using the same definitions.','我把各项目的统计口径统一到看板上，方便团队直接比较。'),tags:['SQL','Python','R','Tableau'],href:'#work/projects',link:c('Explore analytical projects','浏览分析项目')},
+  {title:c('Data & analytics','数据与分析'),description:c('I build dashboards with consistent metrics and use A/B tests to measure how much revenue a campaign adds.','我用统一的指标搭建看板，也用 A/B 测试衡量营销活动带来的额外收入。'),tags:['SQL','Python','R','Tableau',localize('A/B testing'),localize('Uplift modeling')],href:'#work/projects/hillstrom',link:c('Explore the Hillstrom A/B test','查看 Hillstrom 邮件实验')},
   {title:c('Business & product thinking','商业与产品思考'),description:c('I turn business questions into requirements that teams can test.','我把业务问题拆成团队可以逐项验证的需求。'),tags:[c('Market research','市场研究'),'UAT',c('Stakeholder coordination','跨团队协作')],href:'#work/experience',link:c('Read the experience behind it','查看对应工作经历')}
  ];
  const capabilityHTML=capabilities.map((item,i)=>{const category=['ai','data','business'][i];return `<article class="work-capability" data-capability="${category}" aria-labelledby="capability-${category}"><h2 class="capability-title" id="capability-${category}">${item.title}</h2><p>${item.description}</p><ul class="skill-tags">${item.tags.map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul><a class="text-link" href="${item.href}">${item.link}</a></article>`;}).join('');
@@ -120,7 +120,7 @@ export function renderWork(language='en',heading='',section=''){
  const entries={
   skills:c('SQL, Python, Tableau & AI','数据分析与 AI 应用'),
   experience:c('Real estate, tech & consulting','地产、互联网与咨询'),
-  projects:c('Sales, Oura × Muse & coursework','销售看板、Oura × Muse 与课程项目'),
+  projects:c('Sales, email testing, Oura × Muse & more','销售看板、邮件实验、Oura × Muse 等'),
   education:c('Duke Fuqua · MQM, UIBE & Google AI','Duke Fuqua · MQM、对外经贸大学与 Google AI 证书')
  };
  const feature=`<section class="work-spotlight" aria-labelledby="featured-project">
