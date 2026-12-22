@@ -60,9 +60,11 @@
   --title-page: clamp(64px, 8.8vw, 128px);
   --home-name-size: 148px;
   --home-title-shift: -78px;
-  --home-role-top: 55%;
+  --home-role-top: calc(55% - .55cqw);
+  --home-compact-leading: 1.25;
   --home-role-size: clamp(12px, 1.65cqw, 20px);
   --home-line-size: clamp(12px, 1.55cqw, 19px);
+  --home-corner-clearance: clamp(0px, 184px - 40vw, var(--space-8));
   --home-phone-width: 430px;
   --home-arc-min: 640px;
   --home-greeting-size: 30px;

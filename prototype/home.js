@@ -1,5 +1,6 @@
-import { tileGeometry, magnification, ARC, PHONE_ARC } from './components/arc-model.mjs?v=22.0-portfolio';
-import { typewriter, reducedMotion } from './components/typewriter.js';
+import { tileGeometry, ARC, PHONE_ARC } from './components/arc-model.mjs?v=22.0-portfolio';
+import { advance, arcFrames, arcTarget, neutral } from './components/arc-motion.mjs?v=23.5';
+import { typewriter } from './components/typewriter.js';
 
 const ns = 'http://www.w3.org/2000/svg';
 const artRoot = 'assets/illustrations/cover-approved';
@@ -72,83 +73,196 @@ export function mountHome(root, language = 'en') {
       const frame = geometry.image;
       for (const layer of [link, pop]) {
         for (const [key,value] of Object.entries(frame)) layer.firstElementChild.setAttribute(key,value);
-        layer.style.transformOrigin = `${frame.x + frame.width / 2}px ${frame.y + frame.height / 2}px`;
       }
     });
   }
-  let locked = null, pointer = null, frameRequest = 0, focused = null;
-  const setSide = side => { stage.dataset.side = side || 'none'; };
-  const toSVG = event => {
-    const matrix = svg.getScreenCTM();
-    if (!matrix) return null;
-    return new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-  };
-  function dock(point) {
-    const promoted = [];
-    for (const entry of entries) {
-      const active = !reducedMotion() && point && entry.geometry.side === stage.dataset.side;
-      const distance = point ? Math.hypot(entry.geometry.center[0] - point.x, entry.geometry.center[1] - point.y) : Infinity;
-      const scale = magnification(distance, Boolean(active));
-      entry.link.style.transform = entry.pop.style.transform = `scale(${scale})`;
-      if (scale > 1.12) promoted.push({ entry, scale });
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const labels = svg.querySelectorAll('.arc-label');
+  const state = neutral(), velocity = neutral();
+  let target = neutral(), originals, request = 0, previous = 0;
+  let locked = null, focused = null, touch = null, blockClick = false;
+  let press = 0, pressedIndex = -1, down = false, tipTimer = 0, tipEntry = null;
+
+  function clearTip() {
+    clearTimeout(tipTimer);
+    tipEntry?.link.removeAttribute('aria-describedby');
+    tipEntry = null;
+    tooltip.hidden = true;
+    tooltip.classList.remove('is-visible');
+  }
+  function describe(entry, immediate = false) {
+    clearTip();
+    if (phone.matches) return;
+    const show = () => {
+      tipEntry = entry;
+      const title = document.createElement('strong'), subtitle = document.createElement('span');
+      title.textContent = entry.label;
+      subtitle.textContent = entry.subtitle;
+      tooltip.replaceChildren(title, subtitle);
+      tooltip.hidden = false;
+      tooltip.classList.add('is-visible');
+      entry.link.setAttribute('aria-describedby', tooltip.id);
+    };
+    if (immediate) show();
+    else tipTimer = setTimeout(show, 125);
+  }
+  function schedule() {
+    if (!request && !preference.matches) request = requestAnimationFrame(frame);
+  }
+  function aim(point, keyboard = false) {
+    if (preference.matches) {
+      stage.dataset.side = locked || (point ? sideAt(point) : 'none');
+      return;
     }
-    promoted.sort((a, b) => a.scale - b.scale);
-    // Preserve anchor focus; the decorative figures can always be restacked.
-    if (!focused) promoted.forEach(({ entry }) => tiles.append(entry.link));
-    const raised = new Set(promoted.map(({ entry }) => entry));
-    const order = (phone.matches ? PHONE_ARC : ARC).figureOrder.map(index => entries[index]).filter(entry => !raised.has(entry));
-    order.push(...promoted.map(({ entry }) => entry));
-    order.forEach((entry, index) => {
-      if (figures.children[index] !== entry.pop) figures.insertBefore(entry.pop, figures.children[index] || null);
+    target = arcTarget(point, phone.matches, locked, keyboard);
+    schedule();
+  }
+  function frame(now) {
+    request = 0;
+    const dt = previous ? Math.max(.001, Math.min((now - previous) / 1000, .045)) : 1 / 60;
+    previous = now;
+    const moving = advance(state, velocity, target, dt);
+    press += (Number(down) - press) * (1 - Math.exp(-dt * 36));
+    if (Math.abs(press - Number(down)) < .002) press = Number(down);
+    const frames = arcFrames(state, phone.matches, originals, pressedIndex, press);
+    const shade = [Math.max(0, state[1]), Math.max(0, -state[1])];
+    const light = document.documentElement.dataset.mode === 'light';
+    labels.forEach((label, i) => { label.style.opacity = 1 - .54 * shade[i]; });
+    entries.forEach(({ link, pop, mask, edge }, i) => {
+      const { d, image } = frames[i];
+      mask.setAttribute('d', d);
+      edge.setAttribute('d', d);
+      const dim = shade[i < 4 ? 0 : 1];
+      const filter = dim < .003 ? 'none' : 'saturate(' + (1 - dim * .73).toFixed(3)
+        + ') brightness(' + (1 - dim * (light ? .19 : .4)).toFixed(3) + ')';
+      for (const layer of [link, pop]) {
+        layer.style.filter = filter;
+        for (const [key, value] of Object.entries(image)) layer.firstElementChild.setAttribute(key, value);
+      }
     });
+    if (moving || press !== Number(down)) schedule();
+    else previous = 0;
   }
-  function hideTip() { tooltip.hidden = true; tooltip.classList.remove('is-visible'); }
-  function showTip(entry) {
-    tooltip.replaceChildren();
-    const title = document.createElement('strong'), subtitle = document.createElement('span');
-    title.textContent = entry.label; subtitle.textContent = entry.subtitle; tooltip.append(title, subtitle);
-    tooltip.hidden = false; tooltip.classList.add('is-visible');
-    const wrap = tooltip.parentElement.getBoundingClientRect(), bounds = entry.link.getBoundingClientRect();
-    const half = tooltip.offsetWidth / 2;
-    tooltip.style.left = `${Math.max(half, Math.min(wrap.width - half, bounds.x + bounds.width / 2 - wrap.x))}px`;
-    // The two bottom sectors would otherwise place their tooltips over the name.
-    const bottomSector = entry.geometry.start === 90 || entry.geometry.end === 90;
-    const anchor = bottomSector ? svg.getBoundingClientRect().bottom : bounds.top;
-    tooltip.style.top = `${Math.max(tooltip.offsetHeight, anchor - wrap.y - 8)}px`;
-    entry.link.setAttribute('aria-describedby', 'arc-tooltip');
+  const pointAt = event => {
+    const matrix = svg.getScreenCTM();
+    return matrix && new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+  };
+  const center = entry => {
+    const [x, y] = entry.geometry.center;
+    return { x, y };
+  };
+  function leave() {
+    touch = null;
+    down = false;
+    clearTip();
+    aim(focused ? center(focused) : null, Boolean(focused));
   }
-  listen(stage, 'pointermove', event => {
-    if (event.pointerType === 'touch' || phone.matches) return;
-    pointer = toSVG(event); if (!pointer) return;
-    setSide(locked || sideAt(pointer));
-    if (!frameRequest) frameRequest = requestAnimationFrame(() => { frameRequest = 0; dock(pointer); });
+  // Keep native single-tap links. A drag previews adjacent chapters without
+  // navigating, even when it ends over the same link where it started.
+  listen(stage, 'pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    blockClick = false;
+    const index = entries.findIndex(entry => entry.link.contains(event.target));
+    if (index < 0 || preference.matches) return;
+    clearTip();
+    if (event.pointerType === 'touch') {
+      focused = locked = null;
+      stage.dataset.locked = 'none';
+      touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      aim(center(entries[index]));
+    } else {
+      pressedIndex = index;
+      down = true;
+      schedule();
+    }
   });
-  listen(stage, 'pointerleave', () => { pointer = null; if (!focused) setSide(locked); dock(null); hideTip(); });
+  listen(stage, 'pointermove', event => {
+    if (event.pointerType === 'touch') {
+      if (event.pointerId !== touch?.id) return;
+      if (Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 9) blockClick = true;
+      if (!blockClick) return;
+    } else if (touch || down) return;
+    focused = null;
+    aim(pointAt(event));
+  });
+  listen(stage, 'click', event => {
+    if (blockClick && event.detail) {
+      blockClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+  listen(window, 'pointerup', event => {
+    if (event.pointerId === touch?.id) leave();
+    else if (down) { down = false; schedule(); }
+  });
+  listen(stage, 'pointerleave', event => { if (event.pointerType !== 'touch' && !touch) leave(); });
+  listen(stage, 'pointercancel', leave);
+  listen(window, 'blur', leave);
   listen(stage, 'click', event => {
     if (event.target.closest('a,button')) return;
-    const point = toSVG(event); if (!point) return;
+    const point = pointAt(event);
+    if (!point) return;
     const side = sideAt(point);
-    locked = locked === side ? null : side; setSide(locked); dock(phone.matches ? null : point);
+    locked = locked === side ? null : side;
     stage.dataset.locked = locked || 'none';
+    aim(locked ? point : null);
+  });
+  listen(stage, 'keydown', event => {
+    if (event.key !== 'Escape') return;
+    locked = focused = null;
+    stage.dataset.locked = 'none';
+    leave();
   });
   for (const entry of entries) {
-    listen(entry.link, 'pointerenter', event => { if (!phone.matches && event.pointerType !== 'touch') showTip(entry); });
-    listen(entry.link, 'pointerleave', () => { entry.link.removeAttribute('aria-describedby'); hideTip(); });
-    listen(entry.link, 'focus', () => {
-      if (phone.matches) return;
-      focused = entry; setSide(entry.geometry.side); dock({ x: entry.geometry.center[0], y: entry.geometry.center[1] }); showTip(entry);
+    listen(entry.link, 'pointerenter', event => {
+      if (event.pointerType === 'touch' || down || touch || focused) return;
+      describe(entry);
     });
-    listen(entry.link, 'blur', () => { focused = null; setSide(locked); dock(null); hideTip(); entry.link.removeAttribute('aria-describedby'); });
+    listen(entry.link, 'pointerleave', () => { if (!focused) clearTip(); });
+    listen(entry.link, 'focus', () => {
+      if (down || phone.matches || !entry.link.matches(':focus-visible')) return;
+      focused = entry;
+      aim(center(entry), true);
+      describe(entry, true);
+    });
+    listen(entry.link, 'blur', () => {
+      if (focused === entry) { focused = null; leave(); }
+    });
     listen(entry.link, 'keydown', event => {
       if (event.key === ' ') { event.preventDefault(); location.hash = entry.tile.href.slice(1); }
-      else if (event.key === 'Escape') { locked = null; setSide(null); dock(null); hideTip(); }
     });
   }
-  const syncPhoneNavigation=()=>{
+  for (const side of ['pro', 'per']) {
+    const link = root.querySelector(`.mobile-${side}`);
+    listen(link, 'focus', () => {
+      if (!link.matches(':focus-visible')) return;
+      clearTip();
+      aim(phone.matches ? { x: PHONE_ARC.cx, y: side === 'pro' ? 0 : 1360 } : { x: side === 'pro' ? 0 : 1200, y: 0 });
+    });
+    listen(link, 'blur', () => aim(null));
+  }
+  function reset() {
+    cancelAnimationFrame(request);
+    request = previous = press = 0;
+    touch = focused = locked = null;
+    blockClick = down = false;
+    target = neutral();
+    state.fill(0);
+    velocity.fill(0);
+    clearTip();
+    stage.dataset.side = stage.dataset.locked = 'none';
     layoutArc();
-    pointer = locked = null;
-    stage.dataset.locked = 'none';
-    setSide(null); dock(null); hideTip();
+    originals = entries.map(entry => entry.geometry);
+    labels.forEach(label => label.style.removeProperty('opacity'));
+    for (const { link, pop } of entries) {
+      link.style.removeProperty('filter');
+      pop.style.removeProperty('filter');
+    }
+    const order = (phone.matches ? PHONE_ARC : ARC).figureOrder;
+    for (const i of order) figures.append(entries[i].pop);
+    // Paint the same resting crop before the first gesture and after settling.
+    if (!preference.matches) frame(0);
     const active=document.activeElement;
     const focusedTile=entries.find(entry=>entry.link===active);
     const focusedText=entries.find(entry=>root.querySelector(`[data-home-chapter="${entry.tile.name}"]`)===active);
@@ -159,15 +273,14 @@ export function mountHome(root, language = 'en') {
       if(phone.matches)entry.link.setAttribute('aria-hidden','true');else entry.link.removeAttribute('aria-hidden');
     }
     if(!phone.matches&&focusedText)focusedText.link.focus({preventScroll:true});
-  };
-  syncPhoneNavigation();listen(phone,'change',syncPhoneNavigation);
-  for(const side of ['pro','per']){
-    const link=root.querySelector(`.mobile-${side}`);
-    listen(link,'focus',()=>{setSide(side);dock(null);hideTip();});
-    listen(link,'blur',()=>{if(!focused){setSide(locked);dock(null);}});
   }
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  listen(preference, 'change', () => dock(null));
+  reset();
+  listen(phone, 'change', reset);
+  listen(preference, 'change', reset);
   cleanup.push(typewriter(root.querySelector('#home-greeting'), zh ? '你好，我是' : "Hi, I'm"));
-  return () => { cancelAnimationFrame(frameRequest); cleanup.forEach(fn => fn()); };
+  return () => {
+    cancelAnimationFrame(request);
+    clearTip();
+    cleanup.forEach(fn => fn());
+  };
 }

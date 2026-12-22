@@ -7,7 +7,7 @@ import {mountLifeNavigation} from './components/life-navigation.js?v=21.2-field-
 import './editorial-content.js?v=23.4';
 import './i18n.js?v=23.4';
 import './magnet-art.js';
-import { renderHome, mountHome } from './home.js?v=22.3-detail';
+import { renderHome, mountHome } from './home.js?v=23.5';
 import {renderStudy,mountStudy} from './components/course-study.mjs?v=22.2-education';
 import { renderWork } from './components/work.js?v=23.4';
 import { renderWorkCase, salesTitle } from './components/work-case.mjs?v=22.0-portfolio';
