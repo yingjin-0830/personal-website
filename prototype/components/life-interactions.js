@@ -1,7 +1,7 @@
 import {mountFilm} from './film.mjs?v=22.4-postmarks';
 import {DISHES,local} from './life-content.mjs?v=21.2-field-notes';
-import {carouselState,createReceiptDrag} from './life-model.mjs?v=21.2-field-notes';
-import {mountMusic} from './music.mjs?v=21.2-field-notes';
+import {carouselState,createReceiptDrag} from './life-model.mjs?v=23.7';
+import {mountMusic} from './music.mjs?v=23.7';
 import {createImageReveal} from './image-reveal.js?v=20.2-refined-release';
 const remembered={coffee:0,dish:'beef-noodles'};
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;

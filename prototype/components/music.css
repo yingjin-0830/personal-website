@@ -54,17 +54,17 @@
 .track-row:hover .track-action,.track-row:focus-visible .track-action {opacity:1;}
 .track-row[data-selected='true'] .track-title {opacity:1;color:var(--accent);}
 .track-row[data-selected='true'] .track-action {opacity:1;color:var(--accent);}
-.playlist-controls {display:flex;align-items:center;gap:var(--space-2);padding-top:var(--space-4);}
+.playlist-controls {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);padding-top:var(--space-4);}
 .music-control {display:inline-flex;align-items:center;justify-content:center;width:var(--touch-target);height:var(--touch-target);flex-shrink:0;}
 .music-control:disabled {opacity:var(--dim);}
 .music-control:not(:disabled):hover {color:var(--accent);}
 .music-control-main {border-radius:var(--pill-radius);background:var(--ink);color:var(--bg);}
 .music-control-main:not(:disabled):hover {background:var(--accent);color:var(--bg);}
+.music-access-note .text-link {font-size:inherit;}
 .playlist-controls .text-link {margin-left:auto;font-size:var(--text-xs);white-space:nowrap;}
 .music-status {min-height:3em;margin-top:var(--space-3);}
 .spotify-playback {margin-top:var(--space-2);font-size:var(--text-xs);color:var(--muted);}
-.spotify-playback summary {display:list-item;min-height:var(--touch-target);line-height:var(--touch-target);cursor:pointer;}
-.spotify-player {width:100%;min-width:280px;min-height:152px;}
+.spotify-player {width:100%;min-width:0;min-height:152px;}
 .spotify-player iframe {display:block;width:100%;border:0;}
 /* Spotify keeps its own visible controls. Dark surfaces visually blend into the page. */
 :root:not([data-mode='light']) .spotify-player {mix-blend-mode:lighten;}
@@ -93,7 +93,6 @@
  .track-list {padding-right:var(--space-2);}
  .track-row {grid-template-columns:var(--space-5) minmax(0,1fr) var(--space-5);gap:var(--space-2);}
  .track-title {font-size:var(--playlist-title-size);}
- .spotify-player {min-width:0;}
 }
 @media(max-width:360px) {
  .playlist-controls {gap:var(--space-1);}

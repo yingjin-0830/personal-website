@@ -70,7 +70,24 @@ test('the turntable keeps the original jacket, seven songs, bilingual controls a
   assert.match(html,/data-disc-toggle/);
   assert.match(html,/class="tonearm"/);
   assert.match(html,/open.spotify.com\/playlist/);
+  assert.ok(html.includes('data-spotify-track href="https://open.spotify.com/track/'+TRACKS[0].id+'"'));
+  assert.doesNotMatch(html,/<details[^>]*class="spotify-playback"/);
   assert.equal((html.match(/data-track="/g)||[]).length,TRACKS.length);
   assert.match(html,lang==='zh'?/左右拖动/:/Drag/);
  }
+});
+test('a blocked start releases the record for retry and still accepts native Spotify controls',async()=>{
+ const {createMusicPlaybackState}=await load('life-model.mjs');
+ const {TRACKS}=await load('music.mjs');
+ const state=createMusicPlaybackState(TRACKS);
+ state.select(TRACKS[1].id);
+ assert.equal(state.snapshot().pending,true);
+ state.waitForUser();
+ assert.equal(state.snapshot().pending,false);
+ const update=i=>state.update({data:{playingURI:'spotify:track:'+TRACKS[i].id,isPaused:false,isBuffering:false,position:100,duration:1000}});
+ update(0);
+ assert.equal(state.snapshot().playing,false);
+ update(1);
+ assert.equal(state.snapshot().playing,true);
+ assert.equal(state.snapshot().progress,.1);
 });

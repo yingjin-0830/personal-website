@@ -51,6 +51,7 @@ export function createMusicPlaybackState(tracks) {
  return {
   select(id){if(!ids.has(id))return false;if(selectedId!==id||ended)progress=0;selectedId=id;playing=false;pending=true;ended=false;stopRequested=false;pauseAcknowledged=false;return true;},
   pause(){playing=false;pending=false;stopRequested=true;pauseAcknowledged=false;},
+  waitForUser(){pending=false;},
   fail(){playing=false;pending=false;ended=false;stopRequested=true;pauseAcknowledged=false;},
   started(event){
    if(spotifyTrackId(event?.data?.playingURI)!==selectedId)return false;

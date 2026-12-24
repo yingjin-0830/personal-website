@@ -1,7 +1,7 @@
 import {deckHTML,mountDeck} from './turntable.mjs?v=21.2-field-notes';
 import {createSpotifyApiLoader,requestSpotifyPlayback} from './spotify-api.mjs?v=21.2-field-notes';
 import {SPOTIFY_PLAYLIST} from './life-content.mjs?v=21.2-field-notes';
-import {createMusicPlaybackState} from './life-model.mjs?v=21.2-field-notes';
+import {createMusicPlaybackState} from './life-model.mjs?v=23.7';
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Public collection metadata read from Ying's supplied Spotify playlist on 2026-11-26.
@@ -24,18 +24,18 @@ export function renderMusic(lang,figure) {
   <div class="playlist-drawer" id="ying-playlist" aria-hidden="true" inert>
    <header class="playlist-header"><p class="object-imprint">Ying’s Playlist</p><span class="playlist-count">07 ${choose(lang,'TRACKS','首歌曲')}</span></header>
    <div class="track-scroll" tabindex="0" role="region" aria-label="${choose(lang,'Ying’s songs, scroll up and down','Ying 的歌单，可上下滚动')}"><ol class="track-list">${TRACKS.map((track,i)=>`<li><button type="button" class="track-row" data-track="${track.id}" data-selected="${i===0}" aria-pressed="false" aria-label="${escape(choose(lang,`Play ${track.title}`,`播放 ${track.title}`))}"><span class="track-number">${String(i+1).padStart(2,'0')}</span><span class="track-copy"><span class="track-title">${escape(track.title)}</span><span class="track-artist">${escape(track.artist)}</span></span><span class="track-action">${icon('play')}</span></button></li>`).join('')}</ol></div>
-   <div class="playlist-controls"><button type="button" class="music-control" data-music-action="previous" aria-label="${choose(lang,'Previous song','上一首')}" disabled>${icon('previous')}</button><button type="button" class="music-control music-control-main" data-music-action="toggle" aria-label="${choose(lang,'Play selected song','播放选中歌曲')}">${icon('play')}</button><button type="button" class="music-control" data-music-action="next" aria-label="${choose(lang,'Next song','下一首')}">${icon('next')}</button><a class="text-link" href="${SPOTIFY_PLAYLIST}" target="_blank" rel="noopener noreferrer">${choose(lang,'Open in Spotify','在 Spotify 打开')}</a></div>
+   <div class="playlist-controls"><button type="button" class="music-control" data-music-action="previous" aria-label="${choose(lang,'Previous song','上一首')}" disabled>${icon('previous')}</button><button type="button" class="music-control music-control-main" data-music-action="toggle" aria-label="${choose(lang,'Play selected song','播放选中歌曲')}">${icon('play')}</button><button type="button" class="music-control" data-music-action="next" aria-label="${choose(lang,'Next song','下一首')}">${icon('next')}</button><a class="text-link" data-spotify-track href="https://open.spotify.com/track/${TRACKS[0].id}" target="_blank" rel="noopener noreferrer">${choose(lang,'Open in Spotify','在 Spotify 打开')}</a></div>
    <p class="object-caption music-status" data-playback-status aria-live="polite">${choose(lang,'Scroll to explore. Choose a song to preview.','上下滚动浏览，选择歌曲试听。')}</p>
-   <p class="object-caption music-access-note">${choose(lang,'Previews may play here. Full listening in Spotify.','站内可试听，完整收听请前往 Spotify。')}</p>
-   <details class="spotify-playback"><summary>${choose(lang,'Spotify playback','Spotify 播放控件')}</summary><div data-spotify-player class="spotify-player" aria-busy="true"><p>${choose(lang,'Loading Spotify controls…','正在加载 Spotify 控件…')}</p></div></details>
+   <div class="spotify-playback"><div data-spotify-player class="spotify-player" aria-busy="true"><p>${choose(lang,'Loading Spotify controls…','正在加载 Spotify 控件…')}</p></div></div>
+   <p class="object-caption music-access-note"><a class="text-link" href="${SPOTIFY_PLAYLIST}" target="_blank" rel="noopener noreferrer">${choose(lang,'Full playlist on Spotify','在 Spotify 查看完整歌单')}</a></p>
   </div>
  </div>`;
 }
 let apiLoader=null;
 const loadAPI=()=>{apiLoader??=createSpotifyApiLoader(window);return apiLoader.load();};
-export function mountMusic(root,lang='en'){
+export function mountMusic(root,lang='en',getAPI=loadAPI){
  const music=root.querySelector('.music-object');if(!music)return()=>{};
- const drawer=music.querySelector('.playlist-drawer'),record=music.querySelector('.record-object'),trigger=music.querySelector('[data-playlist-toggle]'),status=music.querySelector('[data-playback-status]'),player=music.querySelector('[data-spotify-player]'),details=music.querySelector('.spotify-playback');
+ const drawer=music.querySelector('.playlist-drawer'),record=music.querySelector('.record-object'),trigger=music.querySelector('[data-playlist-toggle]'),status=music.querySelector('[data-playback-status]'),player=music.querySelector('[data-spotify-player]'),trackLink=music.querySelector('[data-spotify-track]');
  const state=createMusicPlaybackState(TRACKS),cleanup=[];
  let disposed=false,pinned=false,controller=null,controllerPromise=null,loadedId=TRACKS[0].id,request=0,closeTimer=0,feedbackTimer=0,initialization=0,cancelInitialization=null;
  const on=(el,type,handler,options)=>{el.addEventListener(type,handler,options);cleanup.push(()=>el.removeEventListener(type,handler,options));};
@@ -63,6 +63,8 @@ export function mountMusic(root,lang='en'){
    const outer=list.getBoundingClientRect(),inner=row.getBoundingClientRect();
    if(inner.top<outer.top||inner.bottom>outer.bottom)list.scrollTo({top:list.scrollTop+inner.top-outer.top-(outer.height-inner.height)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
+  trackLink.href='https://open.spotify.com/track/'+view.selectedId;
+  trackLink.setAttribute('aria-label',choose(lang,'Open in Spotify','在 Spotify 打开')+' · '+TRACKS[index].title);
   updateDeck(view,index);
   lastView=view;
   disc.disabled=music.dataset.expanded!=='true'&&!view.playing;
@@ -75,9 +77,9 @@ export function mountMusic(root,lang='en'){
  };
  function showUnavailable(message=''){
   if(disposed||!music.isConnected)return;
-  state.fail();sync();player.setAttribute('aria-busy','false');
-  player.innerHTML=`<p>${choose(lang,'Spotify could not load. Try again or open the playlist in Spotify.','Spotify 暂时无法加载，可重试或前往 Spotify 收听。')}</p><button type="button" class="text-link" data-music-action="retry">${choose(lang,'Retry Spotify','重试 Spotify')}</button>`;
-  if(message)status.textContent=message;
+  clearTimeout(feedbackTimer);state.fail();sync();player.setAttribute('aria-busy','false');
+  player.innerHTML=`<button type="button" class="text-link" data-music-action="retry">${choose(lang,'Retry Spotify','重试 Spotify')}</button>`;
+  status.textContent=message||choose(lang,'Spotify could not load. Retry or open the song in Spotify.','Spotify 加载失败，请重试或在 Spotify 打开这首歌。');
  }
  function ensureController(){
   if(controllerPromise)return controllerPromise;
@@ -85,14 +87,15 @@ export function mountMusic(root,lang='en'){
   const attempt=++initialization,valid=()=>!disposed&&attempt===initialization&&music.isConnected;
   const unavailable=()=>{if(valid())showUnavailable();};
   player.setAttribute('aria-busy','true');
-  const pending=loadAPI().then(api=>{
+  player.textContent=choose(lang,'Loading Spotify controls…','正在加载 Spotify 控件…');
+  const pending=getAPI().then(api=>{
    if(!valid())return null;
    if(!api){unavailable();return null;}
    return new Promise(resolve=>{
     let settled=false,ready=false,candidate=null;
     const finish=result=>{
      if(settled)return;settled=true;clearTimeout(timer);cancelInitialization=null;
-     if(!result){try{candidate?.destroy();}catch{}if(controller===candidate)controller=null;unavailable();}
+     if(!result){try{candidate?.destroy();}catch{}unavailable();}
      resolve(result);
     };
     const timer=setTimeout(()=>finish(null),10000);cancelInitialization=()=>finish(null);
@@ -100,21 +103,37 @@ export function mountMusic(root,lang='en'){
     try{
      api.createController(target,{url:`https://open.spotify.com/track/${initialId}?theme=0`,width:'100%',height:152},created=>{
       if(!valid()||settled){try{created.destroy();}catch{}return;}
-      candidate=controller=created;
-      const frame=player.querySelector('iframe');if(frame)frame.title=choose(lang,'Spotify song playback','Spotify 歌曲播放');
-      created.addListener('ready',()=>{if(!valid()||settled)return;ready=true;loadedId=initialId;player.setAttribute('aria-busy','false');finish(created);});
+      candidate=created;
+      const frame=player.querySelector('iframe');
+      if(frame){
+       // The SDK defaults to lazy loading. This drawer only mounts the player on demand.
+       frame.loading='eager';frame.title=choose(lang,'Spotify song playback','Spotify 歌曲播放');
+      }
+      created.addListener('ready',()=>{if(!valid()||settled)return;ready=true;controller=created;loadedId=initialId;player.setAttribute('aria-busy','false');finish(created);});
+      created.addListener('error',()=>{
+       if(!valid())return;
+       if(!ready){finish(null);return;}
+       if(controller===created)resetPlayer(created);
+      });
       created.addListener('playback_started',event=>{if(valid()&&ready&&controller===created&&state.started(event))sync();});
       created.addListener('playback_update',event=>{
        if(!valid()||!ready||controller!==created)return;
+       const wasPlaying=state.snapshot().playing;
        state.update(event);sync();
        const view=state.snapshot();
-       if(!view.playing&&!view.pending&&!view.ended)status.textContent=choose(lang,'Paused · choose a song to continue.','已暂停 · 选择歌曲继续收听。');
+       if(wasPlaying&&!view.playing&&!view.pending&&!view.ended)status.textContent=choose(lang,'Paused · choose a song to continue.','已暂停 · 选择歌曲继续收听。');
       });
      });
     }catch{finish(null);}
    });
-  }).then(result=>{if(attempt===initialization&&!result)controllerPromise=null;return result;});
+  }).catch(()=>{unavailable();return null;}).then(result=>{if(attempt===initialization&&!result)controllerPromise=null;return result;});
   controllerPromise=pending;return pending;
+ }
+ function resetPlayer(current){
+  ++request;++initialization;cancelInitialization?.();
+  controller=null;controllerPromise=null;
+  try{current.destroy();}catch{}
+  showUnavailable(choose(lang,'Playback failed. Retry or open the song in Spotify.','播放失败，请重试或在 Spotify 打开这首歌。'));
  }
  function pause(){
   ++request;clearTimeout(feedbackTimer);state.pause();sync();
@@ -125,22 +144,22 @@ export function mountMusic(root,lang='en'){
   const track=TRACKS.find(t=>t.id===id);if(!track)return;
   const replay=state.snapshot().ended&&state.snapshot().selectedId===id;
   const ticket=++request;clearTimeout(feedbackTimer);state.select(id);
-  if(cueOnly)state.pause();else details.open=true;
+  if(cueOnly)state.pause();
   pinned=true;openDrawer(true);sync();
   status.textContent=cueOnly?choose(lang,`Selected · ${track.title}`,`已选中 · ${track.title}`):choose(lang,`Loading · ${track.title}`,`正在加载 · ${track.title}`);
-  const current=await ensureController();if(disposed||ticket!==request)return;
-  if(!current){
-   status.textContent=choose(lang,'Open the playlist in Spotify to listen.','可前往 Spotify 收听。');return;
-  }
+  // Keep a ready controller's command in the original tap handler on Safari.
+  const current=controller || await ensureController();
+  if(!current||disposed||ticket!==request)return;
   const result=requestSpotifyPlayback(current,{loadedId,id,replay,cueOnly});
-  if(!result.ok){
-   ++request;++initialization;cancelInitialization?.();
-   try{current.destroy();}catch{}controller=null;controllerPromise=null;
-   showUnavailable(choose(lang,'Playback could not start. Retry Spotify or open the playlist.','播放暂时无法开始，可重试 Spotify 或打开歌单。'));return;
-  }
+  if(ticket!==request)return;
+  if(!result.ok){resetPlayer(current);return;}
   loadedId=result.loadedId;
   if(cueOnly)return;
-  clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>{if(!disposed&&!state.snapshot().playing)status.textContent=choose(lang,'Press Play in the Spotify controls below to start listening.','点击下方 Spotify 控件的播放按钮开始收听。');},5000);
+  feedbackTimer=setTimeout(()=>{
+   if(disposed||ticket!==request||!state.snapshot().pending)return;
+   state.waitForUser();
+   status.textContent=choose(lang,'Tap Play in the Spotify player below, or open the song in Spotify.','请点下方 Spotify 播放器的播放键，或在 Spotify 打开这首歌。');
+  },3000);
  }
  on(trigger,'click',()=>{pinned=!pinned;openDrawer(pinned);});
  on(record,'pointerenter',event=>{if(event.pointerType==='mouse'){clearTimeout(closeTimer);openDrawer(true);}});
@@ -158,8 +177,9 @@ export function mountMusic(root,lang='en'){
   else if(action==='toggle'){if(view.playing)pause();else play(view.selectedId);}
   else {const track=TRACKS[index+(action==='next'?1:-1)];if(track)play(track.id);}
  });
- on(window,'hashchange',()=>{if(location.hash==='#life/music'){pinned=true;openDrawer(true);}});
- if(location.hash==='#life/music'){pinned=true;openDrawer(true);}
+ const openMusicRoute=()=>{if(/^#(?:life|personal)\/music$/.test(location.hash)){pinned=true;openDrawer(true);}};
+ on(window,'hashchange',openMusicRoute);
+ openMusicRoute();
  sync();
  return()=>{disposed=true;++request;++initialization;cancelInitialization?.();clearTimeout(closeTimer);clearTimeout(feedbackTimer);cleanup.forEach(remove=>remove());music.dataset.playing='false';record.dataset.playing='false';try{controller?.destroy();}catch{}};
 }

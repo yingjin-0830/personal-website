@@ -3,7 +3,7 @@ import {renderFilm,travelAlbum,photoViewer} from './film.mjs?v=22.4-postmarks';
 import {collectionProgress} from './travel-keepsakes.mjs?v=22.4-postmarks';
 import {renderLifeNavigation} from './life-navigation.mjs?v=21.2-field-notes';
 import {LIFE_CHAPTERS,COFFEE_ITEMS,DISHES,NOTEBOOK,SPOTIFY_PLAYLIST,local,getLifeItem} from './life-content.mjs?v=21.2-field-notes';
-import {renderMusic} from './music.mjs?v=21.2-field-notes';
+import {renderMusic} from './music.mjs?v=23.7';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const choose=(lang,en,zh)=>lang==='zh'?zh:en;
 const img=(src,alt,cls='',extra='')=>`<img src="${escape(src)}" alt="${escape(alt)}" class="${cls}" loading="lazy" decoding="async" ${extra}>`;

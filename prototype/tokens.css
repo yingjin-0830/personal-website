@@ -69,7 +69,7 @@
   --home-phone-width: 430px;
   --home-arc-min: 640px;
   --home-cover-space: calc(var(--header-control-top) + var(--touch-target) + var(--space-1));
-  --home-footer-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px));
+  --mobile-footer-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px));
   --home-greeting-size: 30px;
   --home-label-size: 34px;
   --home-kicker-size: 13px;

@@ -38,15 +38,11 @@
 .github-mark { mask-image: url('../assets/logos/github.svg'); }
 .linkedin-mark { mask-image: url('../assets/logos/linkedin-silhouette.svg'); }
 @media (max-width: 700px) {
-  .site-footer { justify-content:center; padding-block:var(--space-5) var(--space-6); }
-  .footer-links {width:100%;max-width:var(--mobile-links-max);justify-content:space-between;}
-  body[data-page="home"] .site-footer {
+  .site-footer {
     justify-content:flex-end;
-    padding-block:0 var(--home-footer-bottom);
+    padding-block:0 var(--mobile-footer-bottom);
   }
-  body[data-page="home"] .footer-links {
-    width:auto;
-    justify-content:flex-end;
+  .footer-links {
     gap:var(--space-1);
   }
 }
