@@ -39,6 +39,7 @@
   --weight-item: 600;
   --weight-label: 500;
   --weight-body: 400;
+  --weight-footer: 360;
   --weight-accent: 300;
   --weight-cjk-display: 700;
   --tracking-display: -.035em;
@@ -58,7 +59,7 @@
   --title-sm: var(--item-title);
   --title-md: var(--chapter-title);
   --title-page: clamp(64px, 8.8vw, 128px);
-  --home-name-size: 148px;
+  --home-name-size: 156px;
   --home-title-shift: -78px;
   --home-role-top: calc(55% - .55cqw);
   --home-compact-leading: 1.25;
@@ -67,6 +68,8 @@
   --home-corner-clearance: clamp(0px, 184px - 40vw, var(--space-8));
   --home-phone-width: 430px;
   --home-arc-min: 640px;
+  --home-cover-space: calc(var(--header-control-top) + var(--touch-target) + var(--space-1));
+  --home-footer-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px));
   --home-greeting-size: 30px;
   --home-label-size: 34px;
   --home-kicker-size: 13px;
@@ -135,7 +138,7 @@
   --space-10: 128px;
   --page-max: 1200px;
   --inner-page-max: 1120px;
-  --arc-max: 1400px;
+  --arc-max: 2160px;
   --gutter: clamp(16px, 5vw, 80px);
   --frame: min(var(--page-max), calc(100% - var(--gutter) * 2));
   --header-height: 64px;
@@ -483,6 +486,18 @@
 }
 :root[data-page='work'],:root[data-page='life'] {--page-max:var(--inner-page-max);}
 :root[data-page='work'][data-workspace='wide'] {--page-max:var(--work-case-max);}
+@media (min-width: 1200px) {
+  /* On wide screens the 786-unit cover can extend beside the controls.
+     Keep the upper captions clear of both buttons as the window narrows. */
+  :root {
+    --home-controls-width: calc(2 * var(--touch-target) + var(--space-3));
+    --home-cover-space: clamp(
+      clamp(var(--space-6), 4.5svh, var(--space-8)),
+      50svh - (50vw - var(--home-controls-width)) * 786 / 1200,
+      var(--header-control-top) + var(--touch-target) + var(--space-1)
+    );
+  }
+}
 @media (min-width: 701px) and (max-width: 1200px) {
   :root {
     --life-coffee-inset: 110px;
@@ -528,7 +543,7 @@
     --work-nav-inset: clamp(4px, calc(10vw - 32px), var(--space-4));
     --gutter: 20px;
     --header-height: 64px;
-    --home-name-size: 124px;
+    --home-name-size: 128px;
     --home-greeting-size: 42px;
     --home-role-size: clamp(13px, 4cqw, 17px);
     --home-line-size: clamp(14px, 4.3cqw, 18px);

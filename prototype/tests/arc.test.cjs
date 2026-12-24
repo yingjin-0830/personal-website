@@ -184,30 +184,33 @@ test('mode bootstrap is parser-blocking and precedes the first stylesheet', () =
   assert.ok(bootstrap.index < html.search(/<link\b[^>]*rel="stylesheet"/), 'Theme must be resolved before styled content paints');
 });
 
-test('Home side headings are real overview links and phone navigation exposes all eight named chapters',async()=>{
+test('Home keeps both overview links without a second list of chapters',async()=>{
  const {renderHome,HOME_TILES}=await moduleAt('home.js');
  for(const lang of ['en','zh']){
   const html=renderHome(lang);
   assert.match(html,/<a[^>]*class="mobile-pro"[^>]*href="#work"/);
   assert.match(html,/<a[^>]*class="mobile-per"[^>]*href="#life"/);
   assert.equal((html.match(/class="mobile-pro"/g)||[]).length,1,'One real Work link survives responsive changes');
-  const nav=html.match(/<div class="home-chapters">([\s\S]*?)<\/div>/)?.[1];assert.ok(nav);
-  assert.equal((nav.match(/data-home-chapter=/g)||[]).length,8);
-  for(const tile of HOME_TILES){assert.ok(nav.includes(`href="${tile.href}"`));assert.ok(nav.includes(lang==='zh'?tile.zh:tile.title));}
+  assert.doesNotMatch(html,/home-chapters|data-home-chapter/);
   assert.match(html.replace(/<[^>]+>/g,''),lang==='zh'?/我把销售数据做成团队用得上的工具。/:/I turn sales data into tools teams use\./);
   const education=HOME_TILES.find(tile=>tile.name==='education');
   assert.equal(lang==='zh'?education.subtitleZh:education.subtitle,'Duke Fuqua · MQM');
  }
 });
 
-test('the cover identifies Ying and reuses the resume dialog without adding a second inner-page header link',async()=>{
+test('Home keeps the resume in the footer and only language and theme controls in the header',async()=>{
  const {renderHome}=await moduleAt('home.js');
- const {renderHeader}=await moduleAt('components/site-chrome.js');
+ const {renderHeader,renderFooter}=await moduleAt('components/site-chrome.js');
  for(const lang of ['en','zh']){
   assert.match(renderHome(lang),lang==='zh'?/市场分析师 · 纽约/:/Marketing Analyst · New York/);
   const header=renderHeader(lang,true);
-  assert.match(header,/href="assets\/docs\/Ying-Jin-Resume.pdf" data-resume/);
-  assert.match(header,lang==='zh'?/>简历</:/>Resume</);
+  assert.doesNotMatch(header,/data-resume|Resume|简历/);
+  assert.match(header,/data-language-toggle/);
+  assert.match(header,/data-mode-toggle/);
+  const footer=renderFooter(lang);
+  assert.equal((footer.match(/data-resume/g)||[]).length,1);
+  assert.match(footer,/href="assets\/docs\/Ying-Jin-Resume.pdf" data-resume/);
+  assert.match(footer,lang==='zh'?/>简历</:/>Resume</);
   assert.doesNotMatch(renderHeader(lang,false),/data-resume/);
  }
 });

@@ -1,5 +1,5 @@
 .site-header { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; padding-inline: max(var(--gutter), calc((100% - var(--page-max)) / 2)); position: relative; z-index: 30; }
-.site-header.is-home { position: absolute; top: 0; left: 0; right: 0; min-height: var(--space-8); padding-inline: var(--space-4); }
+.site-header.is-home { position: absolute; top: 0; left: 0; right: 0; min-height: var(--space-6); padding-inline: var(--space-4); }
 .is-home .wordmark { visibility: hidden; }
 .wordmark { font-family:var(--font-display);font-size: var(--text-lg); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
 .header-actions { position: absolute; top: var(--header-control-top); right: var(--space-4); display: flex; gap: var(--space-3); align-items: center; }
@@ -25,14 +25,13 @@
 :root[data-mode='light'] .mode-toggle .sun { display: none; }
 :root[data-mode='light'] .mode-toggle .moon { display: block; }
 .mode-toggle:hover::before { border-color: var(--accent); }
-.cover-resume { min-width:var(--touch-target); justify-content:center; font-weight:var(--weight-item); }
 .mode-toggle:hover svg { transform: rotate(-15deg); }
 .language-toggle { min-width: var(--touch-target); min-height: var(--touch-target); font-size: var(--text-xs); color: var(--muted); }
 .language-toggle:hover { color: var(--accent); }
 .site-footer { display: flex; align-items: center; justify-content: flex-end; padding-block: var(--space-7); color: var(--muted); }
 .site-footer a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch-target); text-decoration: none; font-size: var(--text-sm); }
 .site-footer a:hover { color: var(--accent); }
-.footer-links { display: flex; align-items: center; gap: var(--space-3); }
+.footer-links { font-weight: var(--weight-footer); display: flex; align-items: center; gap: var(--space-3); }
 .footer-links a { min-width: var(--touch-target); }
 .social-mark { width: var(--icon-size); height: var(--icon-size); display: block; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
 .email-mark { mask-image: url('../assets/icons/envelope-simple.svg'); }
@@ -41,5 +40,13 @@
 @media (max-width: 700px) {
   .site-footer { justify-content:center; padding-block:var(--space-5) var(--space-6); }
   .footer-links {width:100%;max-width:var(--mobile-links-max);justify-content:space-between;}
-  .footer-links a:last-child {color:var(--ink);}
+  body[data-page="home"] .site-footer {
+    justify-content:flex-end;
+    padding-block:0 var(--home-footer-bottom);
+  }
+  body[data-page="home"] .footer-links {
+    width:auto;
+    justify-content:flex-end;
+    gap:var(--space-1);
+  }
 }

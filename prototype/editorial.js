@@ -7,7 +7,7 @@ import {mountLifeNavigation} from './components/life-navigation.js?v=21.2-field-
 import './editorial-content.js?v=23.4';
 import './i18n.js?v=23.4';
 import './magnet-art.js';
-import { renderHome, mountHome } from './home.js?v=23.5';
+import { renderHome, mountHome } from './home.js?v=23.6';
 import {renderStudy,mountStudy} from './components/course-study.mjs?v=22.2-education';
 import { renderWork } from './components/work.js?v=23.4';
 import { renderWorkCase, salesTitle } from './components/work-case.mjs?v=22.0-portfolio';
@@ -16,7 +16,7 @@ import {captureWorkNavigation} from './components/work-navigation.js?v=16.5-visu
 import { renderLife, renderTravelCollection, renderLifeDetail } from './components/life.js?v=22.4-postmarks';
 import { mountLife } from './components/life-interactions.js?v=22.4-postmarks';
 import {createDetailMotion} from './components/detail-motion.js?v=20.2-refined-release';
-import { renderHeader, renderFooter, syncModeLabel } from './components/site-chrome.js?v=21.2-field-notes';
+import { renderHeader, renderFooter, syncModeLabel } from './components/site-chrome.js?v=23.6';
 import { reducedMotion } from './components/typewriter.js?v=16.5-visual-balance';
 import {createReadingMemory} from './components/reading-state.mjs?v=16.5-visual-balance';
 import { parseRoute, routeKey } from './components/routes.mjs?v=23.4';

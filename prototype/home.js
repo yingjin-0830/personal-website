@@ -20,7 +20,6 @@ export function renderHome(language = 'en') {
   const zh = language === 'zh',positioning=zh?'我把销售数据做成<span>团队用得上的工具。</span>':'I turn sales data into tools teams use.';
   const lifeTitle=zh?'我的探索':'What I explore';
   const workName=zh?'我的工作 — 职业篇章与工作总览':'What I do — Professional / Work overview',lifeName=`${lifeTitle} — ${zh?'生活篇章与生活总览':'Personal / Life overview'}`;
-  const chapters=(items,label)=>`<nav aria-label="${label}">${items.map(tile=>`<a href="${tile.href}" data-home-chapter="${tile.name}">${zh?tile.zh:tile.title}</a>`).join('')}</nav>`;
   return `<section class="home-stage" id="home-stage" data-side="none" aria-labelledby="home-title"><h1 id="home-title" class="sr-only">Ying Jin.</h1>
 
   <div class="arc-wrap"><nav class="mobile-corners" aria-label="${zh?'工作与生活':'Work and Life'}"><a class="mobile-pro" href="#work" aria-label="${workName}"><span class="kicker">${zh?'职业篇章':'Professional'}</span><strong>${zh?'我的工作':'What I do'}</strong></a><a class="mobile-per" href="#life" aria-label="${lifeName}"><span class="kicker">${zh?'生活篇章':'Personal'}</span><strong>${lifeTitle}</strong></a></nav><svg class="home-svg" viewBox="0 0 1200 840" role="group" aria-label="${zh?'选择职业或生活篇章。':'Choose a professional or personal chapter.'}"><defs id="arc-clips"></defs>
@@ -29,7 +28,7 @@ export function renderHome(language = 'en') {
   <text class="home-greeting" x="600" y="262" text-anchor="middle" id="home-greeting"></text><g aria-hidden="true"><text class="home-name" x="600" y="392" text-anchor="middle">YING</text><text class="home-name" x="600" y="520" text-anchor="middle">JIN<tspan class="accent-period">.</tspan></text></g><g id="arc-tiles"></g><g id="arc-figures" aria-hidden="true" pointer-events="none"></g></svg>
   <div class="home-identity"><p class="home-role">${zh?'市场分析师 · 纽约':'Marketing Analyst · New York'}</p><p class="home-positioning">${positioning}</p></div>
   <div class="arc-tooltip" role="tooltip" id="arc-tooltip" hidden></div></div>
-  <div class="home-chapters">${chapters(HOME_TILES.slice(0,4),zh?'职业主题':'Professional chapters')}${chapters(HOME_TILES.slice(4),zh?'生活主题':'Personal chapters')}</div></section>`;
+  </section>`;
 }
 
 export function mountHome(root, language = 'en') {
@@ -221,7 +220,7 @@ export function mountHome(root, language = 'en') {
     });
     listen(entry.link, 'pointerleave', () => { if (!focused) clearTip(); });
     listen(entry.link, 'focus', () => {
-      if (down || phone.matches || !entry.link.matches(':focus-visible')) return;
+      if (down || !entry.link.matches(':focus-visible')) return;
       focused = entry;
       aim(center(entry), true);
       describe(entry, true);
@@ -263,16 +262,6 @@ export function mountHome(root, language = 'en') {
     for (const i of order) figures.append(entries[i].pop);
     // Paint the same resting crop before the first gesture and after settling.
     if (!preference.matches) frame(0);
-    const active=document.activeElement;
-    const focusedTile=entries.find(entry=>entry.link===active);
-    const focusedText=entries.find(entry=>root.querySelector(`[data-home-chapter="${entry.tile.name}"]`)===active);
-    if(phone.matches&&focusedTile)root.querySelector(`[data-home-chapter="${focusedTile.tile.name}"]`).focus({preventScroll:true});
-    if(phone.matches)tiles.setAttribute('aria-hidden','true');else tiles.removeAttribute('aria-hidden');
-    for(const entry of entries){
-      entry.link.setAttribute('tabindex',phone.matches?'-1':'0');
-      if(phone.matches)entry.link.setAttribute('aria-hidden','true');else entry.link.removeAttribute('aria-hidden');
-    }
-    if(!phone.matches&&focusedText)focusedText.link.focus({preventScroll:true});
   }
   reset();
   listen(phone, 'change', reset);
